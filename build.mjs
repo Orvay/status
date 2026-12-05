@@ -12815,8 +12815,72 @@ var PRODUCT_SOURCE_BASE = {
   // because some entries are simulated and some are not built.
   "seo.brandLine": "{brand} \xB7 Autonomous Company Operating System",
   "seo.title.integration": "{name} integration: what {brand} can do with it",
-  "seo.title.department": "{name}: an AI department that asks before it acts",
+  "seo.title.department": "{name} run by AI agents, with your approval",
   "seo.title.comparison": "{brand} vs {name}: a comparison with sources",
+  // NEW PAGES (2026-12-05, after the SEO and AI visibility audits): the category definition, the Polsia alternatives
+  // page, the builders audience page and one glossary term. The alternatives page prints the comparison pages' own
+  // reviewed lines for each product and adds only what is here.
+  "definition.eyebrow": "Definition",
+  "definition.title": "What is an autonomous company operating system?",
+  "definition.lead": "An autonomous company operating system is software that runs a company's recurring work with AI agents, under rules the company sets. It decides what to do next, does it, checks the result independently, and keeps a record a person can audit.",
+  "definition.meta.description": "An autonomous company operating system runs a company's recurring work with AI agents under rules the company sets. What it does, how it differs from an agent or an automation tool, and what makes it safe to hand work to.",
+  "definition.does.heading": "What it does",
+  "definition.does.lead": "Four steps, in this order, for every piece of work.",
+  "definition.does.1.title": "Decides what matters next",
+  "definition.does.1.body": "It reads the company's goals and what is already known, and proposes the next piece of work rather than waiting for a prompt.",
+  "definition.does.2.title": "Asks, or acts within what you allowed",
+  "definition.does.2.body": "Each proposed action is judged against the company's own rules. Some may go ahead, some wait for a person, some are refused.",
+  "definition.does.3.title": "Does the work",
+  "definition.does.3.body": "An agent carries the action out through the tools the company connected.",
+  "definition.does.4.title": "Checks and records",
+  "definition.does.4.body": "Something other than the agent that did the work confirms the result, and the evidence is kept where a person can read it later.",
+  "definition.differs.heading": "How it differs",
+  "definition.differs.lead": "Three things it is often mistaken for.",
+  "definition.differs.agent.term": "A single AI agent",
+  "definition.differs.agent.detail": "An agent does a task when asked. An operating system decides which tasks a company needs, across departments, and keeps going between requests.",
+  "definition.differs.framework.term": "An agent framework",
+  "definition.differs.framework.detail": "A framework is a kit a developer builds agents with. An operating system is used by the person running the company, with no code.",
+  "definition.differs.automation.term": "An automation tool",
+  "definition.differs.automation.detail": "An automation runs the steps somebody wired in advance. An operating system works out the steps from a goal, and has to prove the outcome because nobody scripted it.",
+  "definition.trust.heading": "What makes it safe to hand work to",
+  "definition.trust.1": "Approval that says what it covers: once, standing, or up to a limit.",
+  "definition.trust.2": "A check by something other than the agent that did the work.",
+  "definition.trust.3": "A record of every decision that cannot be quietly edited.",
+  "definition.not.heading": "What it is not",
+  "definition.not.1": "A chatbot: it works between conversations, not only in them.",
+  "definition.not.2": "A coding agent: code is one department's work among seven.",
+  "definition.not.3": "A startup generator: it runs a company that exists, or one you are starting, toward goals you set.",
+  "definition.work.heading": "The work it runs",
+  "definition.work.lead": "In {brand}, by department. Each line is that department's own.",
+  "alternatives.polsia.title": "Polsia alternatives",
+  "alternatives.polsia.head": "Polsia alternatives: five products compared, with sources",
+  "alternatives.polsia.meta.description": "Five alternatives to Polsia, compared on what each does, how each handles approval and who it suits. What each product does well comes first, and every claim links to its sources.",
+  "alternatives.polsia.lead": "Polsia runs a business for you and reaches further into it than most: domains, payments and deploys from one place. The five products below differ from it on three things: whether a person approves an action or only caps a budget, who owns the code and the data, and how you pay.",
+  "alternatives.polsia.products.heading": "The five products",
+  "alternatives.polsia.products.lead": "One line each, in the words of our comparison pages. {brand} is last because this is our list.",
+  "alternatives.polsia.orvay.blurb": "Hosted, with an approval you scope on every action, an independent check of the result, and a record you can hand to an auditor.",
+  "alternatives.polsia.approvals.heading": "How each one handles approval",
+  "alternatives.polsia.approvals.lead": "Polsia bounds a run by time and budget rather than by decision. Each product below draws that line somewhere else.",
+  "alternatives.polsia.choose.heading": "How to choose",
+  "alternatives.polsia.choose.cofounder": "Cofounder, if your product lives in your own codebase and you want an approval on every deploy.",
+  "alternatives.polsia.choose.nanocorp": "NanoCorp, if you want it hosted end to end and paid out what the business earns.",
+  "alternatives.polsia.choose.willo": "Willo, if you want seven named agents and ownership of the code written into the terms.",
+  "alternatives.polsia.choose.paperclip": "Paperclip, if you want to host it yourself and review agent work in a queue.",
+  "alternatives.polsia.choose.orvay": "{brand}, if you want every action to pass an approval you scoped, and evidence of what happened afterwards.",
+  "alternatives.polsia.more.heading": "The full comparisons",
+  "alternatives.polsia.more.lead": "Each product has its own page: what it does well, five questions put to both, and the pages every claim was read from, with the date each was read.",
+  "for.builder.title": "For builders",
+  "for.builder.nav.blurb": "You built the product. Orvay writes and publishes the marketing.",
+  "for.builder.lead": "You built the product. Orvay writes and publishes the marketing, and answers the people who write back.",
+  "for.builder.meta.description": "For developers who would rather build than market: Orvay writes and publishes your marketing, answers the email that arrives and qualifies leads, and you decide what may go out without asking.",
+  "for.builder.p1.title": "It writes and publishes",
+  "for.builder.p1.body": "The marketing department drafts posts and pages from what your product does and publishes them where you connected. You decide what may go out without asking. Publishing is where it stops.",
+  "for.builder.p2.title": "It answers what arrives",
+  "for.builder.p2.body": "Connect your mailbox and Orvay drafts replies to the messages people send you. A reply goes only to the person who wrote. It does not write to strangers: cold outreach is refused, not discouraged.",
+  "for.builder.p3.title": "It shows what it did",
+  "for.builder.p3.body": "Every action leaves evidence checked by something other than the agent that did the work, so a thing reported as done is a thing you can look at.",
+  "glossary.acos.term": "Autonomous company operating system",
+  "glossary.acos.def": "Software that runs a company's recurring work with AI agents, under rules the company sets: it decides what to do next, does it, checks the result independently, and keeps a record a person can audit.",
   "integrations.nav.blurb": "What Orvay reaches, and what it does not yet.",
   // Solutions.
   "departments.title": "Departments",
@@ -21648,9 +21712,12 @@ var PRODUCT_SOURCE_BASE_TWO = {
   "browser.stage.record.describe": "Say what you are doing as you do it.",
   "browser.stage.record.describeOff": "The microphone is off. Turn it on to describe each step out loud, or type a note under a step.",
   "browser.stage.review.started.title": "Started",
-  "browser.stage.review.started.now": "Your start is recorded as your approval, and the run has started. You can watch it here.",
+  "browser.stage.review.started.now": "Your start is recorded as your approval. The run begins within a few minutes, and this screen shows each step as it happens.",
   "browser.stage.review.approved.title": "Approved, not started yet",
   "browser.stage.review.approved.body": "Your start is recorded as your approval. The run did not start right away. Open its page to see where it stands and to run it.",
+  "browser.stage.review.confirm.title": "Start this schedule?",
+  "browser.stage.review.confirm.start": "Start the schedule",
+  "browser.stage.review.started.schedule": "Your start is recorded as your approval. The schedule is on and runs at the times shown.",
   "browser.stage.finished": "Recording finished.",
   "browser.stage.quit.done": "Recording discarded.",
   "browser.stage.review.creating": "Creating your workflow",
@@ -24098,7 +24165,14 @@ var BRAND = {
    * and proving are what runs today, and the limit that agents cannot yet
    * execute work is stated on the page itself and on the pricing page.
    */
-  description: "Orvay is software for running a company with AI agents. It proposes what your company should do next, asks before anything leaves your systems, and proves what happened afterwards."
+  /*
+   * REWRITTEN 2026-12-05, by the operator's decision after the AI visibility audit: lead with the company that runs
+   * itself, keep asking and proof as the second line. The sentence above about what it may claim still binds, and is
+   * why each verb is one a department page already uses: the marketing department writes and publishes, the mailbox
+   * answers what arrives, leads are qualified and never contacted cold. It does NOT say "handles all your marketing"
+   * or "sends your emails": an outbound message to somebody who has not written first is refused at the consent gate.
+   */
+  description: "Orvay runs your company's day-to-day work with AI agents: it writes and publishes your marketing, answers the email that arrives, qualifies leads and keeps operations moving. You set the goal. It asks you before anything irreversible, and shows proof of what was done."
 };
 var HERO_LEAD = "The wait is part of the";
 var HERO_ACCENT = "journey.";
@@ -25147,7 +25221,7 @@ var announce = (entries, pageUrl) => {
 };
 
 // src/build.ts
-var sourceCommit = true ? "32e0a3230" : "unknown";
+var sourceCommit = true ? "fd816f64d" : "unknown";
 var liveJs = true ? '"use strict";(()=>{var S=3e4,x=2,I="/summary.json",R="/",_=1e4,v=async(o,e)=>{let n=new AbortController,t=window.setTimeout(()=>n.abort(),_);try{return await fetch(o,{...e,signal:n.signal})}finally{clearTimeout(t)}},i=null,a=0,E=0,h=()=>Date.now()+E,L=o=>{let e=o.headers.get("date");if(e===null)return;let n=Date.parse(e);Number.isFinite(n)&&(E=n-Date.now())},u,c=!1,m=()=>document.getElementById("live"),b=()=>{let o=m()?.getAttribute("data-generated-at");if(o==null)return null;let e=Number(o);return Number.isFinite(e)?e:null},w=o=>{let e=new Map;for(let n of Array.from(o.querySelectorAll("[data-component]"))){let t=n.getAttribute("data-component"),r=n.getAttribute("data-state");t===null||r===null||e.set(t,{state:r,label:n.querySelector(".row-label")?.textContent?.trim()??t,word:n.querySelector(".state .sr-only")?.textContent?.trim()??n.querySelector(".state-word")?.textContent?.trim()??r})}return e},d=new Intl.RelativeTimeFormat("en",{numeric:"always"}),T=o=>{let e=Math.round(o/1e3);if(e<60)return"just now";let n=Math.round(e/60);if(n<60)return d.format(-n,"minute");let t=Math.round(n/60);return t<24?d.format(-t,"hour"):d.format(-Math.round(t/24),"day")},P=o=>{let e=document.activeElement;if(!(e instanceof HTMLElement)||!o.contains(e))return null;let n=e.closest("[data-component]"),t=n===null?null:n.getAttribute("data-component");if(n===null||t===null)return null;let r=Array.from(n.querySelectorAll(".cell")).indexOf(e);return r<0?null:{component:t,cell:r}},F=(o,e)=>{if(e!==null)for(let n of Array.from(o.querySelectorAll("[data-component]"))){if(n.getAttribute("data-component")!==e.component)continue;let t=n.querySelectorAll(".cell")[e.cell];t instanceof HTMLElement&&t.focus();return}},q=(o,e)=>{let n=document.getElementById("live-announce");if(n===null)return;let t=[];for(let[r,l]of e){let s=o.get(r);s===void 0||s.state===l.state||t.push(`${l.label}: ${l.word}.`)}t.length!==0&&(n.textContent=t.length>3?`${t.slice(0,3).join(" ")} ${t.length-3} more changed.`:t.join(" "))},y=null,g=()=>{let o=b();for(let s of Array.from(document.querySelectorAll(".age")))s.textContent=o===null?"":`, ${T(h()-o)}`;let e=document.getElementById("live-notice"),n=document.getElementById("live-notice-text");if(e===null||n===null)return;let t=a>=x?"unreachable":o!==null&&h()-o>36e5?"stale":null;if(t===y)return;if(y=t,t===null){n.textContent="",e.hidden=!0;return}let r=e.getAttribute(t==="unreachable"?"data-unreachable":"data-stale");if(r===null||r==="")return;n.textContent=r,e.hidden=!1;let l=document.getElementById("live-announce");l!==null&&(l.textContent=r)},C=async()=>{let o=await v(R,{cache:"no-store"});if(!o.ok)throw new Error(`page ${o.status}`);let n=new DOMParser().parseFromString(await o.text(),"text/html").getElementById("live"),t=m();if(n===null||t===null)throw new Error("no live region");let r=w(t),l=P(t),s=document.importNode(n,!0);t.replaceWith(s),F(s,l),q(r,w(s))},p=async()=>{if(!c){c=!0;try{let o={};i!==null&&(o["If-None-Match"]=i);let e=await v(I,{cache:"no-store",headers:o});if(L(e),e.status===304){a=0;return}if(!e.ok){a+=1;return}let n=e.headers.get("etag"),t=await e.json();a=0;let r=typeof t=="object"&&t!==null&&"generatedAt"in t?t.generatedAt:void 0;if(typeof r!="number"||r===b()){i=n;return}await C(),i=n}catch{a+=1}finally{c=!1,g()}}},A=()=>{u!==void 0&&(clearInterval(u),u=void 0)},f=()=>{A(),g(),p(),u=window.setInterval(()=>{p()},S)};m()!==null&&(g(),document.addEventListener("visibilitychange",()=>{document.hidden?A():f()}),window.addEventListener("pageshow",o=>{o.persisted&&!document.hidden&&f()}),document.hidden||f());})();\n' : "";
 var CERT_WARN_DAYS = 14;
 var readIfPresent = async (path) => {
