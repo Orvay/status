@@ -1340,6 +1340,7 @@ var serializeJsonLd = (nodes) => JSON.stringify({ "@context": "https://schema.or
 var organizationNode = ({
   siteOrigin,
   name,
+  alternateName,
   legalName,
   description,
   logoUrl
@@ -1347,6 +1348,7 @@ var organizationNode = ({
   "@type": "Organization",
   "@id": organizationIdFor(siteOrigin),
   name,
+  ...alternateName === void 0 ? {} : { alternateName },
   legalName,
   description,
   url: siteOrigin,
@@ -8441,7 +8443,7 @@ var PRODUCT_SOURCE_BASE = {
   "settings.presence.title": "Public presence",
   "settings.instructionsGuides.title": "Instructions and guides",
   "settings.data.title": "Data",
-  "settings.access.title": "Access and keys",
+  "settings.access.title": "Sign-in and directory",
   "settings.access.done": "Done",
   "settings.access.edit": "Edit",
   "settings.mailBrowser.title": "Mail and browser",
@@ -10543,12 +10545,12 @@ var PRODUCT_SOURCE_BASE = {
   "settings.lead.instructions": "Standing instructions and guides your agents follow.",
   "settings.lead.companyData": "What Orvay knows about this company, and the data you can export.",
   // The API keys moved to Developers (W8, 2026-11-18).
-  "settings.lead.access": "This organization's single sign-on and its own model keys.",
+  "settings.lead.access": "How people at your domain sign in through your identity provider, and how it adds and removes them.",
   // Access and keys moved to the organization, and the workspace kept its webhooks (2026-11-01, ADR-0168).
   // English only, TRANSLATION_DEFERRED.
   "settings.lead.webhooks": "Where this workspace sends its events.",
   // API keys moved on from Access and keys to Developers (W8, 2026-11-18), and the link goes where they are now.
-  "settings.webhooks.moved": "API keys are on your organization's Developers page; single sign-on and model keys are on Access and keys.",
+  "settings.webhooks.moved": "API keys and model keys are on your organization's Developers page; single sign-on is on Sign-in and directory.",
   "settings.webhooks.moved.link": "Open Developers",
   "settings.keys.workspace": "Workspace",
   "settings.keys.workspace.all": "All workspaces",
@@ -10579,7 +10581,7 @@ var PRODUCT_SOURCE_BASE = {
   "settings.find.instructions": "prompts, guides, rules for agents, playbook",
   "settings.find.companyData": "privacy, contacts, import, company data",
   "settings.find.integrations": "connect, apps, connectors, github, slack, google, stripe, oauth",
-  "settings.find.access": "access, sso, saml, directory, model keys, organization",
+  "settings.find.access": "access, sso, saml, directory, scim, identity provider, sign in, organization",
   "settings.find.browser": "mail, email, browser, sign in, sites",
   "settings.find.account.profile": "name, email, photo, avatar, language, locale",
   "settings.find.account.security": "password, sign in, login, 2fa, mfa, two-step, two factor, authenticator, google, github, delete account, erase",
@@ -21639,6 +21641,12 @@ var PRODUCT_SOURCE_BASE_TWO = {
   "browser.stage.rail.empty.body": "Do the task once in the page to begin.",
   "browser.stage.quit": "Quit",
   "browser.stage.finish": "Finish",
+  "browser.stage.record.describe": "Say what you are doing as you do it.",
+  "browser.stage.record.describeOff": "The microphone is off. Turn it on to describe each step out loud, or type a note under a step.",
+  "browser.stage.review.started.title": "Started",
+  "browser.stage.review.started.now": "Your start is recorded as your approval, and the run has started. You can watch it here.",
+  "browser.stage.review.approved.title": "Approved, not started yet",
+  "browser.stage.review.approved.body": "Your start is recorded as your approval. The run did not start right away. Open its page to see where it stands and to run it.",
   "browser.stage.finished": "Recording finished.",
   "browser.stage.quit.done": "Recording discarded.",
   "browser.stage.review.creating": "Creating your workflow",
@@ -23110,8 +23118,8 @@ var MODEL_SELECTION_SOURCE = {
   "product.tabs.settings": "Settings",
   "home.health.incidents.all": "See all incidents",
   "settings.developers.title": "Developers",
-  "settings.lead.developers": "Where programs and agents reach this organization, and the keys they use.",
-  "settings.find.developers": "developer, api, mcp, keys, token, integration, agent",
+  "settings.lead.developers": "Where programs and agents reach this organization, the keys they use, and your own model keys.",
+  "settings.find.developers": "developer, api, mcp, keys, token, integration, agent, model keys, byok",
   "settings.find.developers.mcp": "mcp, model context protocol, agent, claude, cursor, tools, server",
   "settings.find.developers.api": "rest, api, http, endpoint, curl, script, v1",
   "settings.developers.mcp.title": "MCP server",
@@ -23125,6 +23133,14 @@ var MODEL_SELECTION_SOURCE = {
   "settings.developers.setup": "Set up in",
   "settings.developers.setup.other": "Other clients",
   "settings.developers.setup.key": "Replace {token} with a key from API keys, below.",
+  "settings.developers.setup.where.terminal": "Run this in a terminal.",
+  "settings.developers.setup.where.cursor": "Paste this into {project} in your project, or {everywhere} for every project.",
+  "settings.developers.setup.where.vscode": "Paste this into {file} in your project. VS Code asks for the key when the server first starts and keeps it out of the file.",
+  "settings.developers.setup.claude.open": "In Claude, open Customize, then Connectors, and choose Add custom connector.",
+  "settings.developers.setup.claude.fill": "Paste the MCP address above, choose API key as the sign-in method, paste your key, and keep it sent as Authorization: Bearer.",
+  "settings.developers.setup.lovable.open": "In Lovable, open Connectors, choose Add custom, then MCP server.",
+  "settings.developers.setup.lovable.fill": "Paste the MCP address above, choose Bearer token or API key as the authentication, and paste your key.",
+  "settings.developers.setup.other.foot": "Any client that speaks MCP over HTTP and can send a header connects this way. ChatGPT cannot send a key, so it cannot connect yet.",
   "settings.developers.api.openapi": "OpenAPI description",
   "brand.moved.title": "Drafts and posts are on the Growth page now.",
   "brand.moved.body": "This page keeps the brief. Drafts, pictures, schedules, results, experiments and replies are under Growth.",
@@ -24050,6 +24066,12 @@ var PRODUCT_SOURCE = {
 // ../../packages/content/src/index.ts
 var BRAND = {
   name: "Orvay",
+  /**
+   * The name the domain spells, `orvayos.com`, as a second name a machine may match (2026-12-05, after the AI
+   * visibility audit: an assistant asked about bare "orvay" answered with a restaurant in Barcelona, and searches
+   * for the product arrive as "orvay os"). Only in structured data. The product's name on every page is `name`.
+   */
+  alternateName: "Orvay OS",
   legalName: "Orvay",
   category: "Autonomous Company Operating System",
   tagline: "Give your company a goal. Watch the work get done. And verified.",
@@ -24167,6 +24189,7 @@ var STRUCTURED_DATA = serializeJsonLd([
   organizationNode({
     siteOrigin: HOSTS.site,
     name: BRAND.name,
+    alternateName: BRAND.alternateName,
     legalName: BRAND.legalName,
     description: BRAND.description,
     logoUrl: `${HOSTS.site}/icon.svg`
@@ -25119,7 +25142,7 @@ var announce = (entries, pageUrl) => {
 };
 
 // src/build.ts
-var sourceCommit = true ? "9bb47cf51" : "unknown";
+var sourceCommit = true ? "6a2096e1a" : "unknown";
 var liveJs = true ? '"use strict";(()=>{var S=3e4,x=2,I="/summary.json",R="/",_=1e4,v=async(o,e)=>{let n=new AbortController,t=window.setTimeout(()=>n.abort(),_);try{return await fetch(o,{...e,signal:n.signal})}finally{clearTimeout(t)}},i=null,a=0,E=0,h=()=>Date.now()+E,L=o=>{let e=o.headers.get("date");if(e===null)return;let n=Date.parse(e);Number.isFinite(n)&&(E=n-Date.now())},u,c=!1,m=()=>document.getElementById("live"),b=()=>{let o=m()?.getAttribute("data-generated-at");if(o==null)return null;let e=Number(o);return Number.isFinite(e)?e:null},w=o=>{let e=new Map;for(let n of Array.from(o.querySelectorAll("[data-component]"))){let t=n.getAttribute("data-component"),r=n.getAttribute("data-state");t===null||r===null||e.set(t,{state:r,label:n.querySelector(".row-label")?.textContent?.trim()??t,word:n.querySelector(".state .sr-only")?.textContent?.trim()??n.querySelector(".state-word")?.textContent?.trim()??r})}return e},d=new Intl.RelativeTimeFormat("en",{numeric:"always"}),T=o=>{let e=Math.round(o/1e3);if(e<60)return"just now";let n=Math.round(e/60);if(n<60)return d.format(-n,"minute");let t=Math.round(n/60);return t<24?d.format(-t,"hour"):d.format(-Math.round(t/24),"day")},P=o=>{let e=document.activeElement;if(!(e instanceof HTMLElement)||!o.contains(e))return null;let n=e.closest("[data-component]"),t=n===null?null:n.getAttribute("data-component");if(n===null||t===null)return null;let r=Array.from(n.querySelectorAll(".cell")).indexOf(e);return r<0?null:{component:t,cell:r}},F=(o,e)=>{if(e!==null)for(let n of Array.from(o.querySelectorAll("[data-component]"))){if(n.getAttribute("data-component")!==e.component)continue;let t=n.querySelectorAll(".cell")[e.cell];t instanceof HTMLElement&&t.focus();return}},q=(o,e)=>{let n=document.getElementById("live-announce");if(n===null)return;let t=[];for(let[r,l]of e){let s=o.get(r);s===void 0||s.state===l.state||t.push(`${l.label}: ${l.word}.`)}t.length!==0&&(n.textContent=t.length>3?`${t.slice(0,3).join(" ")} ${t.length-3} more changed.`:t.join(" "))},y=null,g=()=>{let o=b();for(let s of Array.from(document.querySelectorAll(".age")))s.textContent=o===null?"":`, ${T(h()-o)}`;let e=document.getElementById("live-notice"),n=document.getElementById("live-notice-text");if(e===null||n===null)return;let t=a>=x?"unreachable":o!==null&&h()-o>36e5?"stale":null;if(t===y)return;if(y=t,t===null){n.textContent="",e.hidden=!0;return}let r=e.getAttribute(t==="unreachable"?"data-unreachable":"data-stale");if(r===null||r==="")return;n.textContent=r,e.hidden=!1;let l=document.getElementById("live-announce");l!==null&&(l.textContent=r)},C=async()=>{let o=await v(R,{cache:"no-store"});if(!o.ok)throw new Error(`page ${o.status}`);let n=new DOMParser().parseFromString(await o.text(),"text/html").getElementById("live"),t=m();if(n===null||t===null)throw new Error("no live region");let r=w(t),l=P(t),s=document.importNode(n,!0);t.replaceWith(s),F(s,l),q(r,w(s))},p=async()=>{if(!c){c=!0;try{let o={};i!==null&&(o["If-None-Match"]=i);let e=await v(I,{cache:"no-store",headers:o});if(L(e),e.status===304){a=0;return}if(!e.ok){a+=1;return}let n=e.headers.get("etag"),t=await e.json();a=0;let r=typeof t=="object"&&t!==null&&"generatedAt"in t?t.generatedAt:void 0;if(typeof r!="number"||r===b()){i=n;return}await C(),i=n}catch{a+=1}finally{c=!1,g()}}},A=()=>{u!==void 0&&(clearInterval(u),u=void 0)},f=()=>{A(),g(),p(),u=window.setInterval(()=>{p()},S)};m()!==null&&(g(),document.addEventListener("visibilitychange",()=>{document.hidden?A():f()}),window.addEventListener("pageshow",o=>{o.persisted&&!document.hidden&&f()}),document.hidden||f());})();\n' : "";
 var CERT_WARN_DAYS = 14;
 var readIfPresent = async (path) => {
