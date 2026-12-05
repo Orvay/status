@@ -3,10 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>File checks · Orvay Status</title>
-<meta name="description" content="A recorded incident affecting File checks.">
+<title>File checks, 29 Nov 2026 · Orvay Status</title>
+<meta name="description" content="A recorded incident affecting File checks, first seen 29 Nov 2026, 08:00 UTC, with each check that followed.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://status.orvayos.com/incidents/file-checks-2026-11-29-0800/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Orvay Status">
+<meta property="og:title" content="File checks, 29 Nov 2026 · Orvay Status">
+<meta property="og:description" content="A recorded incident affecting File checks, first seen 29 Nov 2026, 08:00 UTC, with each check that followed.">
+<meta property="og:url" content="https://status.orvayos.com/incidents/file-checks-2026-11-29-0800/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://orvayos.com/#organization","name":"Orvay","legalName":"Orvay","description":"Orvay is software for running a company with AI agents. It proposes what your company should do next, asks before anything leaves your systems, and proves what happened afterwards.","url":"https://orvayos.com","logo":"https://orvayos.com/icon.svg"},{"@type":"WebSite","@id":"https://status.orvayos.com/#website","url":"https://status.orvayos.com","name":"Orvay Status","description":"Live operational status for Orvay, with the way each component is measured stated beside it.","inLanguage":"en","publisher":{"@id":"https://orvayos.com/#organization"}}]}</script>
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icon.svg">
 <link rel="alternate" type="application/atom+xml" title="Orvay Status" href="/history.atom">
@@ -486,6 +493,12 @@
      like this"). Was 24px, Lovable's plan dialog (`rounded-6`, 2026-10-23).
      The sheet's step now, not a rounder one. Nothing rebinds it. */
   --o-radius-dialog: 1rem;
+  /* THE AGENT STAGE'S BROWSER WINDOW, 18px (2026-12-04, the operator, beside
+     warmwind's measured window at 16 to 20px at 1440 wide: "ours look nearly
+     square"). A step of its own because the app scope rebinds --o-radius-md to
+     6px, which is what the window read before. The page inside takes this less
+     the window's inset, so its corners follow the same curve. Nothing rebinds it. */
+  --o-radius-window: 18px;
   /* THE COMPOSER'S CORNER (phase 3, 2026-10-21). The one surface between the
      two shapes above, on purpose: at paper's 12px the composer reads as a form
      field, and at a pill it cannot hold three lines. Declared once here and
@@ -2001,6 +2014,20 @@
      material.test.ts enumerates every --o-glass-ink* token and holds each to
      4.5:1 against a white photograph, so adding one later is allowed and being
      illegible is not. */
+  /* FROST: THE LIGHT PANE, for a photograph that is itself light (the agent's
+     stage, 2026-12-03, over the landing hero, whose ground is near white with
+     pale rays). The dark pane above needs a 74% scrim to read over white,
+     which on a pale picture is a black slab; the reference's own step card on
+     its pale wallpaper is a light one. So the pane is white at 72% and the ink
+     is the measured ink, fixed like the scrim it is mixed from.
+
+     Bounded against the opposite worst case to the dark pane's: over a BLACK
+     photograph, which no picture can be darker than, frost ink measures 8.8:1.
+     material.test.ts holds it to 7:1 there and over white, so the guarantee
+     does not depend on which picture is installed. Theme-invariant, like every
+     glass token: the photograph does not know the reader's theme. */
+  --o-glass-frost: color-mix(in oklab, white 72%, transparent);
+  --o-glass-frost-ink: var(--o-glass-scrim);
   /* Panels on a photographic ground are separated by the WALLPAPER showing
      through, never by a divider. There is no line token here on purpose. */
 
