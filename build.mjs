@@ -1431,6 +1431,11 @@ var SITE_ORIGINS = [HOSTS.site, "https://www.orvayos.com"];
 var INDEXNOW_KEY = "92dc66580ea0e083f70baa9f490b84fa";
 var INDEXNOW_KEY_PATH = "/indexnow-key.txt";
 var INDEXABLE_HOSTS = [HOSTS.site, HOSTS.docs, HOSTS.status];
+var VISIT_COUNTING = {
+  origin: "https://api.zenovay.com",
+  scriptUrl: "https://api.zenovay.com/z.js",
+  siteId: "ZV_hfyihPlCG3qKFHVytCUFgEkh"
+};
 var LOGIN_PATH = "/login";
 var SIGN_UP_PATH = `${LOGIN_PATH}?mode=new`;
 var STUDIO_PATH = "/studio";
@@ -21615,7 +21620,7 @@ var PRODUCT_SOURCE_BASE_TWO = {
   "browser.showMe.title": "Show me",
   "browser.showMe.button": "Show me",
   "browser.showMe.busy": "Opening the browser",
-  "browser.showMe.lead": "On {host}. Pressing Show me opens the agent's browser, gives you control and starts recording. Do the task once, then press Stop.",
+  "browser.showMe.lead": "On {host}. Pressing Show me opens the agent's browser, gives you control and starts recording. Do the task once, then end the recording.",
   "browser.showMe.settings": "Open Settings, Browser",
   "browser.showMe.noAgent": "This company has no main agent, so there is no browser to show it in.",
   "browser.showMe.busyBy": "{name} is using this site's sign-in. Press Show me again when they are done.",
@@ -21623,7 +21628,7 @@ var PRODUCT_SOURCE_BASE_TWO = {
   "browser.pane.record.start": "Record",
   "browser.pane.record.stop": "Stop",
   "browser.pane.record.recording": "Recording",
-  "browser.pane.record.started": "Recording. Do the task once, then press Stop.",
+  "browser.pane.record.started": "Recording. Do the task once, then end the recording.",
   "browser.pane.record.releaseConfirm": "Returning control stops the recording first.",
   "browser.pane.record.stopAndRelease": "Stop and return control",
   "browser.pane.record.keepRecording": "Keep recording",
@@ -23115,7 +23120,12 @@ var MODEL_SELECTION_SOURCE = {
   "settings.developers.api.title": "REST API",
   "settings.developers.api.lead": "A script or another system calls this address with an API key. Every call goes through the same gates as a person.",
   "settings.developers.api.docs": "The REST API in the docs",
-  "settings.developers.address": "Address",
+  // What is pasted into a client, under each address (2026-12-05): the group of clients, the clients that are not
+  // named, where the key comes from, and the API's machine-readable description.
+  "settings.developers.setup": "Set up in",
+  "settings.developers.setup.other": "Other clients",
+  "settings.developers.setup.key": "Replace {token} with a key from API keys, below.",
+  "settings.developers.api.openapi": "OpenAPI description",
   "brand.moved.title": "Drafts and posts are on the Growth page now.",
   "brand.moved.body": "This page keeps the brief. Drafts, pictures, schedules, results, experiments and replies are under Growth.",
   "brand.moved.open": "Open Growth",
@@ -24169,6 +24179,7 @@ var STRUCTURED_DATA = serializeJsonLd([
     inLanguage: "en"
   })
 ]);
+var VISIT_COUNTER = `<script defer data-tracking-code="${esc(VISIT_COUNTING.siteId)}" src="${esc(VISIT_COUNTING.scriptUrl)}"></script>`;
 var shell = (input) => `<!doctype html>
 <html lang="en" data-theme="light">
 <head>
@@ -24179,7 +24190,8 @@ var shell = (input) => `<!doctype html>
 <meta name="robots" content="${esc(input.robots ?? "index, follow")}">
 ${input.canonical === void 0 ? "" : `<link rel="canonical" href="${esc(input.canonical)}">`}
 ${socialTags(input)}
-${input.robots === void 0 ? `<script type="application/ld+json">${STRUCTURED_DATA}</script>` : ""}
+${input.robots === void 0 ? `<script type="application/ld+json">${STRUCTURED_DATA}</script>
+${VISIT_COUNTER}` : ""}
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icon.svg">
 <link rel="alternate" type="application/atom+xml" title="${esc(BRAND.name)} Status" href="/history.atom">
@@ -25107,7 +25119,7 @@ var announce = (entries, pageUrl) => {
 };
 
 // src/build.ts
-var sourceCommit = true ? "91960bdc0" : "unknown";
+var sourceCommit = true ? "9bb47cf51" : "unknown";
 var liveJs = true ? '"use strict";(()=>{var S=3e4,x=2,I="/summary.json",R="/",_=1e4,v=async(o,e)=>{let n=new AbortController,t=window.setTimeout(()=>n.abort(),_);try{return await fetch(o,{...e,signal:n.signal})}finally{clearTimeout(t)}},i=null,a=0,E=0,h=()=>Date.now()+E,L=o=>{let e=o.headers.get("date");if(e===null)return;let n=Date.parse(e);Number.isFinite(n)&&(E=n-Date.now())},u,c=!1,m=()=>document.getElementById("live"),b=()=>{let o=m()?.getAttribute("data-generated-at");if(o==null)return null;let e=Number(o);return Number.isFinite(e)?e:null},w=o=>{let e=new Map;for(let n of Array.from(o.querySelectorAll("[data-component]"))){let t=n.getAttribute("data-component"),r=n.getAttribute("data-state");t===null||r===null||e.set(t,{state:r,label:n.querySelector(".row-label")?.textContent?.trim()??t,word:n.querySelector(".state .sr-only")?.textContent?.trim()??n.querySelector(".state-word")?.textContent?.trim()??r})}return e},d=new Intl.RelativeTimeFormat("en",{numeric:"always"}),T=o=>{let e=Math.round(o/1e3);if(e<60)return"just now";let n=Math.round(e/60);if(n<60)return d.format(-n,"minute");let t=Math.round(n/60);return t<24?d.format(-t,"hour"):d.format(-Math.round(t/24),"day")},P=o=>{let e=document.activeElement;if(!(e instanceof HTMLElement)||!o.contains(e))return null;let n=e.closest("[data-component]"),t=n===null?null:n.getAttribute("data-component");if(n===null||t===null)return null;let r=Array.from(n.querySelectorAll(".cell")).indexOf(e);return r<0?null:{component:t,cell:r}},F=(o,e)=>{if(e!==null)for(let n of Array.from(o.querySelectorAll("[data-component]"))){if(n.getAttribute("data-component")!==e.component)continue;let t=n.querySelectorAll(".cell")[e.cell];t instanceof HTMLElement&&t.focus();return}},q=(o,e)=>{let n=document.getElementById("live-announce");if(n===null)return;let t=[];for(let[r,l]of e){let s=o.get(r);s===void 0||s.state===l.state||t.push(`${l.label}: ${l.word}.`)}t.length!==0&&(n.textContent=t.length>3?`${t.slice(0,3).join(" ")} ${t.length-3} more changed.`:t.join(" "))},y=null,g=()=>{let o=b();for(let s of Array.from(document.querySelectorAll(".age")))s.textContent=o===null?"":`, ${T(h()-o)}`;let e=document.getElementById("live-notice"),n=document.getElementById("live-notice-text");if(e===null||n===null)return;let t=a>=x?"unreachable":o!==null&&h()-o>36e5?"stale":null;if(t===y)return;if(y=t,t===null){n.textContent="",e.hidden=!0;return}let r=e.getAttribute(t==="unreachable"?"data-unreachable":"data-stale");if(r===null||r==="")return;n.textContent=r,e.hidden=!1;let l=document.getElementById("live-announce");l!==null&&(l.textContent=r)},C=async()=>{let o=await v(R,{cache:"no-store"});if(!o.ok)throw new Error(`page ${o.status}`);let n=new DOMParser().parseFromString(await o.text(),"text/html").getElementById("live"),t=m();if(n===null||t===null)throw new Error("no live region");let r=w(t),l=P(t),s=document.importNode(n,!0);t.replaceWith(s),F(s,l),q(r,w(s))},p=async()=>{if(!c){c=!0;try{let o={};i!==null&&(o["If-None-Match"]=i);let e=await v(I,{cache:"no-store",headers:o});if(L(e),e.status===304){a=0;return}if(!e.ok){a+=1;return}let n=e.headers.get("etag"),t=await e.json();a=0;let r=typeof t=="object"&&t!==null&&"generatedAt"in t?t.generatedAt:void 0;if(typeof r!="number"||r===b()){i=n;return}await C(),i=n}catch{a+=1}finally{c=!1,g()}}},A=()=>{u!==void 0&&(clearInterval(u),u=void 0)},f=()=>{A(),g(),p(),u=window.setInterval(()=>{p()},S)};m()!==null&&(g(),document.addEventListener("visibilitychange",()=>{document.hidden?A():f()}),window.addEventListener("pageshow",o=>{o.persisted&&!document.hidden&&f()}),document.hidden||f());})();\n' : "";
 var CERT_WARN_DAYS = 14;
 var readIfPresent = async (path) => {
