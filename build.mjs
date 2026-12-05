@@ -6819,7 +6819,7 @@ var PRODUCT_SOURCE_BASE = {
   "history.record.download": "Download the full record",
   // The Organization page's Audit log section (ADR-0215): the log is not built; its door and its shape are.
   "org.audit.title": "Audit log",
-  "org.audit.body": "One list of what happened in every workspace of the organization, with filters, search and an export. Each workspace also keeps its own History, and its full record downloads on every plan.",
+  "org.audit.body": "Each workspace keeps its own History, and its full record downloads on every plan. The list across every workspace is Audit log, in the sidebar.",
   "org.audit.history.label": "History of this workspace",
   "org.audit.history.body": "Every proposal, decision, run, check and halt in the workspace you are in, checked in your browser.",
   "org.audit.history.open": "Open History",
@@ -11218,6 +11218,8 @@ var PRODUCT_SOURCE_BASE = {
      one/other ternary, which §5b rule 8 forbids because fr, it, es and pt
      resolve to many/one/other. */
   "home.trail.open": "See all activity",
+  // What a screen reader hears for the count beside it: a label and a value, so no plural rule is needed (§8b).
+  "home.trail.unread": "Unread: {count}",
   "activity.none": "Nothing has been recorded for this company.",
   "activity.count": {
     one: "{count} entry, newest last.",
@@ -12587,6 +12589,8 @@ var PRODUCT_SOURCE_BASE = {
   "settings.sso.lead": "People at your domain sign in through your identity provider.",
   "settings.sso.invited-only": "Invited people only, unless you turn on provisioning.",
   "settings.sso.form.heading": "Connect an identity provider",
+  // The first band of the connection page's card: what identifies the provider (2026-12-05).
+  "settings.sso.form.identity": "Your identity provider",
   "settings.sso.form.domain.label": "Email domain",
   "settings.sso.form.domain.hint": "The part after the @, for example acme.com.",
   "settings.sso.form.issuer.label": "Issuer URL",
@@ -23138,6 +23142,7 @@ var MODEL_SELECTION_SOURCE = {
   "settings.developers.setup.where.vscode": "Paste this into {file} in your project. VS Code asks for the key when the server first starts and keeps it out of the file.",
   "settings.developers.setup.claude.open": "In Claude, open Customize, then Connectors, and choose Add custom connector.",
   "settings.developers.setup.claude.fill": "Paste the MCP address above, choose API key as the sign-in method, paste your key, and keep it sent as Authorization: Bearer.",
+  "settings.developers.setup.claude.shared": "On a Claude Team or Enterprise plan, an owner adds the connector once and every member uses that one key, so Orvay records their work as the key's owner. Where you need to know who did what, have each person connect with a key of their own, from Claude Code or another client listed here.",
   "settings.developers.setup.lovable.open": "In Lovable, open Connectors, choose Add custom, then MCP server.",
   "settings.developers.setup.lovable.fill": "Paste the MCP address above, choose Bearer token or API key as the authentication, and paste your key.",
   "settings.developers.setup.other.foot": "Any client that speaks MCP over HTTP and can send a header connects this way. ChatGPT cannot send a key, so it cannot connect yet.",
@@ -25142,7 +25147,7 @@ var announce = (entries, pageUrl) => {
 };
 
 // src/build.ts
-var sourceCommit = true ? "6a2096e1a" : "unknown";
+var sourceCommit = true ? "32e0a3230" : "unknown";
 var liveJs = true ? '"use strict";(()=>{var S=3e4,x=2,I="/summary.json",R="/",_=1e4,v=async(o,e)=>{let n=new AbortController,t=window.setTimeout(()=>n.abort(),_);try{return await fetch(o,{...e,signal:n.signal})}finally{clearTimeout(t)}},i=null,a=0,E=0,h=()=>Date.now()+E,L=o=>{let e=o.headers.get("date");if(e===null)return;let n=Date.parse(e);Number.isFinite(n)&&(E=n-Date.now())},u,c=!1,m=()=>document.getElementById("live"),b=()=>{let o=m()?.getAttribute("data-generated-at");if(o==null)return null;let e=Number(o);return Number.isFinite(e)?e:null},w=o=>{let e=new Map;for(let n of Array.from(o.querySelectorAll("[data-component]"))){let t=n.getAttribute("data-component"),r=n.getAttribute("data-state");t===null||r===null||e.set(t,{state:r,label:n.querySelector(".row-label")?.textContent?.trim()??t,word:n.querySelector(".state .sr-only")?.textContent?.trim()??n.querySelector(".state-word")?.textContent?.trim()??r})}return e},d=new Intl.RelativeTimeFormat("en",{numeric:"always"}),T=o=>{let e=Math.round(o/1e3);if(e<60)return"just now";let n=Math.round(e/60);if(n<60)return d.format(-n,"minute");let t=Math.round(n/60);return t<24?d.format(-t,"hour"):d.format(-Math.round(t/24),"day")},P=o=>{let e=document.activeElement;if(!(e instanceof HTMLElement)||!o.contains(e))return null;let n=e.closest("[data-component]"),t=n===null?null:n.getAttribute("data-component");if(n===null||t===null)return null;let r=Array.from(n.querySelectorAll(".cell")).indexOf(e);return r<0?null:{component:t,cell:r}},F=(o,e)=>{if(e!==null)for(let n of Array.from(o.querySelectorAll("[data-component]"))){if(n.getAttribute("data-component")!==e.component)continue;let t=n.querySelectorAll(".cell")[e.cell];t instanceof HTMLElement&&t.focus();return}},q=(o,e)=>{let n=document.getElementById("live-announce");if(n===null)return;let t=[];for(let[r,l]of e){let s=o.get(r);s===void 0||s.state===l.state||t.push(`${l.label}: ${l.word}.`)}t.length!==0&&(n.textContent=t.length>3?`${t.slice(0,3).join(" ")} ${t.length-3} more changed.`:t.join(" "))},y=null,g=()=>{let o=b();for(let s of Array.from(document.querySelectorAll(".age")))s.textContent=o===null?"":`, ${T(h()-o)}`;let e=document.getElementById("live-notice"),n=document.getElementById("live-notice-text");if(e===null||n===null)return;let t=a>=x?"unreachable":o!==null&&h()-o>36e5?"stale":null;if(t===y)return;if(y=t,t===null){n.textContent="",e.hidden=!0;return}let r=e.getAttribute(t==="unreachable"?"data-unreachable":"data-stale");if(r===null||r==="")return;n.textContent=r,e.hidden=!1;let l=document.getElementById("live-announce");l!==null&&(l.textContent=r)},C=async()=>{let o=await v(R,{cache:"no-store"});if(!o.ok)throw new Error(`page ${o.status}`);let n=new DOMParser().parseFromString(await o.text(),"text/html").getElementById("live"),t=m();if(n===null||t===null)throw new Error("no live region");let r=w(t),l=P(t),s=document.importNode(n,!0);t.replaceWith(s),F(s,l),q(r,w(s))},p=async()=>{if(!c){c=!0;try{let o={};i!==null&&(o["If-None-Match"]=i);let e=await v(I,{cache:"no-store",headers:o});if(L(e),e.status===304){a=0;return}if(!e.ok){a+=1;return}let n=e.headers.get("etag"),t=await e.json();a=0;let r=typeof t=="object"&&t!==null&&"generatedAt"in t?t.generatedAt:void 0;if(typeof r!="number"||r===b()){i=n;return}await C(),i=n}catch{a+=1}finally{c=!1,g()}}},A=()=>{u!==void 0&&(clearInterval(u),u=void 0)},f=()=>{A(),g(),p(),u=window.setInterval(()=>{p()},S)};m()!==null&&(g(),document.addEventListener("visibilitychange",()=>{document.hidden?A():f()}),window.addEventListener("pageshow",o=>{o.persisted&&!document.hidden&&f()}),document.hidden||f());})();\n' : "";
 var CERT_WARN_DAYS = 14;
 var readIfPresent = async (path) => {
