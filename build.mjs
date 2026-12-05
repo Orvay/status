@@ -2651,7 +2651,7 @@ var PLANS = {
     priceMinor: 2000n,
     // 100 credits, $6.00 of model spend, 30% of price.
     allowanceMinor: 600n,
-    features: ["console_ask", "console_propose", "voice", "site_unbranded", "integration_mcp", "goal_schedule", "meetings"],
+    features: ["console_ask", "console_propose", "voice", "site_unbranded", "integration_mcp", "goal_schedule", "outside_execution", "meetings"],
     limits: { members: 5, departments: 3, concurrentRuns: 2, concurrentCrossings: 4, mcpServers: 1, workspaces: 2 },
     storageGb: 20,
     maxFileBytes: 2147483648,
@@ -2670,6 +2670,7 @@ var PLANS = {
       "site_unbranded",
       "integration_mcp",
       "goal_schedule",
+      "outside_execution",
       "meetings",
       "organization_audit_log"
     ],
@@ -2686,6 +2687,7 @@ var PLANS = {
     features: [
       "integration_mcp",
       "goal_schedule",
+      "outside_execution",
       "console_ask",
       "console_propose",
       "site_export",
@@ -2716,6 +2718,7 @@ var PLANS = {
     features: [
       "integration_mcp",
       "goal_schedule",
+      "outside_execution",
       "console_ask",
       "console_propose",
       "site_export",
@@ -2751,6 +2754,7 @@ var PLANS = {
     features: [
       "integration_mcp",
       "goal_schedule",
+      "outside_execution",
       "console_ask",
       "console_propose",
       "sso",
@@ -6868,6 +6872,37 @@ var PRODUCT_SOURCE_BASE = {
   "org.auditlog.who.orvay": "Orvay",
   // WHICH NOTE a `signal.observed` entry is, one sentence per word its writer gave it (2026-12-05). They were
   // all said as "Something was noted". A word with no sentence here is still said that way (`audit-log-words.ts`).
+  // A note with no exact sentence, said by its family (2026-12-05, `SIGNAL_FAMILIES` in `audit-log-words.ts`).
+  "org.auditlog.family.growth": "Growth work changed",
+  "org.auditlog.family.agent": "An agent was changed",
+  "org.auditlog.family.apiKey": "An API key changed",
+  "org.auditlog.family.approval": "An approval changed",
+  "org.auditlog.family.billing": "Billing changed",
+  "org.auditlog.family.file": "A file changed",
+  "org.auditlog.family.privateFiles": "Access to private files changed",
+  "org.auditlog.family.company": "The company's settings changed",
+  "org.auditlog.family.agentGoal": "A goal from the Agent tab changed",
+  "org.auditlog.family.contactForm": "The contact form changed",
+  "org.auditlog.family.work": "A piece of work changed",
+  "org.auditlog.family.domain": "A domain changed",
+  "org.auditlog.family.funnel": "A funnel changed",
+  "org.auditlog.family.goal": "A goal changed",
+  "org.auditlog.family.guide": "A guide changed",
+  "org.auditlog.family.instructions": "The instructions changed",
+  "org.auditlog.family.incident": "An incident changed",
+  "org.auditlog.family.listing": "A listing kit changed",
+  "org.auditlog.family.mailbox": "A connected mailbox was used",
+  "org.auditlog.family.meeting": "A meeting changed",
+  "org.auditlog.family.member": "A member's settings changed",
+  "org.auditlog.family.memberList": "The member list was exported",
+  "org.auditlog.family.organization": "The organization's details changed",
+  "org.auditlog.family.publicFeed": "The public feed changed",
+  "org.auditlog.family.readings": "Figures were read from a connected source",
+  "org.auditlog.family.room": "Something happened in a room",
+  "org.auditlog.family.statusPage": "The status page changed",
+  "org.auditlog.family.support": "A support ticket changed",
+  "org.auditlog.family.unattended": "Orvay worked on its goals by itself",
+  "org.auditlog.family.workflow": "A workflow changed",
   "org.auditlog.signal.mailbox.read": "A connected mailbox was read",
   "org.auditlog.signal.mailbox.searched": "A connected mailbox was searched",
   "org.auditlog.signal.room.created": "A room was created",
@@ -7771,6 +7806,9 @@ var PRODUCT_SOURCE_BASE = {
   "pricing.feature.meetings.detail": "Invite an Orvay agent into a Google Meet or Microsoft Teams call. The time it spends there uses credits.",
   "pricing.feature.organization_audit_log.name": "Organization audit log",
   "pricing.feature.organization_audit_log.detail": "One list of what happened in every workspace of your organization, with filters, search and an export of what the filters show. Each workspace's own History, and its full record, stay on every plan.",
+  // An agent outside Orvay doing approved work itself, Standard and up (2026-12-05, `outside_execution`).
+  "pricing.feature.outside_execution.name": "Outside agents doing the work",
+  "pricing.feature.outside_execution.detail": "An agent you run yourself, connected with an API key, can take approved work and do it: it claims the work, does it on its own machine and reports back, and Orvay checks the result with its own connection. Reading, asking and proposing through a key stay on every plan.",
   "pricing.feature.console_ask.name": "Asking the Agent",
   "pricing.feature.console_ask.detail": "Ask about your company in the Agent tab and get an answer from what Orvay knows about it. Each answer is paid from your credits, on every plan.",
   "pricing.feature.console_propose.name": "Proposing work from the Agent tab",
@@ -12156,6 +12194,7 @@ var PRODUCT_SOURCE_BASE = {
   "pricing.free.limits.propose": "Proposing work from the Agent tab. On Free it answers questions, shows what is waiting and says why something was refused.",
   "pricing.free.limits.voice": "Answering a call in the browser.",
   "pricing.free.limits.unbranded": "A published website without the small Orvay mark in its corner.",
+  "pricing.free.limits.outside": "Handing approved work to an agent you run yourself. On Free an agent connected with an API key can read, ask and propose, and Orvay's own agents do the approved work.",
   "pricing.free.limits.packs": "Buying extra credits. When Free's credits run out, new work is refused until they renew, and nothing is charged.",
   "pricing.ladder.actions": "Enough for roughly {fewest} to {most} delivered actions, depending which kind.",
   "pricing.differs.heading": "Two things here work differently",
@@ -12817,6 +12856,55 @@ var PRODUCT_SOURCE_BASE = {
   "seo.title.integration": "{name} integration: what {brand} can do with it",
   "seo.title.department": "{name} run by AI agents, with your approval",
   "seo.title.comparison": "{brand} vs {name}: a comparison with sources",
+  // GUIDES (2026-12-05, ADR-0245): two how-to pages the audits asked for. General advice first, in steps a reader can
+  // follow with any tool; one closing paragraph each on how Orvay does it, which states only what the laws already say.
+  "guides.eyebrow": "Guide",
+  "guides.orvay.heading": "How {brand} does it",
+  "guides.verify.title": "How to verify an AI agent did the work",
+  "guides.verify.meta.description": "An agent saying done is a claim, not proof. Five steps to check the result of an AI agent with evidence the agent did not write, and the three mistakes that make a check worthless.",
+  "guides.verify.lead": "Do not ask the agent. Check the result with something the agent did not produce: the page that should now exist, the record that should have changed, the response a server gives. An agent saying done is a claim, and the check is the evidence.",
+  "guides.verify.steps.heading": "Five steps",
+  "guides.verify.steps.1.title": "State the outcome before the work starts",
+  "guides.verify.steps.1.body": "Write down what must be true afterwards, in a form something can check: an address that answers, a file with given content, a record with a given value.",
+  "guides.verify.steps.2.title": "Pick evidence the agent cannot write",
+  "guides.verify.steps.2.body": "An exit code, a server response, a database read, a screenshot taken by a separate tool. A summary written by the agent is not evidence.",
+  "guides.verify.steps.3.title": "Let something else do the checking",
+  "guides.verify.steps.3.body": "A different process, a different model or a person. Whatever did the work must not be what confirms it.",
+  "guides.verify.steps.4.title": "Keep the evidence with the result",
+  "guides.verify.steps.4.body": "Store what was checked, when and by what, next to the record of the work, so the answer can be read again later.",
+  "guides.verify.steps.5.title": "Treat a failed check as a result",
+  "guides.verify.steps.5.body": "A check that fails is information. Record it, and run the work again as a new attempt rather than editing the old one.",
+  "guides.verify.mistakes.heading": "Three mistakes that make a check worthless",
+  "guides.verify.mistakes.1": "Asking the same model to grade its own answer.",
+  "guides.verify.mistakes.2": "Accepting a log line as proof that the outside world changed.",
+  "guides.verify.mistakes.3": "Checking that a command ran rather than what it changed.",
+  "guides.verify.orvay.lead": "In {brand} whatever proposes an action never verifies it: each result is checked by a different actor, and the evidence is kept with the record and labelled as live or simulated.",
+  "guides.approval.title": "Which AI agent actions should wait for a person",
+  "guides.approval.meta.description": "Four kinds of AI agent action should wait for a person: the irreversible, the ones that spend money, the ones that speak outside the company, and the ones that change access. How to approve them without approving everything.",
+  "guides.approval.lead": "The ones you cannot take back, the ones that spend money, the ones that speak to people outside the company, and the ones that change who may do what. Everything else can run, with a record.",
+  "guides.approval.kinds.heading": "What should wait",
+  "guides.approval.kinds.irreversible.term": "What cannot be undone",
+  "guides.approval.kinds.irreversible.detail": "Deleting data, merging into a main branch, publishing where it cannot be unpublished.",
+  "guides.approval.kinds.money.term": "Money",
+  "guides.approval.kinds.money.detail": "Payments, refunds, purchases, and anything that changes a price or a plan.",
+  "guides.approval.kinds.outward.term": "Words that leave the company",
+  "guides.approval.kinds.outward.detail": "A first message to somebody, a public post, a reply sent under a person's name.",
+  "guides.approval.kinds.access.term": "Access",
+  "guides.approval.kinds.access.detail": "Granting a role, inviting a member, connecting a tool, replacing a credential.",
+  "guides.approval.kinds.people.term": "Personal data in bulk",
+  "guides.approval.kinds.people.detail": "Exports, imports and erasures that affect people who are not in the room.",
+  "guides.approval.how.heading": "Three ways to say yes",
+  "guides.approval.how.1.title": "Once",
+  "guides.approval.how.1.body": "For a single action you want to read first.",
+  "guides.approval.how.2.title": "Standing",
+  "guides.approval.how.2.body": "For a kind of action you have seen often enough to trust, such as a reply to an existing customer.",
+  "guides.approval.how.3.title": "Up to a limit",
+  "guides.approval.how.3.body": "For money or volume: yes, but not above this amount or this many.",
+  "guides.approval.avoid.heading": "Three things to avoid",
+  "guides.approval.avoid.1": "An approval that is only yes or no and cannot say what it covered.",
+  "guides.approval.avoid.2": "Asking for approval on everything, which teaches people to press yes without reading.",
+  "guides.approval.avoid.3": "Letting the agent decide which of its own actions need approval.",
+  "guides.approval.orvay.lead": "In {brand} every action passes one gate with eight checks in a fixed order. An approval is granted once, standing or bounded by a limit, and is stored in that shape, so it can say later what it covered.",
   // NEW PAGES (2026-12-05, after the SEO and AI visibility audits): the category definition, the Polsia alternatives
   // page, the builders audience page and one glossary term. The alternatives page prints the comparison pages' own
   // reviewed lines for each product and adds only what is here.
@@ -24171,8 +24259,12 @@ var BRAND = {
    * why each verb is one a department page already uses: the marketing department writes and publishes, the mailbox
    * answers what arrives, leads are qualified and never contacted cold. It does NOT say "handles all your marketing"
    * or "sends your emails": an outbound message to somebody who has not written first is refused at the consent gate.
+   *
+   * WIDENED THE SAME EVENING, by the operator: "the whole company" and the connectors belong in it. The landing page
+   * already says one system runs the whole company, and the four tools named are `connectable` in `@orvay/integrations`
+   * (checked that day; a tool that stops connecting leaves this sentence). Still no promise of outreach.
    */
-  description: "Orvay runs your company's day-to-day work with AI agents: it writes and publishes your marketing, answers the email that arrives, qualifies leads and keeps operations moving. You set the goal. It asks you before anything irreversible, and shows proof of what was done."
+  description: "Orvay runs your whole company with AI agents, across seven departments and the tools you already use, from Gmail and Stripe to GitHub and HubSpot. You set the goal. It asks you before anything irreversible, and shows proof of what was done."
 };
 var HERO_LEAD = "The wait is part of the";
 var HERO_ACCENT = "journey.";
@@ -25221,7 +25313,7 @@ var announce = (entries, pageUrl) => {
 };
 
 // src/build.ts
-var sourceCommit = true ? "fd816f64d" : "unknown";
+var sourceCommit = true ? "236b0ab83" : "unknown";
 var liveJs = true ? '"use strict";(()=>{var S=3e4,x=2,I="/summary.json",R="/",_=1e4,v=async(o,e)=>{let n=new AbortController,t=window.setTimeout(()=>n.abort(),_);try{return await fetch(o,{...e,signal:n.signal})}finally{clearTimeout(t)}},i=null,a=0,E=0,h=()=>Date.now()+E,L=o=>{let e=o.headers.get("date");if(e===null)return;let n=Date.parse(e);Number.isFinite(n)&&(E=n-Date.now())},u,c=!1,m=()=>document.getElementById("live"),b=()=>{let o=m()?.getAttribute("data-generated-at");if(o==null)return null;let e=Number(o);return Number.isFinite(e)?e:null},w=o=>{let e=new Map;for(let n of Array.from(o.querySelectorAll("[data-component]"))){let t=n.getAttribute("data-component"),r=n.getAttribute("data-state");t===null||r===null||e.set(t,{state:r,label:n.querySelector(".row-label")?.textContent?.trim()??t,word:n.querySelector(".state .sr-only")?.textContent?.trim()??n.querySelector(".state-word")?.textContent?.trim()??r})}return e},d=new Intl.RelativeTimeFormat("en",{numeric:"always"}),T=o=>{let e=Math.round(o/1e3);if(e<60)return"just now";let n=Math.round(e/60);if(n<60)return d.format(-n,"minute");let t=Math.round(n/60);return t<24?d.format(-t,"hour"):d.format(-Math.round(t/24),"day")},P=o=>{let e=document.activeElement;if(!(e instanceof HTMLElement)||!o.contains(e))return null;let n=e.closest("[data-component]"),t=n===null?null:n.getAttribute("data-component");if(n===null||t===null)return null;let r=Array.from(n.querySelectorAll(".cell")).indexOf(e);return r<0?null:{component:t,cell:r}},F=(o,e)=>{if(e!==null)for(let n of Array.from(o.querySelectorAll("[data-component]"))){if(n.getAttribute("data-component")!==e.component)continue;let t=n.querySelectorAll(".cell")[e.cell];t instanceof HTMLElement&&t.focus();return}},q=(o,e)=>{let n=document.getElementById("live-announce");if(n===null)return;let t=[];for(let[r,l]of e){let s=o.get(r);s===void 0||s.state===l.state||t.push(`${l.label}: ${l.word}.`)}t.length!==0&&(n.textContent=t.length>3?`${t.slice(0,3).join(" ")} ${t.length-3} more changed.`:t.join(" "))},y=null,g=()=>{let o=b();for(let s of Array.from(document.querySelectorAll(".age")))s.textContent=o===null?"":`, ${T(h()-o)}`;let e=document.getElementById("live-notice"),n=document.getElementById("live-notice-text");if(e===null||n===null)return;let t=a>=x?"unreachable":o!==null&&h()-o>36e5?"stale":null;if(t===y)return;if(y=t,t===null){n.textContent="",e.hidden=!0;return}let r=e.getAttribute(t==="unreachable"?"data-unreachable":"data-stale");if(r===null||r==="")return;n.textContent=r,e.hidden=!1;let l=document.getElementById("live-announce");l!==null&&(l.textContent=r)},C=async()=>{let o=await v(R,{cache:"no-store"});if(!o.ok)throw new Error(`page ${o.status}`);let n=new DOMParser().parseFromString(await o.text(),"text/html").getElementById("live"),t=m();if(n===null||t===null)throw new Error("no live region");let r=w(t),l=P(t),s=document.importNode(n,!0);t.replaceWith(s),F(s,l),q(r,w(s))},p=async()=>{if(!c){c=!0;try{let o={};i!==null&&(o["If-None-Match"]=i);let e=await v(I,{cache:"no-store",headers:o});if(L(e),e.status===304){a=0;return}if(!e.ok){a+=1;return}let n=e.headers.get("etag"),t=await e.json();a=0;let r=typeof t=="object"&&t!==null&&"generatedAt"in t?t.generatedAt:void 0;if(typeof r!="number"||r===b()){i=n;return}await C(),i=n}catch{a+=1}finally{c=!1,g()}}},A=()=>{u!==void 0&&(clearInterval(u),u=void 0)},f=()=>{A(),g(),p(),u=window.setInterval(()=>{p()},S)};m()!==null&&(g(),document.addEventListener("visibilitychange",()=>{document.hidden?A():f()}),window.addEventListener("pageshow",o=>{o.persisted&&!document.hidden&&f()}),document.hidden||f());})();\n' : "";
 var CERT_WARN_DAYS = 14;
 var readIfPresent = async (path) => {
