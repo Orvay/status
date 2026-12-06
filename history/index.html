@@ -2586,6 +2586,8 @@
 :root {
   --docs-page-bg: var(--bg-canvas);
   --docs-card-bg: var(--bg-raised);
+  /* A tile inside the card (a section's pages, prev and next): the card's own ground here, where nothing is lighter. */
+  --docs-tile-bg: var(--bg-raised);
   --docs-card-line: var(--line-rule);
   --docs-card-radius: var(--o-radius-lg);
 
@@ -3139,6 +3141,7 @@
   --app-module-bg: var(--bg-canvas);
   --bg-subtle: var(--o-workbench-shell);
   --bg-raised: var(--o-workbench-raised);
+  --docs-tile-bg: var(--bg-raised);
   --bg-component: var(--o-workbench-bubble);
   --bg-hover: var(--o-workbench-hover);
   --bg-active: var(--o-workbench-active);
@@ -3400,9 +3403,10 @@
   --o-night-blue-fill: oklch(0.600 0.1300 236);
 }
 
-/* Tier 2, restated for paper. The attribute goes on <html> in apps/app; custom
-   properties inherit, so every route follows. Nothing outside apps/app may set
-   it, and apps/site and apps/docs are untouched by this whole section.
+/* Tier 2, restated for paper. The attribute goes on <html> in apps/app and in
+   apps/docs, which takes the app's brand (2026-12-05); custom properties
+   inherit, so every route follows. Nothing else may set it, and apps/site is
+   untouched by this whole section.
 
    THE NEUTRAL RAMP IS DELIBERATELY NOT OVERRIDDEN HERE, which is what keeps
    this block short. Every alpha family (--o-neutral-a3, the risk tints, the
@@ -3711,7 +3715,7 @@
   --app-preview-dark-sheet: var(--o-night-quiet);
   --app-preview-dark-ink: var(--o-night-ink);
   --app-chat-measure: 46rem;
-  --docs-card-radius: var(--o-radius-lg);
+  --docs-card-radius: var(--app-card-radius);
   --app-rail-bg: var(--bg-subtle);
   --app-rail-fg: var(--fg-secondary);
   --app-rail-fg-active: var(--fg-primary);
@@ -3751,19 +3755,26 @@
      these as overriding an input without its outputs. Two are live in this app
      today: `--syntax-*` colour every code block the markdown renderer emits, and
      without these lines a code sample on paper would take the neutral theme's
-     secondary ink. The nine `--docs-*` are consumed only by apps/docs, which
-     never sets this attribute, so they are inert here; they are declared anyway
-     because eleven correct lines cost less than one frozen list that somebody
-     later reads as permission. */
-  --docs-page-bg: var(--bg-canvas);
-  --docs-card-bg: var(--bg-raised);
-  --docs-card-line: var(--line-rule);
+     secondary ink.
+     THE `--docs-*` ARE LIVE (2026-12-05, the operator: the docs take the app's
+     brand). apps/docs sets this attribute too, so the documentation is drawn in
+     the product's own cream and warm night. Each one is bound to the APP's token
+     for the same job rather than to a ground, because paper makes --bg-raised the
+     same value as --bg-canvas, and the docs' in-card view would lose its lift:
+     the page is the app's rail ground, the card is the app's card. */
+  --docs-page-bg: var(--app-rail-bg);
+  --docs-card-bg: var(--app-card-bg);
+  --docs-card-line: var(--app-card-line);
   --docs-rail-fg: var(--fg-secondary);
   --docs-rail-fg-active: var(--fg-primary);
+  --docs-rail-hover-bg: var(--app-rail-hover-bg);
+  --docs-rail-active-bg: var(--app-rail-active-bg);
   --docs-toc-fg: var(--fg-secondary);
   --docs-toc-fg-active: var(--fg-primary);
-  --docs-toc-rail: var(--line-rule);
-  --docs-toc-rail-active: var(--fg-primary);
+  --docs-toc-rail: var(--line-border);
+  --docs-toc-rail-active: var(--accent-line);
+  /* A tile inside the card sits one rung lighter than the card, as the app lifts a card off its sheet. */
+  --docs-tile-bg: var(--o-paper-raised);
   --syntax-comment: var(--fg-secondary);
   --syntax-punctuation: var(--fg-secondary);
 
@@ -4251,7 +4262,7 @@
      edge with no second rule. */
   --app-gutter: var(--o-space-2);
   --app-card-radius: var(--o-radius-sheet);
-  --docs-card-radius: var(--o-radius-lg);
+  --docs-card-radius: var(--app-card-radius);
   --app-rail-bg: var(--bg-canvas);
   --app-rail-fg: var(--fg-secondary);
   --app-rail-fg-active: var(--fg-primary);
@@ -4274,19 +4285,26 @@
      these as overriding an input without its outputs. Two are live in this app
      today: `--syntax-*` colour every code block the markdown renderer emits, and
      without these lines a code sample on paper would take the neutral theme's
-     secondary ink. The nine `--docs-*` are consumed only by apps/docs, which
-     never sets this attribute, so they are inert here; they are declared anyway
-     because eleven correct lines cost less than one frozen list that somebody
-     later reads as permission. */
-  --docs-page-bg: var(--bg-canvas);
-  --docs-card-bg: var(--bg-raised);
-  --docs-card-line: var(--line-rule);
+     secondary ink.
+     THE `--docs-*` ARE LIVE (2026-12-05, the operator: the docs take the app's
+     brand). apps/docs sets this attribute too, so the documentation is drawn in
+     the product's own cream and warm night. Each one is bound to the APP's token
+     for the same job rather than to a ground, because paper makes --bg-raised the
+     same value as --bg-canvas, and the docs' in-card view would lose its lift:
+     the page is the app's rail ground, the card is the app's card. */
+  --docs-page-bg: var(--app-rail-bg);
+  --docs-card-bg: var(--app-card-bg);
+  --docs-card-line: var(--app-card-line);
   --docs-rail-fg: var(--fg-secondary);
   --docs-rail-fg-active: var(--fg-primary);
+  --docs-rail-hover-bg: var(--app-rail-hover-bg);
+  --docs-rail-active-bg: var(--app-rail-active-bg);
   --docs-toc-fg: var(--fg-secondary);
   --docs-toc-fg-active: var(--fg-primary);
-  --docs-toc-rail: var(--line-rule);
-  --docs-toc-rail-active: var(--fg-primary);
+  --docs-toc-rail: var(--line-border);
+  --docs-toc-rail-active: var(--accent-line);
+  /* At night the lift goes the same way: the raised rung, a step lighter than the card's quiet rung. */
+  --docs-tile-bg: var(--o-night-raised);
   --syntax-comment: var(--fg-secondary);
   --syntax-punctuation: var(--fg-secondary);
 
@@ -4554,6 +4572,7 @@
   --app-card-line: var(--line-rule);
   --docs-page-bg: var(--bg-canvas);
   --docs-card-bg: var(--bg-raised);
+  --docs-tile-bg: var(--bg-raised);
   --docs-card-line: var(--line-rule);
   --docs-card-radius: var(--o-radius-lg);
   --app-card-radius: var(--o-radius-panel);
@@ -5349,6 +5368,7 @@ ul.updates .when { font: var(--o-text-mono-13); }
 
 
   <footer>
+    <p>Orvay runs your whole company with AI agents, across seven departments and the tools you already use, from Gmail and Stripe to GitHub and HubSpot. You set the goal. It asks you before anything irreversible, and shows proof of what was done.</p>
     <p>Each bar shows the last 90 days, one cell per day, coloured by the worst state we measured that day. Hover a cell to see the date and what it was. Checks run from outside our own network, and each row states when it was last measured.</p>
     <nav aria-label="Orvay">
       <a href="https://orvayos.com">Orvay</a>
