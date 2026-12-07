@@ -1,0 +1,30 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Orvay Status",
+    "identifier": "https://status.orvayos.com",
+    "documentation": "https://status.orvayos.com/llms.txt"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:status.orvayos.com:api:summary",
+      "displayName": "Orvay status summary",
+      "type": "application/json",
+      "url": "https://status.orvayos.com/api/v2/summary.json",
+      "representativeQueries": [
+        "Is Orvay down?",
+        "Is Orvay working right now?",
+        "Are there open Orvay incidents?"
+      ]
+    },
+    {
+      "identifier": "urn:air:status.orvayos.com:docs:markdown",
+      "displayName": "Orvay status as Markdown",
+      "type": "text/markdown",
+      "url": "https://status.orvayos.com/index.md",
+      "representativeQueries": [
+        "Which Orvay components are degraded?"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agentskills.io/schemas/index/v0.2.0.json",
+  "skills": [
+    {
+      "name": "orvay-status-check",
+      "type": "markdown",
+      "description": "Check whether Orvay or one of its components is down, and read open incidents.",
+      "url": "https://status.orvayos.com/.well-known/agent-skills/orvay-status-check/SKILL.md"
+    }
+  ]
+}

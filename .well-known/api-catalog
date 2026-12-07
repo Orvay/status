@@ -1,0 +1,36 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://status.orvayos.com/api/v2",
+      "item": [
+        {
+          "href": "https://status.orvayos.com/api/v2/summary.json",
+          "type": "application/json"
+        },
+        {
+          "href": "https://status.orvayos.com/api/v2/status.json",
+          "type": "application/json"
+        },
+        {
+          "href": "https://status.orvayos.com/api/v2/components.json",
+          "type": "application/json"
+        },
+        {
+          "href": "https://status.orvayos.com/api/v2/incidents.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://status.orvayos.com/llms.txt",
+          "type": "text/plain"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://status.orvayos.com/"
+        }
+      ]
+    }
+  ]
+}

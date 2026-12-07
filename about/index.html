@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-surface="paper">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,6 +15,9 @@
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://orvayos.com/#organization","name":"Orvay","alternateName":"Orvay OS","legalName":"Orvay","description":"Orvay runs your whole company with AI agents, across seven departments and the tools you already use, from Gmail and Stripe to GitHub and HubSpot. You set the goal. It asks you before anything irreversible, and shows proof of what was done.","url":"https://orvayos.com","logo":"https://orvayos.com/icon.svg"},{"@type":"WebSite","@id":"https://status.orvayos.com/#website","url":"https://status.orvayos.com","name":"Orvay Status","description":"Live operational status for Orvay, with the way each component is measured stated beside it.","inLanguage":"en","publisher":{"@id":"https://orvayos.com/#organization"}}]}</script>
 <script defer data-tracking-code="ZV_hfyihPlCG3qKFHVytCUFgEkh" src="https://api.zenovay.com/z.js"></script>
+<script>(function(){try{var d=document.documentElement,p=location.pathname,l=[];for(var i=0;i<l.length;i++){if(p===l[i]||p.indexOf(l[i]+"/")===0){d.setAttribute("data-theme","light");d.setAttribute("data-theme-lock","light");return}}var s=[];for(var j=0;j<s.length;j++){if(p===s[j]||p.indexOf(s[j]+"/")===0){var y=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",y);d.setAttribute("data-theme-lock",y);return}}var t=localStorage.getItem("orvay-theme");if(t==="dark"||t==="light")d.setAttribute("data-theme",t);else if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");else d.setAttribute("data-theme","light")}catch(e){}})()</script>
+<meta name="color-scheme" content="light dark">
+
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icon.svg">
 <link rel="alternate" type="application/atom+xml" title="Orvay Status" href="/history.atom">
@@ -3614,6 +3617,8 @@
   /* A row of choice tiles: wide enough for three, no wider; four for roles. */
   --app-onboarding-measure-tiles: 33rem;
   --app-onboarding-measure-roles: 40rem;
+  /* The plan step (plan 54): the plans board's four cards in a row where the screen has room. */
+  --app-onboarding-measure-plans: 72rem;
   /* ONBOARDING'S MATERIAL (2026-10-17), measured from Lovable's own system and
      redrawn in our neutrals: a quiet ground the light rises from, controls that
      are lit from above (a highlight along the top edge, a shade along the
@@ -4740,9 +4745,15 @@
  */
 
 /* -------------------------------------------------------------------------
-   Every colour below is a token from the block above.
+   Every colour below is a token from tokens.css. The page wears the PAPER
+   surface the app and the documentation wear (`data-surface="paper"` on
+   <html>): cream by day, the warm night ramp after dark, hairlines rather than
+   shadows saying where a surface begins, and one medium weight as the ceiling.
    ------------------------------------------------------------------------- */
 *, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: var(--o-space-6); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
   margin: 0;
@@ -4751,6 +4762,7 @@ body {
   font: var(--o-text-body-15);
   font-weight: var(--o-weight-regular);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 .sr-only {
@@ -4758,154 +4770,155 @@ body {
   overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
 }
 
-.wrap { max-width: 58rem; margin: 0 auto; padding: var(--o-space-6) var(--o-space-4) var(--o-space-8); }
+.wrap { max-width: 52rem; margin: 0 auto; padding: 0 var(--o-space-5) var(--o-space-8); }
 
 a { color: var(--accent-text); text-underline-offset: 0.16em; }
 :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 4px; }
 
-/* Masthead -------------------------------------------------------------- */
-.masthead { display: flex; align-items: center; gap: var(--o-space-3); flex-wrap: wrap; margin-bottom: var(--o-space-6); }
-.masthead img { width: 26px; height: 26px; border-radius: 7px; display: block; }
-.masthead .name { font: var(--o-text-title-19); font-weight: var(--o-weight-strong); }
-.masthead .kicker { font: var(--o-text-label-14); color: var(--fg-secondary); }
-
-/* Banner ---------------------------------------------------------------- */
-.banner {
-  border: 1px solid var(--line-rule);
-  border-radius: var(--o-radius-lg);
-  overflow: hidden;
-  margin-bottom: var(--o-space-6);
-  background: var(--bg-raised);
+/* Top bar: the documentation's, brand left and the few places to go right. -- */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--o-space-4);
+  min-height: 64px; margin-bottom: var(--o-space-7);
+  border-bottom: 1px solid var(--line-rule);
 }
-/* A tint keyed to the state, with the border to match. Colour is the LAST
-   carrier here: the glyph and the sentence both say it first. */
-.banner[data-level='operational'] { border-color: var(--verified-line); }
-.banner[data-level='operational'] .banner-head { background: var(--o-verdant-a3); }
-.banner[data-level='degraded'] .banner-head { background: var(--risk-medium-tint); }
-.banner[data-level='partial-outage'] .banner-head { background: var(--risk-high-tint); }
-.banner[data-level='major-outage'] .banner-head { background: var(--risk-critical-tint); }
-.banner-head { display: flex; align-items: center; gap: var(--o-space-3); padding: var(--o-space-4) var(--o-space-5); }
-.banner-head h1 { font: var(--o-text-title-24); font-weight: var(--o-weight-strong); margin: 0; letter-spacing: -0.012em; }
-.banner-mark { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; flex: none; }
-.banner-mark svg { width: 15px; height: 15px; }
-.banner-body { padding: var(--o-space-4) var(--o-space-5); border-top: 1px solid var(--line-rule); display: flex; flex-direction: column; gap: var(--o-space-2); }
-.banner-body p { margin: 0; max-width: 70ch; }
-.banner-body .updated { color: var(--fg-secondary); font: var(--o-text-label-14); }
+.masthead-brand { display: inline-flex; align-items: center; gap: var(--o-space-2); text-decoration: none; color: var(--fg-primary); min-height: 44px; }
+.masthead-brand img { width: 22px; height: 22px; border-radius: 6px; display: block; }
+.masthead-brand .name { font: var(--o-text-label-14); font-weight: var(--o-weight-medium); font-size: 1rem; }
+.masthead-brand .kicker {
+  font: var(--o-text-label-14); color: var(--fg-secondary);
+  padding-left: var(--o-space-2); border-left: 1px solid var(--line-border);
+}
+.topnav { display: flex; align-items: center; gap: var(--o-space-1); flex-wrap: wrap; justify-content: flex-end; }
+.topnav a {
+  display: inline-flex; align-items: center; min-height: 32px; padding: 0 var(--o-space-3);
+  border-radius: var(--o-radius-md); color: var(--fg-secondary); text-decoration: none;
+  font: var(--o-text-label-14);
+  transition: background var(--o-dur-quick) var(--o-ease-standard), color var(--o-dur-quick) var(--o-ease-standard);
+}
+.topnav a:hover { background: var(--bg-hover); color: var(--fg-primary); }
+.topnav .topnav-cta { color: var(--fg-primary); border: 1px solid var(--line-border); margin-left: var(--o-space-1); }
 
-/* Cards ----------------------------------------------------------------- */
-/* NO overflow HERE, and that absence is the fix rather than an oversight.
+/* Hero: the one answer, stated first. ------------------------------------ */
+.banner {
+  display: grid; grid-template-columns: auto 1fr; gap: var(--o-space-4); align-items: start;
+  padding: var(--o-space-5) 0 var(--o-space-6);
+}
+.banner-mark {
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; flex: none;
+  border: 1px solid var(--line-border); background: var(--bg-raised);
+}
+.banner-mark .glyph { width: 22px; height: 22px; }
+.banner[data-level='operational'] .banner-mark { border-color: var(--verified-line); background: var(--o-verdant-a3); }
+.banner[data-level='degraded'] .banner-mark { background: var(--risk-medium-tint); }
+.banner[data-level='partial-outage'] .banner-mark { background: var(--risk-high-tint); }
+.banner[data-level='major-outage'] .banner-mark { background: var(--risk-critical-tint); }
+.banner-text { display: flex; flex-direction: column; gap: var(--o-space-2); min-width: 0; }
+.banner h1 { font: var(--o-text-display-32); font-weight: var(--o-weight-medium); letter-spacing: -0.02em; margin: 2px 0 0; text-wrap: balance; }
+.banner p { margin: 0; color: var(--fg-secondary); max-width: 62ch; }
+.banner .updated { font: var(--o-text-label-14); color: var(--fg-secondary); }
 
-   This rule carried overflow: hidden so the rows inside could not square off the
-   rounded corners. It also made the card the only clipping ancestor a tooltip
-   had, and a tooltip is the one thing in here that is SUPPOSED to leave. At a
-   388px card, 326 of the 1620 tooltips were being cut, by up to 66px, and the
-   text simply ended mid-sentence.
+/* The live dot says the page refreshes itself. It breathes only while the
+   script that refreshes it is running, and the words say it either way. */
+.live-dot { display: inline-block; vertical-align: 0.05em; width: 8px; height: 8px; margin-right: var(--o-space-2); border-radius: 50%; background: var(--verified-solid); position: relative; }
+.js-tips .live-dot::after {
+  content: ''; position: absolute; inset: -4px; border-radius: 50%;
+  border: 1px solid var(--verified-solid); opacity: 0;
+  animation: live-breathe 2.4s var(--o-ease-standard) infinite;
+}
+@keyframes live-breathe { 0% { transform: scale(0.6); opacity: 0.7; } 100% { transform: scale(1.5); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .js-tips .live-dot::after { animation: none; } }
 
-   What the clip was protecting is done directly instead: the last row carries
-   the bottom corners itself, which is the only row whose background can reach
-   them. Everything else in the card sits inside the border box already, measured
-   rather than assumed. */
+/* Jump links, one per group. */
+.jump { display: flex; flex-wrap: wrap; gap: var(--o-space-2); margin: 0 0 var(--o-space-6); }
+.jump a {
+  display: inline-flex; align-items: center; gap: var(--o-space-2); min-height: 36px;
+  padding: 0 var(--o-space-3); border: 1px solid var(--line-border); border-radius: var(--o-radius-pill);
+  color: var(--fg-primary); text-decoration: none; font: var(--o-text-label-14);
+  transition: background var(--o-dur-quick) var(--o-ease-standard);
+}
+.jump a:hover { background: var(--bg-hover); }
+.jump-glyph { display: inline-flex; }
+.jump-glyph .glyph { width: 14px; height: 14px; }
+.jump-count { color: var(--fg-secondary); font-variant-numeric: tabular-nums; }
+
+/* Groups ----------------------------------------------------------------- */
+/* NO overflow HERE: a tooltip is the one thing in a card that is supposed to
+   leave it. The last row carries the bottom corners itself instead. */
 .card {
   background: var(--bg-raised);
   border: 1px solid var(--line-rule);
   border-radius: var(--o-radius-lg);
-  margin-bottom: var(--o-space-5);
+  margin-bottom: var(--o-space-6);
 }
-/* What overflow: hidden used to do, done by the element that needs it. */
-.card > ul.rows > .row:last-child {
-  border-end-start-radius: var(--o-radius-lg);
-  border-end-end-radius: var(--o-radius-lg);
+.card > ul.rows > .row:last-child { border-end-start-radius: var(--o-radius-lg); border-end-end-radius: var(--o-radius-lg); }
+.card-head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: var(--o-space-4);
+  padding: var(--o-space-4) var(--o-space-5);
+  background: var(--bg-subtle);
+  border-start-start-radius: var(--o-radius-lg); border-start-end-radius: var(--o-radius-lg);
 }
-.card-head { padding: var(--o-space-5) var(--o-space-5) var(--o-space-4); }
-.card-head h2 { font: var(--o-text-title-19); font-weight: var(--o-weight-strong); margin: 0 0 2px; }
-.card-head p { margin: 0; color: var(--fg-secondary); font: var(--o-text-label-14); }
+.card-head h2 { font: var(--o-text-label-14); font-size: 1rem; font-weight: var(--o-weight-medium); margin: 0; }
+.card-head p { margin: 2px 0 0; color: var(--fg-secondary); font: var(--o-text-label-14); }
+.group-state { display: inline-flex; align-items: center; gap: var(--o-space-2); white-space: nowrap; font: var(--o-text-label-14); font-weight: var(--o-weight-medium); padding-top: 2px; }
 
 ul.rows { list-style: none; margin: 0; padding: 0; }
-.row { padding: var(--o-space-4) var(--o-space-5) var(--o-space-5); border-top: 1px solid var(--line-rule); display: flex; flex-direction: column; gap: var(--o-space-2); }
+.row { padding: var(--o-space-4) var(--o-space-5); border-top: 1px solid var(--line-rule); display: flex; flex-direction: column; gap: var(--o-space-2); position: relative; }
 .row[data-unmeasured='true'] { background-image: var(--provenance-hatch); }
-.row-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--o-space-2) var(--o-space-4); }
-.row-label { font: var(--o-text-title-19); font-weight: var(--o-weight-medium); margin: 0; letter-spacing: -0.005em; }
-.row-summary { margin: 0; color: var(--fg-secondary); max-width: 68ch; font: var(--o-text-label-14); line-height: 1.5; }
-.row-method { margin: 2px 0 0; font: var(--o-text-mono-13); color: var(--fg-secondary); }
+.row-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--o-space-1) var(--o-space-4); }
+.row-label { font: var(--o-text-label-14); font-size: 0.9375rem; font-weight: var(--o-weight-medium); margin: 0; }
+.row-summary { margin: 0; color: var(--fg-secondary); max-width: 68ch; font: var(--o-text-label-14); }
+.row-method { margin: 0; font: var(--o-text-micro-11); color: var(--fg-secondary); font-variant-numeric: tabular-nums; }
+
+/* "How we check": the limits of each check, one click away. */
+.row-how summary {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--o-space-1) var(--o-space-3);
+  cursor: pointer; list-style: none; min-height: 24px;
+}
+.row-how summary::-webkit-details-marker { display: none; }
+.row-how-label {
+  font: var(--o-text-micro-11); color: var(--fg-secondary); white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 4px; border-radius: 4px;
+}
+.row-how-label::after { content: '\203A'; display: inline-block; transition: transform var(--o-dur-quick) var(--o-ease-standard); }
+.row-how[open] .row-how-label::after { transform: rotate(90deg); }
+.row-how summary:hover .row-how-label { color: var(--fg-primary); }
+.row-how p { margin: var(--o-space-2) 0 0; font: var(--o-text-label-14); color: var(--fg-secondary); max-width: 68ch; }
 
 /* State badge ------------------------------------------------------------ */
-.state { display: inline-flex; align-items: center; gap: var(--o-space-2); white-space: nowrap; }
-.glyph { width: 1.05em; height: 1.05em; flex: none; }
+.state { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.glyph { width: 1em; height: 1em; flex: none; }
 .state-word { font: var(--o-text-label-14); font-weight: var(--o-weight-medium); }
 
 /* History bar ------------------------------------------------------------ */
-.bar-wrap { display: flex; flex-direction: column; gap: var(--o-space-2); margin-top: var(--o-space-2); }
-/* No gap. A 2px gap is 2px of nothing to hover, and on a 90 cell bar that is a
-   quarter of the strip where the tooltip vanishes and reappears. The cells are
-   contiguous for the pointer and separated for the eye: the padding is part of
-   the cell, and background-clip: content-box keeps the paint out of it. */
-.bar { display: flex; align-items: stretch; height: 32px; }
+.bar-wrap { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
+/* No gap between cells for the POINTER: the padding is part of the cell and
+   background-clip keeps the paint out of it, so a sweep never falls in a hole. */
+.bar { display: flex; align-items: stretch; height: 28px; position: relative; }
 .cell {
   flex: 1 1 0; min-width: 3px; border-radius: 2px;
-  padding: 0 1.5px;
+  padding: 0 1px;
   background-clip: content-box;
+  position: static;
+  transition: transform var(--o-dur-hover-in, 120ms) var(--o-ease-standard);
 }
-/* Barely there on purpose. A visible grey cell reads as a measurement that went
-   badly; this has to read as a day we were not yet watching, which is what an
-   empty track says and a filled one cannot. */
-/* background-COLOR, not the shorthand. `background:` resets background-clip to
-   border-box, which paints the tint through the padding that is the gap. That
-   happened twice: once here and once in the inline style on each cell. */
-.cell--none { background-color: var(--o-neutral-3); }
-.bar-scale { display: flex; justify-content: space-between; align-items: baseline; font: var(--o-text-micro-11); color: var(--fg-secondary); letter-spacing: 0.02em; }
-.bar-count { font-variant-numeric: tabular-nums; }
-
-/* History ---------------------------------------------------------------- */
-.history h2, .legend-wrap h2 { font: var(--o-text-title-24); font-weight: var(--o-weight-regular); margin: var(--o-space-7) 0 var(--o-space-2); }
-.history p.lede { margin: 0 0 var(--o-space-3); color: var(--fg-secondary); max-width: 62ch; font: var(--o-text-label-14); }
-.day { border-top: 1px solid var(--line-rule); padding: var(--o-space-4) 0; }
-.day h3 { font: var(--o-text-label-14); font-weight: var(--o-weight-strong); margin: 0 0 var(--o-space-2); }
-.day ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--o-space-2); }
-.day li { color: var(--fg-secondary); font: var(--o-text-label-14); }
-.day strong { color: var(--fg-primary); font-weight: var(--o-weight-medium); }
-.ev-time { font: var(--o-text-mono-13); color: var(--fg-secondary); margin-right: var(--o-space-2); }
-.empty { margin: 0; color: var(--fg-secondary); border-top: 1px solid var(--line-rule); padding-top: var(--o-space-4); max-width: 62ch; font: var(--o-text-label-14); line-height: 1.55; }
-
-/* Tooltips, with no JavaScript ------------------------------------------- */
-/* The hovered cell lifts so its tooltip clears its NEIGHBOURS. That is the only
-   layering this needs.
-   Three rules used to live here, added to fix a stacking problem that turned out
-   not to exist. The tooltip looked like it was painting underneath the row
-   header. It was in fact rendering at 55 percent opacity, because the
-   cell--none rule carried an opacity, and opacity composites the whole subtree,
-   tooltip included. They are gone rather than left in as insurance, because CSS
-   kept for a reason that was wrong is CSS nobody can safely remove later.
-
-   No backtick appears in this comment and that is load-bearing: this block is a
-   template literal, so a backtick here ends it. The first version of this very
-   note did exactly that and broke the bundle. */
-.row { position: relative; }
-/* THE TOOLTIP IS POSITIONED AGAINST THE BAR, NOT AGAINST ITS OWN CELL, and that
-   is what makes it clampable. A cell is about 3px wide, so an element positioned
-   against one has no idea where the ends are and can only be centred and hoped
-   for. Against the bar, both edges are a percentage away and CSS can do the
-   arithmetic itself.
-
-   WHAT THIS REPLACED was data-tip="start" on the first eight cells and
-   data-tip="end" on the last eight, which pinned those sixteen and centred the
-   other seventy-four. The comment beside it said a tooltip "cannot leave the
-   card". Measured on the deployed page, at a 528px card 147 tooltips were
-   clipped and at 388px it was 326, because eight cells is about 28px of
-   clearance and a tooltip with a note is 306px wide. The threshold counted
-   CELLS when the thing that overflows is measured in PIXELS, so it could not
-   have been right at more than one viewport width. */
-.bar { position: relative; }
-.cell { position: static; }
+/* background-COLOR, never the shorthand: `background:` resets background-clip. */
+.cell--none { background-color: color-mix(in oklab, var(--fg-primary) 7%, transparent); }
 .cell:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.js-tips .cell.is-hot { transform: scaleY(1.14); }
+@media (prefers-reduced-motion: reduce) { .cell { transition: none; } }
+.bar-scale { display: flex; justify-content: space-between; align-items: baseline; font: var(--o-text-micro-11); color: var(--fg-secondary); }
+.bar-count { font-variant-numeric: tabular-nums; }
+a.cell { display: block; text-decoration: none; }
+.cell--corrected { background-image: var(--provenance-hatch); }
+
+/* Tooltips ----------------------------------------------------------------
+   WITHOUT SCRIPT each cell shows its own tooltip, positioned against the bar
+   and clamped inside the card. WITH SCRIPT (`.js-tips`, tips.ts) those stay in
+   the document for a screen reader and one panel glides from cell to cell, so
+   sweeping a bar no longer blinks. */
 .tip {
   position: absolute;
   bottom: calc(100% + 8px);
-  /* --tip-anchor is the centre of THIS cell as a percentage of the bar, written
-     at build time where the index is known. The clamp keeps the tooltip inside
-     the card, letting it bleed into the card's own padding so a tooltip near an
-     end still points somewhere sensible instead of jamming against the rule.
-     Never past that: the card is nearly the full width of a phone, and a
-     tooltip allowed further would scroll the page sideways. */
   --tip-w: 11rem;
   --tip-bleed: var(--o-space-5);
   left: clamp(
@@ -4914,81 +4927,107 @@ ul.rows { list-style: none; margin: 0; padding: 0; }
     calc(100% - var(--tip-w) + var(--tip-bleed))
   );
   width: var(--tip-w);
-  padding: 0; z-index: 31;
-  background: var(--bg-raised); color: var(--fg-primary);
-  border: 1px solid var(--line-border); border-radius: var(--o-radius-sm);
-  box-shadow: var(--o-bevel-raised);
+  z-index: 31;
   opacity: 0; visibility: hidden; pointer-events: none;
   transform: translateY(4px);
-  /* 4px of travel, not 24. The reference measurements are explicit that a
-     reveal moves a little and quickly; a longer one reads as a template. */
   transition:
     opacity var(--o-dur-enter) var(--o-ease-enter) 60ms,
     transform var(--o-dur-enter) var(--o-ease-enter) 60ms,
     visibility 0s linear 60ms;
+}
+.tip, .tip-float {
+  padding: 0;
+  background: var(--bg-raised); color: var(--fg-primary);
+  border: 1px solid var(--line-border); border-radius: var(--o-radius-md);
+  box-shadow: var(--o-shadow-popover);
   display: flex; flex-direction: column;
 }
-/* A cell carrying a note or an incident needs the room to say so. The 78vw arm
-   is what keeps it inside a phone; the clamp above keeps it inside the card. */
 .cell--corrected .tip, .cell--incident .tip { --tip-w: min(19rem, 78vw); }
 .cell:hover .tip, .cell:focus .tip, .cell:focus-visible .tip,
 .zone:hover .tip, .zone:focus .tip, .zone:focus-visible .tip {
   opacity: 1; visibility: visible; transform: translateY(0);
   transition-delay: 60ms, 60ms, 0s;
 }
-.tip-day { padding: var(--o-space-3) var(--o-space-3) var(--o-space-2); font: var(--o-text-label-14); color: var(--fg-secondary); border-bottom: 1px solid var(--line-rule); white-space: nowrap; }
-.tip-state { padding: var(--o-space-3); font: var(--o-text-label-14); font-weight: var(--o-weight-medium); display: flex; align-items: center; gap: var(--o-space-2); white-space: nowrap; }
+/* With script: the per-cell tooltip is text for a screen reader only. */
+.js-tips .cell .tip, .js-tips .zone .tip,
+.js-tips .cell:hover .tip, .js-tips .cell:focus .tip, .js-tips .cell:focus-visible .tip,
+.js-tips .zone:hover .tip, .js-tips .zone:focus .tip, .js-tips .zone:focus-visible .tip {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap; border: 0; opacity: 1; visibility: visible; transform: none;
+  transition: none; box-shadow: none;
+}
+.tip-float {
+  position: absolute; left: 0; top: 0; z-index: 60;
+  width: 12rem;
+  transform: translate3d(var(--x, 0), var(--y, 0), 0);
+  opacity: 0; pointer-events: none;
+  transition:
+    opacity var(--o-dur-tooltip-in, 120ms) var(--o-ease-standard),
+    transform 220ms var(--o-ease-enter);
+  will-change: transform, opacity;
+}
+.tip-float.is-wide { width: min(19rem, 78vw); }
+.tip-float.is-on { opacity: 1; }
+.tip-float.no-glide { transition: opacity var(--o-dur-tooltip-in, 120ms) var(--o-ease-standard); }
+/* The caret, pointing at the cell even when the panel is held against an edge. */
+.tip-float::after {
+  content: ''; position: absolute; top: 100%; left: var(--caret, 50%);
+  width: 10px; height: 10px; margin: -5px 0 0 -5px; transform: rotate(45deg);
+  background: var(--bg-raised); border-right: 1px solid var(--line-border); border-bottom: 1px solid var(--line-border);
+  transition: left 220ms var(--o-ease-enter);
+}
+.tip-float.no-glide::after { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .tip-float, .tip-float::after { transition: opacity var(--o-dur-tooltip-in, 120ms) linear; }
+}
+.tip-day { padding: var(--o-space-2) var(--o-space-3); font: var(--o-text-micro-11); color: var(--fg-secondary); border-bottom: 1px solid var(--line-rule); white-space: nowrap; }
+.tip-state { padding: var(--o-space-2) var(--o-space-3); font: var(--o-text-label-14); font-weight: var(--o-weight-medium); display: flex; align-items: center; gap: var(--o-space-2); white-space: nowrap; }
 /* The dot repeats the colour; the WORD beside it is what carries the meaning. */
-.tip-state::before { content: ''; width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--o-neutral-8); }
+.tip-state::before { content: ''; width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--o-neutral-8); }
 .tip-state[data-s='operational']::before { background: var(--verified-solid); }
 .tip-state[data-s='degraded']::before { background: var(--risk-medium-solid); }
 .tip-state[data-s='partial-outage']::before { background: var(--risk-high-solid); }
 .tip-state[data-s='major-outage']::before { background: var(--risk-critical-solid); }
 .tip-state[data-s='not-measured']::before { background: var(--o-neutral-6); }
 .tip-state[data-s='none']::before { background: var(--o-neutral-5); }
-/* A cell repainted because our OWN check was at fault, not the service.
-
-   The colour now says what the service was doing, which is true, so the hatch
-   and the sentence carry the part the colour cannot: that this cell is a
-   correction rather than a reading. §7 forbids colour as the sole carrier, and a
-   3px cell has no room for a glyph, so the tooltip does the work and the hatch
-   makes the cell findable by someone looking for it.
-
-   background-IMAGE, never the shorthand: `.cell` sets `background-clip:
-   content-box` to draw the gap, and the shorthand resets it. That has broken the
-   bar twice. */
-.cell--corrected { background-image: var(--provenance-hatch); }
 .tip-note {
-  padding: var(--o-space-3); border-top: 1px solid var(--line-rule);
+  padding: var(--o-space-2) var(--o-space-3); border-top: 1px solid var(--line-rule);
   font: var(--o-text-micro-11); color: var(--fg-secondary); line-height: 1.5;
-  /* An explicit measure, because `.tip` shrink-wraps: it is positioned against a
-     3px cell, so its available width is 3px and it collapses to min-content.
-     A max-width would never be reached and the note would read as a 45-character
-     column. */
-  /* The WIDTH now lives on .tip, because the clamp that keeps the tooltip inside
-     the card has to know it. A second width here would be a second answer to one
-     question, and the one that drifts is always the one with fewer readers. */
   white-space: normal; text-wrap: pretty;
 }
-
-/* The line that says where the rest of the story is.
-
-   §7 forbids dead UI, and a tooltip cannot hold a live link: it is
-   pointer-events: none, so a cursor moving toward the link dismisses the thing
-   it was aiming at. So THE CELL is the link and this is its affordance, which
-   also means the whole 3px column is the target rather than a word inside a
-   panel that vanishes. Keyboard users get it for free: an anchor is focusable
-   and Enter follows it. */
+/* The CELL is the link (a tooltip cannot hold one), and this is its affordance. */
 .tip-more {
-  padding: var(--o-space-3); border-top: 1px solid var(--line-rule);
+  padding: var(--o-space-2) var(--o-space-3); border-top: 1px solid var(--line-rule);
   font: var(--o-text-label-14); font-weight: var(--o-weight-medium);
-  color: var(--accent-text); display: flex; align-items: center; gap: var(--o-space-2);
-  white-space: nowrap;
+  color: var(--accent-text); display: flex; align-items: center; gap: var(--o-space-2); white-space: nowrap;
 }
 .tip-more::after { content: '\2192'; }
-a.cell { display: block; text-decoration: none; }
 
-/* Button and footer ------------------------------------------------------ */
+/* Footer ----------------------------------------------------------------- */
+footer {
+  margin-top: var(--o-space-7); padding-top: var(--o-space-5); border-top: 1px solid var(--line-rule);
+  color: var(--fg-secondary); display: flex; flex-direction: column; gap: var(--o-space-3);
+  align-items: center; text-align: center; font: var(--o-text-label-14);
+}
+footer p { margin: 0; max-width: 66ch; }
+footer .brand-line { font: var(--o-text-micro-11); }
+footer nav { display: flex; flex-wrap: wrap; gap: 0 var(--o-space-4); justify-content: center; }
+footer nav a { color: var(--fg-secondary); text-decoration: none; min-height: 32px; display: inline-flex; align-items: center; }
+footer nav a:hover { color: var(--fg-primary); text-decoration: underline; }
+.theme-switch[hidden] { display: none; }
+.theme-switch {
+  display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--line-border); border-radius: var(--o-radius-pill);
+}
+.theme-switch button {
+  width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: var(--o-radius-pill);
+  background: transparent; color: var(--fg-secondary); cursor: pointer;
+  transition: background var(--o-dur-quick) var(--o-ease-standard), color var(--o-dur-quick) var(--o-ease-standard);
+}
+.theme-switch button svg { width: 16px; height: 16px; }
+.theme-switch button:hover { color: var(--fg-primary); }
+.theme-switch button[aria-checked='true'] { background: var(--bg-active); color: var(--fg-primary); }
+
+/* Kept for the history and about pages, which still link back with it. */
 .cta { display: flex; justify-content: center; margin: var(--o-space-7) 0 var(--o-space-6); }
 .button {
   display: inline-flex; align-items: center; gap: var(--o-space-2);
@@ -4996,29 +5035,28 @@ a.cell { display: block; text-decoration: none; }
   background: var(--bg-raised); border: 1px solid var(--line-border);
   color: var(--fg-primary); text-decoration: none;
   font: var(--o-text-label-14); font-weight: var(--o-weight-medium);
-  /* 44px hit area, §7a rule 4. */
   min-height: 44px;
   transition: background var(--o-dur-quick) var(--o-ease-standard);
 }
 .button:hover { background: var(--bg-hover); }
 .button svg { width: 16px; height: 16px; }
 
-footer { margin-top: var(--o-space-7); padding-top: var(--o-space-5); border-top: 1px solid var(--line-rule); color: var(--fg-secondary); display: flex; flex-direction: column; gap: var(--o-space-4); align-items: center; text-align: center; font: var(--o-text-label-14); line-height: 1.55; }
-footer p { margin: 0; max-width: 66ch; }
-footer nav { display: flex; flex-wrap: wrap; gap: var(--o-space-2) var(--o-space-4); justify-content: center; }
-footer nav a { color: var(--fg-secondary); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
-footer nav a:hover { color: var(--fg-primary); text-decoration: underline; }
-
-@media (max-width: 34rem) {
-  .bar { height: 26px; }
+@media (max-width: 40rem) {
+  .wrap { padding-left: var(--o-space-4); padding-right: var(--o-space-4); }
+  .topbar { margin-bottom: var(--o-space-5); }
+  .topnav a:not(.topnav-cta) { padding: 0 var(--o-space-2); }
+  .topnav .topnav-cta { display: none; }
+  .banner { grid-template-columns: 1fr; gap: var(--o-space-3); padding-top: 0; }
+  .banner h1 { font: var(--o-text-title-24); font-weight: var(--o-weight-medium); }
+  .bar { height: 24px; }
   .card-head, .row { padding-left: var(--o-space-4); padding-right: var(--o-space-4); }
-  .banner-head h1 { font: var(--o-text-title-19); }
-  .banner-head, .banner-body { padding-left: var(--o-space-4); padding-right: var(--o-space-4); }
+  .card-head { flex-direction: column; gap: var(--o-space-2); }
 }
 
 @media print {
   .row, .card, .state, .glyph, .cell, .banner, .banner-mark { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   a[href]::after { content: ' (' attr(href) ')'; font: var(--o-text-mono-13); }
+  .topnav, .theme-switch, .jump, .tip-float { display: none; }
 }
 
 /* History and incident pages -------------------------------------------- */
@@ -5110,7 +5148,6 @@ ul.updates .when { font: var(--o-text-mono-13); }
 }
 
 /* Breadcrumbs and shared page furniture --------------------------------- */
-.masthead-brand { display: inline-flex; align-items: center; gap: var(--o-space-3); text-decoration: none; color: var(--fg-primary); }
 .crumbs { display: flex; align-items: center; gap: var(--o-space-2); margin-top: var(--o-space-5); margin-bottom: var(--o-space-5); font: var(--o-text-label-14); color: var(--fg-secondary); }
 .crumbs a { color: var(--fg-secondary); text-decoration: none; }
 .crumbs a:hover { color: var(--fg-primary); text-decoration: underline; }
@@ -5164,12 +5201,18 @@ ul.updates .when { font: var(--o-text-mono-13); }
 <body>
 <main class="wrap">
 
-  <header class="masthead">
-    <a class="masthead-brand" href="/">
-      <img src="/icon.svg" alt="" width="26" height="26">
+  <header class="topbar">
+    <a class="masthead-brand" href="/" aria-label="Orvay Status, home">
+      <img src="/icon.svg" alt="" width="22" height="22">
       <span class="name">Orvay</span>
+      <span class="kicker">Status</span>
     </a>
-    <span class="kicker">Service status</span>
+    <nav class="topnav" aria-label="Status pages">
+      <a href="/history/">History</a>
+      <a href="/about/">About</a>
+      <a href="https://docs.orvayos.com">Docs</a>
+      <a class="topnav-cta" href="https://orvayos.com">Orvay</a>
+    </nav>
   </header>
 
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Orvay Status</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">About this page</span></nav>
@@ -5190,10 +5233,11 @@ ul.updates .when { font: var(--o-text-mono-13); }
     <p><strong>Operational</strong> is a check that reached it and got what it should. <strong>Degraded</strong> answered, more slowly or less reliably than it should. <strong>Unknown</strong> means we tried and could not get an answer, which is not the same as working and not the same as broken. <strong>Not measured</strong> means nothing watches it yet, and we list those rows so you can see the gap instead of assuming coverage.</p>
 
     <h2>Why there is no uptime percentage</h2>
-    <p>Every number of that kind we could publish would be derived from our own account of our own incidents, which is the proposer checking its own work. We show you what each check found and when instead.</p>
+    <p>Every number of that kind we could publish would be derived from our own account of our own incidents, which is the proposer checking its own work. We show you what each check found and when instead. The line under each bar counts whole days with no fault in that bar, the cells you can see, and is not a share of time.</p>
 
     <h2>When the record starts</h2>
-    <p>The history and the daily bars start on 9 November 2026. Nothing recorded before that day is published, and nothing recorded since is removed.</p>
+    <p>The history and the daily bars start on 9 November 2026. Nothing recorded before that day is published.</p>
+    <p>One row starts later. <strong>File checks</strong> starts on 7 December 2026. Until then its check asked the scanner a question at the one moment each morning when the scanner reloads its signatures and answers nothing for about ten seconds, so it recorded our timing rather than the service. Those days were withdrawn rather than shown, and the check was fixed the same day.</p>
 
     <h2>Why there is no explanation of an incident</h2>
     <p>The records on the history page are machine records. When a check changes its answer we write down the component, the time and the new state. <strong>Nobody has written an explanation of why</strong>, because there is no operator typing updates here yet. When that changes, the written account will appear alongside these timings rather than replacing them.</p>
@@ -5204,14 +5248,17 @@ ul.updates .when { font: var(--o-text-mono-13); }
     <h2>Where your data lives</h2>
     <p>The database holding your company data is in Zurich, Switzerland. Requests to the models we use are processed by Anthropic and OpenAI, outside Switzerland and outside the EU. The evidence archive is pinned to the EU.</p>
 
+    <h2>For agents and scripts</h2>
+    <p>The same state is published as JSON in the shape of Atlassian Statuspage's API, at <a href="/api/v2/summary.json">/api/v2/summary.json</a>, with <a href="/api/v2/status.json">status</a>, <a href="/api/v2/components.json">components</a> and <a href="/api/v2/incidents.json">incidents</a> beside it, and as plain Markdown at <a href="/index.md">/index.md</a>. <a href="/llms.txt">llms.txt</a> lists them. A component we could not measure says <strong>unknown</strong> there, never operational.</p>
+
     <h2>What this page cannot tell you</h2>
-    <p>If the status page is unreachable, look at <a href="https://github.com/Orvay/status" rel="noreferrer noopener">our status repository</a>. It is not served from our own infrastructure, so a problem with ours does not take it down too.</p>
+    <p>If the status page is unreachable, look at <a href="https://github.com/Orvay/status" rel="noreferrer noopener">our status repository</a>, or read <a href="https://github.com/Orvay/status/blob/gh-pages/index.md" rel="noreferrer noopener">the same status on GitHub</a>. It is not served from our own infrastructure, so a problem with ours does not take it down too.</p>
   </section>
 
 
   <footer>
-    <p>Orvay runs your whole company with AI agents, across seven departments and the tools you already use, from Gmail and Stripe to GitHub and HubSpot. You set the goal. It asks you before anything irreversible, and shows proof of what was done.</p>
-    <p>Each bar shows the last 90 days, one cell per day, coloured by the worst state we measured that day. Hover a cell to see the date and what it was. Checks run from outside our own network, and each row states when it was last measured.</p>
+    <p>Each bar is the last 90 days, one cell per day, coloured by the worst state measured that day. Every check runs from outside our network.</p>
+    <p class="mirror">If this page cannot be reached, the same record is kept on GitHub: <a href="https://github.com/Orvay/status/blob/gh-pages/index.md" rel="noreferrer noopener">Orvay status on GitHub</a>.</p>
     <nav aria-label="Orvay">
       <a href="https://orvayos.com">Orvay</a>
       <a href="https://app.orvayos.com">Sign in</a>
@@ -5219,10 +5266,20 @@ ul.updates .when { font: var(--o-text-mono-13); }
       <a href="/history/">History</a>
       <a href="/about/">About this page</a>
       <a href="/history.atom">RSS feed</a>
+      
     </nav>
+    <div class="theme-switch" role="radiogroup" aria-label="Theme" hidden>
+      <button type="button" role="radio" aria-checked="true" data-theme-choice="system" aria-label="Follow the system"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="8.5" rx="1.5"/><path d="M6 14h4M8 11.5V14"/></svg></button>
+      <button type="button" role="radio" aria-checked="false" data-theme-choice="light" aria-label="Light"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="8" r="2.8"/><path d="M8 1.6v1.6M8 12.8v1.6M1.6 8h1.6M12.8 8h1.6M3.5 3.5l1.1 1.1M11.4 11.4l1.1 1.1M3.5 12.5l1.1-1.1M11.4 4.6l1.1-1.1"/></svg></button>
+      <button type="button" role="radio" aria-checked="false" data-theme-choice="dark" aria-label="Dark"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.6 5.6 0 1 0 6.8 6.8Z"/></svg></button>
+    </div>
+    <p class="brand-line">Orvay runs your whole company with AI agents, across seven departments and the tools you already use, from Gmail and Stripe to GitHub and HubSpot. You set the goal. It asks you before anything irreversible, and shows proof of what was done.</p>
   </footer>
 
 </main>
+<script>
+"use strict";(()=>{var z=3e4,Y=2,K="/summary.json",V="/",Q=1e4,v=async(t,e)=>{let n=new AbortController,o=window.setTimeout(()=>n.abort(),Q);try{return await fetch(t,{...e,signal:n.signal})}finally{clearTimeout(o)}},m=null,c=0,R=0,E=()=>Date.now()+R,X=t=>{let e=t.headers.get("date");if(e===null)return;let n=Date.parse(e);Number.isFinite(n)&&(R=n-Date.now())},f,h=!1,M=()=>document.getElementById("live"),P=()=>{let t=M()?.getAttribute("data-generated-at");if(t==null)return null;let e=Number(t);return Number.isFinite(e)?e:null},C=t=>{let e=new Map;for(let n of Array.from(t.querySelectorAll("[data-component]"))){let o=n.getAttribute("data-component"),r=n.getAttribute("data-state");o===null||r===null||e.set(o,{state:r,label:n.querySelector(".row-label")?.textContent?.trim()??o,word:n.querySelector(".state .sr-only")?.textContent?.trim()??n.querySelector(".state-word")?.textContent?.trim()??r})}return e},g=new Intl.RelativeTimeFormat("en",{numeric:"always"}),F=t=>{let e=Math.round(t/1e3);if(e<60)return"just now";let n=Math.round(e/60);if(n<60)return g.format(-n,"minute");let o=Math.round(n/60);return o<24?g.format(-o,"hour"):g.format(-Math.round(o/24),"day")},J=t=>{let e=document.activeElement;if(!(e instanceof HTMLElement)||!t.contains(e))return null;let n=e.closest("[data-component]"),o=n===null?null:n.getAttribute("data-component");if(n===null||o===null)return null;let r=Array.from(n.querySelectorAll(".cell")).indexOf(e);return r<0?null:{component:o,cell:r}},Z=(t,e)=>{if(e!==null)for(let n of Array.from(t.querySelectorAll("[data-component]"))){if(n.getAttribute("data-component")!==e.component)continue;let o=n.querySelectorAll(".cell")[e.cell];o instanceof HTMLElement&&o.focus();return}},tt=(t,e)=>{let n=document.getElementById("live-announce");if(n===null)return;let o=[];for(let[r,i]of e){let s=t.get(r);s===void 0||s.state===i.state||o.push(`${i.label}: ${i.word}.`)}o.length!==0&&(n.textContent=o.length>3?`${o.slice(0,3).join(" ")} ${o.length-3} more changed.`:o.join(" "))},w=null,L=()=>{let t=P();for(let s of Array.from(document.querySelectorAll(".age")))s.textContent=t===null?"":`, ${F(E()-t)}`;let e=document.getElementById("live-notice"),n=document.getElementById("live-notice-text");if(e===null||n===null)return;let o=c>=Y?"unreachable":t!==null&&E()-t>36e5?"stale":null;if(o===w)return;if(w=o,o!=="unreachable"){y=!1;let s=document.getElementById("live-notice-link");s!==null&&(s.hidden=!0)}if(o===null){n.textContent="",e.hidden=!0;return}let r=e.getAttribute(o==="unreachable"?"data-unreachable":"data-stale");if(r===null||r==="")return;n.textContent=r,e.hidden=!1;let i=document.getElementById("live-announce");i!==null&&(i.textContent=r),o==="unreachable"&&et(e,n)},y=!1,et=async(t,e)=>{let n=t.getAttribute("data-mirror-json"),o=document.getElementById("live-notice-link");if(o!==null&&(o.hidden=!1),!(n===null||y)){y=!0;try{let r=await v(n,{cache:"no-store"});if(!r.ok)return;let i=await r.json(),s=i.status?.description,a=i.page?.updated_at===void 0?NaN:Date.parse(i.page.updated_at);if(typeof s!="string"||!Number.isFinite(a)||w!=="unreachable")return;e.textContent=`This address cannot be reached right now. GitHub's copy of this page, from ${F(E()-a)}, says: ${s}.`}catch{}}},nt=async()=>{let t=await v(V,{cache:"no-store"});if(!t.ok)throw new Error(`page ${t.status}`);let n=new DOMParser().parseFromString(await t.text(),"text/html").getElementById("live"),o=M();if(n===null||o===null)throw new Error("no live region");let r=C(o),i=J(o),s=document.importNode(n,!0);o.replaceWith(s),Z(s,i),tt(r,C(s))},H=async()=>{if(!h){h=!0;try{let t={};m!==null&&(t["If-None-Match"]=m);let e=await v(K,{cache:"no-store",headers:t});if(e.headers.get("x-status-from-cache")==="1"){c+=1;return}if(X(e),e.status===304){c=0;return}if(!e.ok){c+=1;return}let n=e.headers.get("etag"),o=await e.json();c=0;let r=typeof o=="object"&&o!==null&&"generatedAt"in o?o.generatedAt:void 0;if(typeof r!="number"||r===P()){m=n;return}await nt(),m=n}catch{c+=1}finally{h=!1,L()}}},D=()=>{f!==void 0&&(clearInterval(f),f=void 0)},p=()=>{D(),L(),H(),f=window.setInterval(()=>{H()},z)};"serviceWorker"in navigator&&location.protocol==="https:"&&navigator.serviceWorker.register("/sw.js").catch(()=>{});M()!==null&&(L(),document.addEventListener("visibilitychange",()=>{document.hidden?D():p()}),window.addEventListener("pageshow",t=>{t.persisted&&!document.hidden&&p()}),document.hidden||p());var T="orvay-theme",q=window.matchMedia("(prefers-color-scheme: dark)"),N=()=>{try{let t=localStorage.getItem(T);return t==="light"||t==="dark"?t:"system"}catch{return"system"}},b=t=>{let e=t==="system"?q.matches?"dark":"light":t;document.documentElement.setAttribute("data-theme",e);for(let n of Array.from(document.querySelectorAll("[data-theme-choice]")))n.setAttribute("aria-checked",String(n.dataset.themeChoice===t))},B=()=>{let t=document.querySelector(".theme-switch");t!==null&&(t.hidden=!1,b(N()),t.addEventListener("click",e=>{let n=e.target instanceof Element?e.target.closest("[data-theme-choice]"):null;if(n===null)return;let o=n.dataset.themeChoice;try{o==="system"?localStorage.removeItem(T):localStorage.setItem(T,o)}catch{}b(o)}),q.addEventListener("change",()=>{N()==="system"&&b("system")}))};var S="is-hot";var l=null,d=null,x,ot=()=>(l!==null&&l.isConnected||(l=document.createElement("div"),l.className="tip-float",l.setAttribute("aria-hidden","true"),document.body.appendChild(l)),l),u=t=>t instanceof Element?t.closest(".cell, .zone"):null,$=(t,e)=>{let n=t.closest(".bar, .timeline")??t,o=t.closest(".card, main")??n,r=t.getBoundingClientRect(),i=n.getBoundingClientRect(),s=o.getBoundingClientRect(),a=e.offsetWidth,I=r.left+r.width/2,k=Math.max(8,s.left-8),W=Math.min(window.innerWidth-8,s.right+8)-a,_=Math.min(Math.max(I-a/2,k),Math.max(k,W)),O=i.top-e.offsetHeight-10;e.style.setProperty("--x",`${Math.round(_+window.scrollX)}px`),e.style.setProperty("--y",`${Math.round(O+window.scrollY)}px`),e.style.setProperty("--caret",`${Math.round(Math.min(Math.max(I-_,12),a-12))}px`)},j=t=>{window.clearTimeout(x);let e=t.querySelector(".tip");if(e===null)return;let n=ot(),o=n.classList.contains("is-on");d!==t&&(d?.classList.remove(S),n.replaceChildren(...Array.from(e.childNodes,r=>r.cloneNode(!0))),n.classList.toggle("is-wide",e.querySelector(".tip-note, .tip-more")!==null||t.classList.contains("zone")),d=t,t.classList.add(S)),o?$(t,n):(n.classList.add("no-glide"),$(t,n),n.offsetWidth,n.classList.add("is-on"),window.requestAnimationFrame(()=>n.classList.remove("no-glide")))},A=()=>{window.clearTimeout(x),x=window.setTimeout(()=>{l?.classList.remove("is-on"),d?.classList.remove(S),d=null},90)},G=()=>{document.documentElement.classList.add("js-tips"),document.addEventListener("pointerover",t=>{let e=u(t.target);e!==null&&j(e)}),document.addEventListener("pointerout",t=>{u(t.target)!==null&&u(t.relatedTarget)===null&&A()}),document.addEventListener("focusin",t=>{let e=u(t.target);e!==null&&j(e)}),document.addEventListener("focusout",t=>{u(t.target)!==null&&u(t.relatedTarget)===null&&A()}),window.addEventListener("resize",()=>{d!==null&&A()})};B();G();})();
 
+</script>
 </body>
 </html>

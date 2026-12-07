@@ -1,0 +1,29 @@
+# Orvay Status
+
+> The live operational status of Orvay (https://orvayos.com): whether sign in, the app, agents, files, email and billing are working right now, measured from outside Orvay's own network, with 90 days of daily history and a record of every incident.
+
+To answer "is Orvay down?", read the summary JSON: `status.indicator` is `none` when everything measured is operational, then `minor`, `major` or `critical`. A component with `"status": "unknown"` was not measured on the last check; it is not a claim that it works.
+
+## Current status
+
+- [Summary as JSON](https://status.orvayos.com/api/v2/summary.json): page status, every component and open incidents, in the shape of Atlassian Statuspage's API
+- [Status only](https://status.orvayos.com/api/v2/status.json): the one-line answer
+- [Components](https://status.orvayos.com/api/v2/components.json): every component and its group
+- [Status as Markdown](https://status.orvayos.com/index.md): the page in plain text
+
+## History
+
+- [Incidents as JSON](https://status.orvayos.com/api/v2/incidents.json): the most recent fifty, newest first
+- [Unresolved incidents](https://status.orvayos.com/api/v2/incidents/unresolved.json)
+- [History](https://status.orvayos.com/history/): every recorded change of state
+- [Atom feed](https://status.orvayos.com/history.atom)
+
+## When this host is unreachable
+
+- [The same status on GitHub](https://github.com/Orvay/status/blob/gh-pages/index.md), served by github.com alone
+- [Raw JSON on GitHub](https://raw.githubusercontent.com/Orvay/status/gh-pages/api/v2/summary.json)
+
+## About
+
+- [How this page measures](https://status.orvayos.com/about/)
+- [Orvay documentation](https://docs.orvayos.com/llms.txt)

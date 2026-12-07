@@ -1,0 +1,259 @@
+{
+  "page": {
+    "id": "orvay",
+    "name": "Orvay",
+    "url": "https://status.orvayos.com",
+    "time_zone": "Etc/UTC",
+    "updated_at": "2026-12-07T23:12:56.900Z"
+  },
+  "incidents": [
+    {
+      "id": "model-calls-2026-12-03-1630",
+      "name": "AI model calls: Degraded",
+      "status": "resolved",
+      "impact": "minor",
+      "created_at": "2026-12-03T16:30:37.393Z",
+      "started_at": "2026-12-03T16:30:37.393Z",
+      "updated_at": "2026-12-03T17:00:10.588Z",
+      "resolved_at": "2026-12-03T17:00:10.588Z",
+      "shortlink": "https://status.orvayos.com/incidents/model-calls-2026-12-03-1630/",
+      "components": [
+        {
+          "id": "model-calls",
+          "name": "AI model calls"
+        }
+      ],
+      "incident_updates": [
+        {
+          "id": "model-calls-2026-12-03-1630-0",
+          "status": "investigating",
+          "body": "AI model calls measured degraded.",
+          "created_at": "2026-12-03T16:30:37.393Z"
+        },
+        {
+          "id": "model-calls-2026-12-03-1630-1",
+          "status": "resolved",
+          "body": "AI model calls measured operational again.",
+          "created_at": "2026-12-03T17:00:10.588Z"
+        }
+      ]
+    },
+    {
+      "id": "directory-sync-2026-12-02-1800",
+      "name": "Directory sync: Degraded",
+      "status": "resolved",
+      "impact": "minor",
+      "created_at": "2026-12-02T18:00:12.133Z",
+      "started_at": "2026-12-02T18:00:12.133Z",
+      "updated_at": "2026-12-02T18:30:15.186Z",
+      "resolved_at": "2026-12-02T18:30:15.186Z",
+      "shortlink": "https://status.orvayos.com/incidents/directory-sync-2026-12-02-1800/",
+      "components": [
+        {
+          "id": "directory-sync",
+          "name": "Directory sync"
+        }
+      ],
+      "incident_updates": [
+        {
+          "id": "directory-sync-2026-12-02-1800-0",
+          "status": "investigating",
+          "body": "Directory sync measured degraded.",
+          "created_at": "2026-12-02T18:00:12.133Z"
+        },
+        {
+          "id": "directory-sync-2026-12-02-1800-1",
+          "status": "resolved",
+          "body": "Directory sync measured operational again.",
+          "created_at": "2026-12-02T18:30:15.186Z"
+        }
+      ]
+    },
+    {
+      "id": "control-plane-2026-12-02-1800",
+      "name": "Company control plane: Degraded",
+      "status": "resolved",
+      "impact": "minor",
+      "created_at": "2026-12-02T18:00:12.133Z",
+      "started_at": "2026-12-02T18:00:12.133Z",
+      "updated_at": "2026-12-02T18:30:15.186Z",
+      "resolved_at": "2026-12-02T18:30:15.186Z",
+      "shortlink": "https://status.orvayos.com/incidents/control-plane-2026-12-02-1800/",
+      "components": [
+        {
+          "id": "control-plane",
+          "name": "Company control plane"
+        }
+      ],
+      "incident_updates": [
+        {
+          "id": "control-plane-2026-12-02-1800-0",
+          "status": "investigating",
+          "body": "Company control plane measured degraded.",
+          "created_at": "2026-12-02T18:00:12.133Z"
+        },
+        {
+          "id": "control-plane-2026-12-02-1800-1",
+          "status": "resolved",
+          "body": "Company control plane measured operational again.",
+          "created_at": "2026-12-02T18:30:15.186Z"
+        }
+      ]
+    },
+    {
+      "id": "model-calls-2026-11-29-2130",
+      "name": "AI model calls: Degraded",
+      "status": "resolved",
+      "impact": "minor",
+      "created_at": "2026-11-29T21:30:09.314Z",
+      "started_at": "2026-11-29T21:30:09.314Z",
+      "updated_at": "2026-11-29T23:30:09.716Z",
+      "resolved_at": "2026-11-29T23:30:09.716Z",
+      "shortlink": "https://status.orvayos.com/incidents/model-calls-2026-11-29-2130/",
+      "components": [
+        {
+          "id": "model-calls",
+          "name": "AI model calls"
+        }
+      ],
+      "incident_updates": [
+        {
+          "id": "model-calls-2026-11-29-2130-0",
+          "status": "investigating",
+          "body": "AI model calls measured degraded.",
+          "created_at": "2026-11-29T21:30:09.314Z"
+        },
+        {
+          "id": "model-calls-2026-11-29-2130-1",
+          "status": "resolved",
+          "body": "AI model calls measured operational again.",
+          "created_at": "2026-11-29T23:30:09.716Z"
+        }
+      ]
+    },
+    {
+      "id": "sign-in-2026-11-18-1630",
+      "name": "Sign in: Degraded",
+      "status": "resolved",
+      "impact": "minor",
+      "created_at": "2026-11-18T16:30:10.535Z",
+      "started_at": "2026-11-18T16:30:10.535Z",
+      "updated_at": "2026-11-18T17:00:11.157Z",
+      "resolved_at": "2026-11-18T17:00:11.157Z",
+      "shortlink": "https://status.orvayos.com/incidents/sign-in-2026-11-18-1630/",
+      "components": [
+        {
+          "id": "sign-in",
+          "name": "Sign in"
+        }
+      ],
+      "incident_updates": [
+        {
+          "id": "sign-in-2026-11-18-1630-0",
+          "status": "investigating",
+          "body": "Sign in measured degraded.",
+          "created_at": "2026-11-18T16:30:10.535Z"
+        },
+        {
+          "id": "sign-in-2026-11-18-1630-1",
+          "status": "resolved",
+          "body": "Sign in measured operational again.",
+          "created_at": "2026-11-18T17:00:11.157Z"
+        }
+      ]
+    },
+    {
+      "id": "voice-mode-2026-11-18-1630",
+      "name": "Voice mode: Degraded",
+      "status": "resolved",
+      "impact": "minor",
+      "created_at": "2026-11-18T16:30:10.535Z",
+      "started_at": "2026-11-18T16:30:10.535Z",
+      "updated_at": "2026-11-18T17:00:11.157Z",
+      "resolved_at": "2026-11-18T17:00:11.157Z",
+      "shortlink": "https://status.orvayos.com/incidents/voice-mode-2026-11-18-1630/",
+      "components": [
+        {
+          "id": "voice-mode",
+          "name": "Voice mode"
+        }
+      ],
+      "incident_updates": [
+        {
+          "id": "voice-mode-2026-11-18-1630-0",
+          "status": "investigating",
+          "body": "Voice mode measured degraded.",
+          "created_at": "2026-11-18T16:30:10.535Z"
+        },
+        {
+          "id": "voice-mode-2026-11-18-1630-1",
+          "status": "resolved",
+          "body": "Voice mode measured operational again.",
+          "created_at": "2026-11-18T17:00:11.157Z"
+        }
+      ]
+    },
+    {
+      "id": "taught-workflows-2026-11-09-0800",
+      "name": "Taught workflows: Degraded",
+      "status": "resolved",
+      "impact": "minor",
+      "created_at": "2026-11-09T08:00:12.454Z",
+      "started_at": "2026-11-09T08:00:12.454Z",
+      "updated_at": "2026-11-09T08:30:14.358Z",
+      "resolved_at": "2026-11-09T08:30:14.358Z",
+      "shortlink": "https://status.orvayos.com/incidents/taught-workflows-2026-11-09-0800/",
+      "components": [
+        {
+          "id": "taught-workflows",
+          "name": "Taught workflows"
+        }
+      ],
+      "incident_updates": [
+        {
+          "id": "taught-workflows-2026-11-09-0800-0",
+          "status": "investigating",
+          "body": "Taught workflows measured degraded.",
+          "created_at": "2026-11-09T08:00:12.454Z"
+        },
+        {
+          "id": "taught-workflows-2026-11-09-0800-1",
+          "status": "resolved",
+          "body": "Taught workflows measured operational again.",
+          "created_at": "2026-11-09T08:30:14.358Z"
+        }
+      ]
+    },
+    {
+      "id": "taught-workflows-2026-11-09-0300",
+      "name": "Taught workflows: Degraded",
+      "status": "resolved",
+      "impact": "minor",
+      "created_at": "2026-11-09T03:00:11.018Z",
+      "started_at": "2026-11-09T03:00:11.018Z",
+      "updated_at": "2026-11-09T03:30:10.524Z",
+      "resolved_at": "2026-11-09T03:30:10.524Z",
+      "shortlink": "https://status.orvayos.com/incidents/taught-workflows-2026-11-09-0300/",
+      "components": [
+        {
+          "id": "taught-workflows",
+          "name": "Taught workflows"
+        }
+      ],
+      "incident_updates": [
+        {
+          "id": "taught-workflows-2026-11-09-0300-0",
+          "status": "investigating",
+          "body": "Taught workflows measured degraded.",
+          "created_at": "2026-11-09T03:00:11.018Z"
+        },
+        {
+          "id": "taught-workflows-2026-11-09-0300-1",
+          "status": "resolved",
+          "body": "Taught workflows measured operational again.",
+          "created_at": "2026-11-09T03:30:10.524Z"
+        }
+      ]
+    }
+  ]
+}
