@@ -4923,7 +4923,7 @@ a.cell { display: block; text-decoration: none; }
   box-shadow: var(--o-shadow-popover);
   display: flex; flex-direction: column;
 }
-.cell--corrected .tip, .cell--incident .tip { --tip-w: min(19rem, 78vw); }
+.cell--corrected .tip { --tip-w: min(19rem, 78vw); }
 .cell:hover .tip, .cell:focus .tip, .cell:focus-visible .tip,
 .zone:hover .tip, .zone:focus .tip, .zone:focus-visible .tip {
   opacity: 1; visibility: visible; transform: translateY(0);
@@ -4944,7 +4944,8 @@ a.cell { display: block; text-decoration: none; }
   opacity: 0; pointer-events: none;
   transition:
     opacity var(--o-dur-tooltip-in, 120ms) var(--o-ease-standard),
-    transform 220ms var(--o-ease-enter);
+    transform 220ms var(--o-ease-enter),
+    width 220ms var(--o-ease-enter);
   will-change: transform, opacity;
 }
 .tip-float.is-wide { width: min(19rem, 78vw); }
@@ -4976,13 +4977,8 @@ a.cell { display: block; text-decoration: none; }
   font: var(--o-text-micro-11); color: var(--fg-secondary); line-height: 1.5;
   white-space: normal; text-wrap: pretty;
 }
-/* The CELL is the link (a tooltip cannot hold one), and this is its affordance. */
-.tip-more {
-  padding: var(--o-space-2) var(--o-space-3); border-top: 1px solid var(--line-rule);
-  font: var(--o-text-label-14); font-weight: var(--o-weight-medium);
-  color: var(--accent-text); display: flex; align-items: center; gap: var(--o-space-2); white-space: nowrap;
-}
-.tip-more::after { content: '\2192'; }
+/* A day inside an incident is itself the link to it: the cell, never a line inside the tooltip. */
+a.cell { cursor: pointer; }
 
 /* Footer: the documentation's, quiet and left-aligned. ------------------- */
 footer {
