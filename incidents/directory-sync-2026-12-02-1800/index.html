@@ -4796,50 +4796,30 @@ a { color: var(--accent-text); text-underline-offset: 0.16em; }
   transition: background var(--o-dur-quick) var(--o-ease-standard), color var(--o-dur-quick) var(--o-ease-standard);
 }
 .topnav a:hover { background: var(--bg-hover); color: var(--fg-primary); }
+.topnav a[aria-current='page'] { color: var(--fg-primary); background: var(--bg-active); }
 .topnav .topnav-cta { color: var(--fg-primary); border: 1px solid var(--line-border); margin-left: var(--o-space-1); }
 
-/* Hero: the one answer, stated first. ------------------------------------ */
-.banner {
-  display: grid; grid-template-columns: auto 1fr; gap: var(--o-space-4); align-items: start;
-  padding: var(--o-space-5) 0 var(--o-space-6);
+/* Hero: the answer, then the whole page in one drawing. ------------------ */
+.banner { padding: 0 0 var(--o-space-7); }
+.banner h1 {
+  font: var(--o-text-display-32); font-weight: var(--o-weight-medium);
+  letter-spacing: -0.022em; margin: 0 0 var(--o-space-2); text-wrap: balance;
 }
-.banner-mark {
-  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; flex: none;
-  border: 1px solid var(--line-border); background: var(--bg-raised);
-}
-.banner-mark .glyph { width: 22px; height: 22px; }
-.banner[data-level='operational'] .banner-mark { border-color: var(--verified-line); background: var(--o-verdant-a3); }
-.banner[data-level='degraded'] .banner-mark { background: var(--risk-medium-tint); }
-.banner[data-level='partial-outage'] .banner-mark { background: var(--risk-high-tint); }
-.banner[data-level='major-outage'] .banner-mark { background: var(--risk-critical-tint); }
-.banner-text { display: flex; flex-direction: column; gap: var(--o-space-2); min-width: 0; }
-.banner h1 { font: var(--o-text-display-32); font-weight: var(--o-weight-medium); letter-spacing: -0.02em; margin: 2px 0 0; text-wrap: balance; }
-.banner p { margin: 0; color: var(--fg-secondary); max-width: 62ch; }
-.banner .updated { font: var(--o-text-label-14); color: var(--fg-secondary); }
+.banner p { margin: 0; color: var(--fg-secondary); font: var(--o-text-label-14); max-width: 64ch; }
+.banner .updated { white-space: nowrap; }
 
-/* The live dot says the page refreshes itself. It breathes only while the
-   script that refreshes it is running, and the words say it either way. */
-.live-dot { display: inline-block; vertical-align: 0.05em; width: 8px; height: 8px; margin-right: var(--o-space-2); border-radius: 50%; background: var(--verified-solid); position: relative; }
-.js-tips .live-dot::after {
-  content: ''; position: absolute; inset: -4px; border-radius: 50%;
-  border: 1px solid var(--verified-solid); opacity: 0;
-  animation: live-breathe 2.4s var(--o-ease-standard) infinite;
+/* The component map: one mark per component, grouped as the cards below are. */
+.map { display: flex; flex-wrap: wrap; gap: var(--o-space-3) var(--o-space-6); margin-top: var(--o-space-6); }
+.map-group {
+  flex: none; display: flex; flex-direction: column; gap: var(--o-space-2);
+  color: inherit; text-decoration: none; border-radius: var(--o-radius-md);
+  padding: 6px; margin: -6px;
 }
-@keyframes live-breathe { 0% { transform: scale(0.6); opacity: 0.7; } 100% { transform: scale(1.5); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .js-tips .live-dot::after { animation: none; } }
-
-/* Jump links, one per group. */
-.jump { display: flex; flex-wrap: wrap; gap: var(--o-space-2); margin: 0 0 var(--o-space-6); }
-.jump a {
-  display: inline-flex; align-items: center; gap: var(--o-space-2); min-height: 36px;
-  padding: 0 var(--o-space-3); border: 1px solid var(--line-border); border-radius: var(--o-radius-pill);
-  color: var(--fg-primary); text-decoration: none; font: var(--o-text-label-14);
-  transition: background var(--o-dur-quick) var(--o-ease-standard);
-}
-.jump a:hover { background: var(--bg-hover); }
-.jump-glyph { display: inline-flex; }
-.jump-glyph .glyph { width: 14px; height: 14px; }
-.jump-count { color: var(--fg-secondary); font-variant-numeric: tabular-nums; }
+.map-group:hover .map-name { text-decoration: underline; text-underline-offset: 0.2em; }
+.map-ticks { display: flex; gap: 3px; height: 36px; }
+.tick { flex: none; width: clamp(5px, 1.15vw, 11px); border-radius: 2px; }
+.map-label { font: var(--o-text-micro-11); color: var(--fg-secondary); display: flex; flex-direction: column; white-space: nowrap; }
+.map-name { color: var(--fg-primary); font-weight: var(--o-weight-medium); }
 
 /* Groups ----------------------------------------------------------------- */
 /* NO overflow HERE: a tooltip is the one thing in a card that is supposed to
@@ -5003,17 +4983,22 @@ a.cell { display: block; text-decoration: none; }
 }
 .tip-more::after { content: '\2192'; }
 
-/* Footer ----------------------------------------------------------------- */
+/* Footer: the documentation's, quiet and left-aligned. ------------------- */
 footer {
-  margin-top: var(--o-space-7); padding-top: var(--o-space-5); border-top: 1px solid var(--line-rule);
-  color: var(--fg-secondary); display: flex; flex-direction: column; gap: var(--o-space-3);
-  align-items: center; text-align: center; font: var(--o-text-label-14);
+  margin-top: var(--o-space-8); padding: var(--o-space-5) 0 var(--o-space-2); border-top: 1px solid var(--line-rule);
+  color: var(--fg-secondary); display: flex; flex-direction: column; gap: var(--o-space-2);
+  font: var(--o-text-micro-11); line-height: 1.6;
 }
-footer p { margin: 0; max-width: 66ch; }
-footer .brand-line { font: var(--o-text-micro-11); }
-footer nav { display: flex; flex-wrap: wrap; gap: 0 var(--o-space-4); justify-content: center; }
-footer nav a { color: var(--fg-secondary); text-decoration: none; min-height: 32px; display: inline-flex; align-items: center; }
-footer nav a:hover { color: var(--fg-primary); text-decoration: underline; }
+footer p { margin: 0; max-width: 72ch; }
+footer a { color: var(--fg-secondary); }
+footer a:hover { color: var(--fg-primary); }
+.foot-top { display: flex; align-items: center; justify-content: space-between; gap: var(--o-space-4); margin-bottom: var(--o-space-2); }
+.foot-brand { display: inline-flex; align-items: center; gap: var(--o-space-2); text-decoration: none; font: var(--o-text-label-14); font-weight: var(--o-weight-medium); min-height: 32px; }
+footer .foot-brand { color: var(--fg-primary); }
+.foot-brand img { width: 18px; height: 18px; border-radius: 5px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 0 var(--o-space-4); margin-top: var(--o-space-1); }
+footer nav a { text-decoration: none; min-height: 32px; display: inline-flex; align-items: center; }
+footer nav a:hover { text-decoration: underline; }
 .theme-switch[hidden] { display: none; }
 .theme-switch {
   display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--line-border); border-radius: var(--o-radius-pill);
@@ -5046,17 +5031,19 @@ footer nav a:hover { color: var(--fg-primary); text-decoration: underline; }
   .topbar { margin-bottom: var(--o-space-5); }
   .topnav a:not(.topnav-cta) { padding: 0 var(--o-space-2); }
   .topnav .topnav-cta { display: none; }
-  .banner { grid-template-columns: 1fr; gap: var(--o-space-3); padding-top: 0; }
+  .banner { padding-top: 0; }
   .banner h1 { font: var(--o-text-title-24); font-weight: var(--o-weight-medium); }
+  .map { gap: var(--o-space-3) var(--o-space-4); }
+  .map-ticks { gap: 2px; height: 28px; }
   .bar { height: 24px; }
   .card-head, .row { padding-left: var(--o-space-4); padding-right: var(--o-space-4); }
   .card-head { flex-direction: column; gap: var(--o-space-2); }
 }
 
 @media print {
-  .row, .card, .state, .glyph, .cell, .banner, .banner-mark { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .row, .card, .state, .glyph, .cell, .banner, .tick { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   a[href]::after { content: ' (' attr(href) ')'; font: var(--o-text-mono-13); }
-  .topnav, .theme-switch, .jump, .tip-float { display: none; }
+  .topnav, .theme-switch, .tip-float { display: none; }
 }
 
 /* History and incident pages -------------------------------------------- */
@@ -5196,6 +5183,33 @@ ul.updates .when { font: var(--o-text-mono-13); }
   display: none;
 }
 
+/* ------------------------------------------- moving between the pages ---- */
+/* AS THE DOCUMENTATION DOES IT (docs.css, 2026-12-06): the bar and the footer
+   stay where they are and only the page between them changes, as a true
+   crossfade. Both pictures run one curve for one time, so their opacities sum
+   to one at every frame, and plus-lighter keeps every pixel the two pages share
+   solid; only the words that differ cross. Cross-document, so it needs no
+   script: a static page opts in with @view-transition. */
+@view-transition { navigation: auto; }
+:root { view-transition-name: none; }
+.page { view-transition-name: status-page; }
+::view-transition-group(status-page) { animation: none; }
+::view-transition-image-pair(status-page) { isolation: isolate; }
+::view-transition-old(status-page),
+::view-transition-new(status-page) {
+  mix-blend-mode: plus-lighter;
+  animation-duration: var(--o-dur-enter);
+  animation-timing-function: var(--o-ease-standard);
+  animation-fill-mode: both;
+}
+::view-transition-old(status-page) { animation-name: status-fade-out; }
+::view-transition-new(status-page) { animation-name: status-fade-in; }
+@keyframes status-fade-in { from { opacity: 0; } }
+@keyframes status-fade-out { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
+
 </style>
 </head>
 <body>
@@ -5208,12 +5222,15 @@ ul.updates .when { font: var(--o-text-mono-13); }
       <span class="kicker">Status</span>
     </a>
     <nav class="topnav" aria-label="Status pages">
-      <a href="/history/">History</a>
+      <a href="/">Status</a>
+      <a href="/history/" aria-current="page">History</a>
       <a href="/about/">About</a>
       <a href="https://docs.orvayos.com">Docs</a>
       <a class="topnav-cta" href="https://orvayos.com">Orvay</a>
     </nav>
   </header>
+
+  <div class="page">
 
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Orvay Status</a><span class="crumb-sep" aria-hidden="true">/</span><a href="/history/">History</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">Directory sync</span></nav>
 
@@ -5270,10 +5287,19 @@ ul.updates .when { font: var(--o-text-mono-13); }
     <a class="button" href="/history/">Back to history</a>
   </div>
 
+  </div>
 
   <footer>
+    <div class="foot-top">
+      <a class="foot-brand" href="/"><img src="/icon.svg" alt="" width="18" height="18">Orvay Status</a>
+      <div class="theme-switch" role="radiogroup" aria-label="Theme" hidden>
+        <button type="button" role="radio" aria-checked="true" data-theme-choice="system" aria-label="Follow the system"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="8.5" rx="1.5"/><path d="M6 14h4M8 11.5V14"/></svg></button>
+        <button type="button" role="radio" aria-checked="false" data-theme-choice="light" aria-label="Light"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="8" r="2.8"/><path d="M8 1.6v1.6M8 12.8v1.6M1.6 8h1.6M12.8 8h1.6M3.5 3.5l1.1 1.1M11.4 11.4l1.1 1.1M3.5 12.5l1.1-1.1M11.4 4.6l1.1-1.1"/></svg></button>
+        <button type="button" role="radio" aria-checked="false" data-theme-choice="dark" aria-label="Dark"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.6 5.6 0 1 0 6.8 6.8Z"/></svg></button>
+      </div>
+    </div>
     <p>Each bar is the last 90 days, one cell per day, coloured by the worst state measured that day. Every check runs from outside our network.</p>
-    <p class="mirror">If this page cannot be reached, the same record is kept on GitHub: <a href="https://github.com/Orvay/status/blob/gh-pages/index.md" rel="noreferrer noopener">Orvay status on GitHub</a>.</p>
+    <p class="mirror">If this page cannot be reached, <a href="https://github.com/Orvay/status/blob/gh-pages/index.md" rel="noreferrer noopener">read the same record on GitHub</a>.</p>
     <nav aria-label="Orvay">
       <a href="https://orvayos.com">Orvay</a>
       <a href="https://app.orvayos.com">Sign in</a>
@@ -5283,12 +5309,6 @@ ul.updates .when { font: var(--o-text-mono-13); }
       <a href="/history.atom">RSS feed</a>
       
     </nav>
-    <div class="theme-switch" role="radiogroup" aria-label="Theme" hidden>
-      <button type="button" role="radio" aria-checked="true" data-theme-choice="system" aria-label="Follow the system"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="8.5" rx="1.5"/><path d="M6 14h4M8 11.5V14"/></svg></button>
-      <button type="button" role="radio" aria-checked="false" data-theme-choice="light" aria-label="Light"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="8" r="2.8"/><path d="M8 1.6v1.6M8 12.8v1.6M1.6 8h1.6M12.8 8h1.6M3.5 3.5l1.1 1.1M11.4 11.4l1.1 1.1M3.5 12.5l1.1-1.1M11.4 4.6l1.1-1.1"/></svg></button>
-      <button type="button" role="radio" aria-checked="false" data-theme-choice="dark" aria-label="Dark"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.6 5.6 0 1 0 6.8 6.8Z"/></svg></button>
-    </div>
-    <p class="brand-line">Orvay runs your whole company with AI agents, across seven departments and the tools you already use, from Gmail and Stripe to GitHub and HubSpot. You set the goal. It asks you before anything irreversible, and shows proof of what was done.</p>
   </footer>
 
 </main>
