@@ -4811,9 +4811,12 @@ a { color: var(--accent-text); text-underline-offset: 0.16em; }
 .map-group {
   flex: none; display: flex; flex-direction: column; gap: var(--o-space-2);
   color: inherit; text-decoration: none; border-radius: var(--o-radius-md);
-  padding: 6px; margin: -6px;
+  padding: var(--o-space-2); margin: calc(-1 * var(--o-space-2));
+  transition: background var(--o-dur-quick) var(--o-ease-standard);
 }
-.map-group:hover .map-name { text-decoration: underline; text-underline-offset: 0.2em; }
+/* A quiet surface under the whole group, no underline: the group is the target, not its words. */
+.map-group:hover, .map-group:focus-visible { background: var(--bg-hover); }
+.map-group:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 0; }
 .map-ticks { display: flex; gap: 3px; height: 36px; }
 .tick { flex: none; width: clamp(5px, 1.15vw, 11px); border-radius: 2px; }
 .map-label { font: var(--o-text-micro-11); color: var(--fg-secondary); display: flex; flex-direction: column; white-space: nowrap; }
@@ -5978,8 +5981,8 @@ ul.updates .when { font: var(--o-text-mono-13); }
       <a href="/">Status</a>
       <a href="/history/">History</a>
       <a href="/about/">About</a>
-      <a href="https://docs.orvayos.com">Docs</a>
-      <a class="topnav-cta" href="https://orvayos.com">Orvay</a>
+      <a href="https://docs.orvayos.com?utm_source=status&amp;utm_medium=referral&amp;utm_campaign=status&amp;utm_content=top_bar&amp;utm_term=%2F">Docs</a>
+      <a class="topnav-cta" href="https://orvayos.com?utm_source=status&amp;utm_medium=referral&amp;utm_campaign=status&amp;utm_content=top_bar&amp;utm_term=%2F">Orvay</a>
     </nav>
   </header>
 
@@ -6024,13 +6027,14 @@ ul.updates .when { font: var(--o-text-mono-13); }
 
     <p class="mirror">If this page cannot be reached, <a href="https://github.com/Orvay/status/blob/gh-pages/index.md" rel="noreferrer noopener">read the same record on GitHub</a>.</p>
     <nav aria-label="Orvay">
-      <a href="https://orvayos.com">Orvay</a>
+      <a href="https://orvayos.com?utm_source=status&amp;utm_medium=referral&amp;utm_campaign=status&amp;utm_content=footer&amp;utm_term=%2F">Orvay</a>
       <a href="https://app.orvayos.com">Sign in</a>
-      <a href="https://docs.orvayos.com">Documentation</a>
+      <a href="https://docs.orvayos.com?utm_source=status&amp;utm_medium=referral&amp;utm_campaign=status&amp;utm_content=footer&amp;utm_term=%2F">Documentation</a>
       <a href="/history/">History</a>
       <a href="/about/">About this page</a>
       <a href="/history.atom">RSS feed</a>
-      
+      <a href="/api/v2/summary.json">JSON</a>
+      <a href="/llms.txt">For agents</a>
     </nav>
   </footer>
 
