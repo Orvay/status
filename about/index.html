@@ -5029,7 +5029,7 @@ footer nav a:hover { text-decoration: underline; }
   .wrap { padding-left: var(--o-space-4); padding-right: var(--o-space-4); }
   .topbar { margin-bottom: var(--o-space-5); }
   .topnav a:not(.topnav-cta) { padding: 0 var(--o-space-2); }
-  .topnav .topnav-cta { display: none; }
+  .topnav .topnav-cta, .topnav .topnav-docs { display: none; }
   .banner { padding-top: 0; }
   .banner h1 { font: var(--o-text-title-24); font-weight: var(--o-weight-medium); }
   .map { gap: var(--o-space-3) var(--o-space-4); }
@@ -5047,31 +5047,42 @@ footer nav a:hover { text-decoration: underline; }
 
 /* History and incident pages -------------------------------------------- */
 .page-head { margin-bottom: var(--o-space-6); }
-.page-head h1 { font: var(--o-text-display-32); font-weight: var(--o-weight-regular); margin: 0 0 var(--o-space-2); letter-spacing: -0.018em; }
+.page-head h1 { font: var(--o-text-display-32); font-weight: var(--o-weight-medium); margin: 0 0 var(--o-space-2); letter-spacing: -0.022em; }
 .page-head p { margin: 0; color: var(--fg-secondary); max-width: 62ch; }
 /* The history page carries no lede, so its heading is the last child and the gap
    it was holding open for a paragraph would double up with .page-head's own. */
 .page-head h1:last-child { margin-bottom: 0; }
 
-.month { margin-bottom: var(--o-space-6); }
-.month h2 { font: var(--o-text-title-19); font-weight: var(--o-weight-strong); margin: 0 0 var(--o-space-3); }
-ul.incidents { list-style: none; margin: 0; padding: 0; }
-.incident-row { display: grid; grid-template-columns: 3.4rem 1fr; gap: var(--o-space-3); align-items: start; padding: var(--o-space-3) 0; border-top: 1px solid var(--line-rule); }
-.incident-date { font: var(--o-text-label-14); color: var(--fg-secondary); white-space: nowrap; padding-top: var(--o-space-3); }
-.incident-date .dd { font-weight: var(--o-weight-strong); color: var(--fg-primary); }
+/* One card per month, the rows inside it, the way the status cards hold theirs. */
+.month { margin-bottom: var(--o-space-6); border: 1px solid var(--line-rule); border-radius: var(--o-radius-lg); }
+.month h2 {
+  font: var(--o-text-label-14); font-size: 1rem; font-weight: var(--o-weight-medium); margin: 0;
+  padding: var(--o-space-3) var(--o-space-4); background: var(--bg-subtle);
+  border-start-start-radius: var(--o-radius-lg); border-start-end-radius: var(--o-radius-lg);
+}
+ul.incidents { list-style: none; margin: 0; padding: var(--o-space-1); }
+/* Two columns, and only two: the date, then the card. A third column here once
+   squeezed the whole card into the 3px meant for the rail on a phone. */
+.incident-row { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: var(--o-space-2); align-items: start; }
+.incident-row + .incident-row { border-top: 1px solid var(--line-rule); }
+.incident-date {
+  display: flex; flex-direction: column; align-items: center; padding-top: var(--o-space-3);
+  font: var(--o-text-micro-11); color: var(--fg-secondary); line-height: 1.3;
+}
+.incident-date .dd { font: var(--o-text-label-14); font-size: 1rem; font-weight: var(--o-weight-medium); color: var(--fg-primary); font-variant-numeric: tabular-nums; }
 /* The whole card is the target. A four-word title is a small thing to hit, and
    a row that highlights but does not respond is worse than one that does not
    highlight at all. */
 .incident-card {
   position: relative;
-  display: grid; grid-template-columns: 3px 1fr auto; gap: var(--o-space-3);
-  align-items: start; padding: var(--o-space-3) var(--o-space-4);
+  display: grid; grid-template-columns: 3px minmax(0, 1fr) auto; gap: 2px var(--o-space-3);
+  align-items: start; padding: var(--o-space-3);
   border-radius: var(--o-radius-md);
   transition: background var(--o-dur-quick) var(--o-ease-standard);
 }
-.incident-card:hover { background: var(--bg-subtle); }
-.incident-card:focus-within { background: var(--bg-subtle); }
-.incident-rail { border-radius: 2px; align-self: stretch; min-height: 2.4rem; }
+.incident-card:hover { background: var(--bg-hover); }
+.incident-card:focus-within { background: var(--bg-hover); }
+.incident-rail { border-radius: 2px; align-self: stretch; min-height: 2.4rem; grid-row: 1 / span 2; }
 .incident-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .incident-title { color: var(--fg-primary); text-decoration: none; font-weight: var(--o-weight-medium); }
 /* The stretched-link pattern: the anchor covers the card, so the target is the
@@ -5081,7 +5092,7 @@ ul.incidents { list-style: none; margin: 0; padding: 0; }
    title as well says the same thing twice and reads as a link inside a link. */
 .incident-card:hover .incident-title { text-decoration: none; }
 .incident-main p { margin: 0; color: var(--fg-secondary); font: var(--o-text-label-14); }
-.incident-time { font: var(--o-text-mono-13); color: var(--fg-secondary); }
+.incident-time { font: var(--o-text-micro-11); color: var(--fg-secondary); font-variant-numeric: tabular-nums; padding-top: 3px; }
 .incident-meta { color: var(--fg-secondary); font: var(--o-text-label-14); }
 
 /* One block per phase, so the drawing says what happened and for how long. */
@@ -5129,8 +5140,11 @@ ul.updates .when { font: var(--o-text-mono-13); }
 .empty { color: var(--fg-secondary); border-top: 1px solid var(--line-rule); padding-top: var(--o-space-4); max-width: 62ch; }
 
 @media (max-width: 34rem) {
-  .incident-row { grid-template-columns: 2.8rem 3px 1fr; }
-  .incident-time { grid-column: 3; font: var(--o-text-micro-11); }
+  /* On a phone the time moves under the title, so the title gets the whole width. */
+  .incident-row { grid-template-columns: 2.25rem minmax(0, 1fr); gap: var(--o-space-1); }
+  .incident-card { grid-template-columns: 3px minmax(0, 1fr); padding: var(--o-space-3) var(--o-space-2); }
+  .incident-time { grid-column: 2; grid-row: 2; padding-top: 0; }
+  .month h2 { padding: var(--o-space-3); }
 }
 
 /* Breadcrumbs and shared page furniture --------------------------------- */
@@ -5224,7 +5238,7 @@ ul.updates .when { font: var(--o-text-mono-13); }
       <a href="/">Status</a>
       <a href="/history/">History</a>
       <a href="/about/" aria-current="page">About</a>
-      <a href="https://docs.orvayos.com?utm_source=status&amp;utm_medium=referral&amp;utm_campaign=status&amp;utm_content=top_bar&amp;utm_term=%2Fabout%2F">Docs</a>
+      <a class="topnav-docs" href="https://docs.orvayos.com?utm_source=status&amp;utm_medium=referral&amp;utm_campaign=status&amp;utm_content=top_bar&amp;utm_term=%2Fabout%2F">Docs</a>
       <a class="topnav-cta" href="https://orvayos.com?utm_source=status&amp;utm_medium=referral&amp;utm_campaign=status&amp;utm_content=top_bar&amp;utm_term=%2Fabout%2F">Orvay</a>
     </nav>
   </header>
