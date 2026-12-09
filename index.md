@@ -1,6 +1,6 @@
 # Orvay Status
 
-**Everything we measure is working.** Last checked 2026-12-09 11:10 UTC.
+**Everything we measure is working.** Last checked 2026-12-09 11:19 UTC.
 
 Live page: https://status.orvayos.com/. Every check runs from outside Orvay's own network. JSON: https://status.orvayos.com/api/v2/summary.json.
 
@@ -30,6 +30,7 @@ The pages and applications you open.
 | Site check | Operational | The free check on orvayos.com that shows what anyone can see about a website. |
 | Agent in your meetings | Operational | An Orvay agent joining a Google Meet or Teams call you invited it to. |
 | Verified fixes page | Operational | The page at your website address listing fixes production confirmed. |
+| Fault reports from the app | Operational | When a page fails in your browser, the app tells us, and we hear of it within the hour. |
 
 ## What runs for you
 

@@ -701,6 +701,27 @@
     radial-gradient(60% 50% at 100% 86%, var(--brand-light-sky) 0%, transparent 72%),
     radial-gradient(66% 58% at 0% 74%, var(--brand-light-blue) 0%, transparent 72%),
     radial-gradient(66% 58% at 100% 74%, var(--brand-light-blue) 0%, transparent 72%);
+  /* THE FIRST RUN'S LIGHT (the operator, 2026-12-08: "not so cracked but nice"): one soft light from the top right
+     corner, in the valley's own sky and blue with a breath of rose, instead of the valley rising from the foot. Every
+     band steps down along an eased curve (six stops, not two), so a low alpha spread over a whole card shows no
+     visible rings; painted blurred (48px) over a box 10% larger than its frame, as the valley is. */
+  --app-light-corner:
+    radial-gradient(72% 64% at 100% 0%,
+      color-mix(in oklab, var(--brand-light-sky) 46%, transparent) 0%,
+      color-mix(in oklab, var(--brand-light-sky) 38%, transparent) 16%,
+      color-mix(in oklab, var(--brand-light-sky) 26%, transparent) 34%,
+      color-mix(in oklab, var(--brand-light-sky) 14%, transparent) 52%,
+      color-mix(in oklab, var(--brand-light-sky) 5%, transparent) 70%,
+      transparent 88%),
+    radial-gradient(46% 42% at 94% 0%,
+      color-mix(in oklab, var(--brand-light-blue) 22%, transparent) 0%,
+      color-mix(in oklab, var(--brand-light-blue) 15%, transparent) 30%,
+      color-mix(in oklab, var(--brand-light-blue) 6%, transparent) 60%,
+      transparent 86%),
+    radial-gradient(30% 26% at 100% 0%,
+      color-mix(in oklab, var(--brand-light-rose) 12%, transparent) 0%,
+      color-mix(in oklab, var(--brand-light-rose) 6%, transparent) 45%,
+      transparent 85%);
 
   /* The measured pair, verbatim rather than rounded to the duration scale. A
      motion curve is not a spacing rung: 225 and 150 are the values that were
@@ -3532,6 +3553,11 @@
      Linear 640px, Lovable 816px, app-zenovay 896px. At 60rem a label stood 960px from its control and the operator
      read every setting row as two unrelated things; 51rem stays clear of that. */
   --app-content-narrow: 51rem;
+  /* THE WORKING COLUMN (`Page width="medium"`, 2026-12-08): Home, Work, Product and Marketing at one measure, centred
+     as the settings column is. Wide enough for Work's list beside its open item (a 21rem list and a 40rem pane), and
+     narrow enough that a row's title and its time still read as one line on a 1440px screen. Linear's and Vercel's
+     overview columns sit between 60rem and 75rem. */
+  --app-content-medium: 64rem;
   /* APP-ZENOVAY'S SETTINGS PAGE (docs/research/zenovay-settings-port.md, 2026-10-31, the operator: "take it 1:1"):
      a 752px column whose title stands 56px under the panel's top, cards rounded 16px, a row 20px above and below
      (24px for a row holding a field, whose control column is a fixed 360px so "Update" becoming "Saving" never moves
@@ -3635,6 +3661,9 @@
   --app-valley-strength: 1;
   --app-valley-blend: normal;
   --app-console-ground: oklch(0.995 0.002 260);
+  /* The first run's corner light (`--app-light-corner`) at full strength by day: secondary ink over its brightest
+     place stays above 4.5:1 (measured 5.1:1, 2026-12-08). */
+  --app-corner-strength: 1;
   /* How far up the light reaches, as a stretch from the foot: Lovable's colour starts ~25% from the top by day. */
   --app-valley-reach: 1.45;
   /* THE COMPOSER'S DROP, WITH NO RING (2026-11-07): the popover's shadow begins with `--o-shadow-ring`, which drew the
@@ -3983,6 +4012,9 @@
   /* A loading placeholder in the product: a tint of the ink, no hatch, after a
      350ms wait (skeleton.css). */
   --o-skeleton-bg: color-mix(in oklab, var(--fg-primary) 7%, transparent);
+  /* The line a placeholder chart draws (`skeleton.css`, a sparkline's and Home's chart's outline): the same ink a
+     little stronger than the fill, so a 1.5px stroke reads where a 7% tint of that width would vanish. */
+  --o-skeleton-line: color-mix(in oklab, var(--fg-primary) 16%, transparent);
   --o-skeleton-pattern: none;
   --o-skeleton-delay: 350ms;
   --o-menu-item-weight: var(--o-weight-regular);
@@ -4149,6 +4181,9 @@
   --app-valley-strength: 1;
   --app-valley-blend: normal;
   --app-console-ground: transparent;
+  /* At night the same light lifts the near-black ground toward the ink, so it is painted at half strength: at full,
+     secondary ink over its brightest place fell to 4.1:1 (measured 2026-12-08). */
+  --app-corner-strength: 0.5;
   --app-valley-reach: 1;
   --app-composer-shadow:
     0 1px 2px color-mix(in oklab, black 24%, transparent),
@@ -4652,6 +4687,7 @@
   --o-menu-item-h: var(--o-tap-min);
   --o-menu-item-weight: var(--o-weight-ui, var(--o-weight-regular));
   --o-skeleton-bg: var(--bg-subtle);
+  --o-skeleton-line: var(--line-border);
   --o-skeleton-pattern: var(--provenance-hatch);
   --o-skeleton-delay: 0ms;
   /* The 2026-10-31 surfaces, pinned to what sign-in drew: no card fill, opaque
