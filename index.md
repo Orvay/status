@@ -1,6 +1,6 @@
 # Orvay Status
 
-**Something we measure is not working.** Last checked 2026-12-10 08:00 UTC.
+**Something we measure is not working.** Last checked 2026-12-10 08:10 UTC.
 
 Live page: https://status.orvayos.com/. Every check runs from outside Orvay's own network. JSON: https://status.orvayos.com/api/v2/summary.json.
 
