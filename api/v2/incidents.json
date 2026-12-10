@@ -4,9 +4,34 @@
     "name": "Orvay",
     "url": "https://status.orvayos.com",
     "time_zone": "Etc/UTC",
-    "updated_at": "2026-12-10T07:20:13.780Z"
+    "updated_at": "2026-12-10T07:30:09.496Z"
   },
   "incidents": [
+    {
+      "id": "checkout-and-billing-2026-12-10-0730",
+      "name": "Checkout and billing: Degraded",
+      "status": "investigating",
+      "impact": "minor",
+      "created_at": "2026-12-10T07:30:09.496Z",
+      "started_at": "2026-12-10T07:30:09.496Z",
+      "updated_at": "2026-12-10T07:30:09.496Z",
+      "resolved_at": null,
+      "shortlink": "https://status.orvayos.com/incidents/checkout-and-billing-2026-12-10-0730/",
+      "components": [
+        {
+          "id": "checkout-and-billing",
+          "name": "Checkout and billing"
+        }
+      ],
+      "incident_updates": [
+        {
+          "id": "checkout-and-billing-2026-12-10-0730-0",
+          "status": "investigating",
+          "body": "Checkout and billing measured degraded.",
+          "created_at": "2026-12-10T07:30:09.496Z"
+        }
+      ]
+    },
     {
       "id": "model-calls-2026-12-03-1630",
       "name": "AI model calls: Degraded",
