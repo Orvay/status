@@ -1,6 +1,6 @@
 # Orvay Status
 
-**Everything we measure is working.** Last checked 2026-12-12 19:20 UTC.
+**Everything we measure is working.** Last checked 2026-12-12 19:23 UTC.
 
 Live page: https://status.orvayos.com/. Every check runs from outside Orvay's own network. JSON: https://status.orvayos.com/api/v2/summary.json.
 
@@ -17,7 +17,7 @@ The pages and applications you open.
 | Site builder | Operational | Describing a website and watching it build, inside the app. |
 | Published websites | Operational | Websites published on orvay.app, served to your visitors. |
 | Public website | Operational | orvayos.com, including pricing and the legal pages. |
-| Waitlist | Operational | Joining the waitlist and confirming your address. |
+| Creating an account | Operational | Signing up and confirming your address. |
 | Partner portal | Operational | partners.orvayos.com, where partners sign in with an emailed link and see their customers and payouts. |
 | Documentation | Operational | docs.orvayos.com, the reference for how Orvay works. |
 | Voice mode | Operational | Talking to your company in the console, and deciding by voice. |

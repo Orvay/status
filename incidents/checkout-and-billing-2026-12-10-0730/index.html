@@ -13,7 +13,7 @@
 <meta property="og:description" content="A recorded incident affecting Checkout and billing, first seen 10 Dec 2026, 07:30 UTC, with each check that followed.">
 <meta property="og:url" content="https://status.orvayos.com/incidents/checkout-and-billing-2026-12-10-0730/">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://orvayos.com/#organization","name":"Orvay","alternateName":"Orvay OS","legalName":"Orvay","description":"Orvay runs your whole company with AI agents, across seven departments and the tools you already use, from Gmail and Stripe to GitHub and HubSpot. You set the goal. It asks you before anything irreversible, and shows proof of what was done.","url":"https://orvayos.com","logo":"https://orvayos.com/icon.svg"},{"@type":"WebSite","@id":"https://status.orvayos.com/#website","url":"https://status.orvayos.com","name":"Orvay Status","description":"Live operational status for Orvay, with the way each component is measured stated beside it.","inLanguage":"en","publisher":{"@id":"https://orvayos.com/#organization"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://orvayos.com/#organization","name":"Orvay","alternateName":"Orvay OS","legalName":"Orvay","description":"Orvay runs your whole company with AI agents, across seven departments and the tools you already use, from Gmail and Stripe to GitHub and HubSpot. You set the goal. It asks you before anything irreversible, and shows proof of what was done.","url":"https://orvayos.com","logo":"https://orvayos.com/icon.svg","sameAs":["https://github.com/Orvay","https://bsky.app/profile/orvayos.com","https://x.com/orvayos"]},{"@type":"WebSite","@id":"https://status.orvayos.com/#website","url":"https://status.orvayos.com","name":"Orvay Status","description":"Live operational status for Orvay, with the way each component is measured stated beside it.","inLanguage":"en","publisher":{"@id":"https://orvayos.com/#organization"}}]}</script>
 <script defer data-tracking-code="ZV_hfyihPlCG3qKFHVytCUFgEkh" src="https://api.zenovay.com/z.js"></script>
 <script>(function(){try{var d=document.documentElement,p=location.pathname,l=[];for(var i=0;i<l.length;i++){if(p===l[i]||p.indexOf(l[i]+"/")===0){d.setAttribute("data-theme","light");d.setAttribute("data-theme-lock","light");return}}var s=[];for(var j=0;j<s.length;j++){if(p===s[j]||p.indexOf(s[j]+"/")===0){var y=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",y);d.setAttribute("data-theme-lock",y);return}}var t=localStorage.getItem("orvay-theme");if(t==="dark"||t==="light")d.setAttribute("data-theme",t);else if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");else d.setAttribute("data-theme","light")}catch(e){}})()</script>
 <meta name="color-scheme" content="light dark">
@@ -4518,6 +4518,12 @@
   /* The one accent: the focus ring. 6.48:1 on the sheet, 4.81:1 on the worst rung. */
   --o-auth-blue: oklch(0.470 0.1300 236);
   --o-auth-blue-hover: oklch(0.370 0.1100 236);
+  /* The site's dark slab (2026-12-12): the ink mixed 78% and 90% over the sheet in oklch, written out so the
+     arithmetic can be checked. The light ink on the upper, lighter stop is 11.6:1. */
+  --o-auth-slab-top: oklch(0.353 0.0062 260);
+  --o-auth-slab-bottom: oklch(0.253 0.0072 260);
+  /* The panel's tint: the site's cool paper (`--v6-paper-cool`), copied value for value. */
+  --o-auth-cool: oklch(0.975 0.003 250);
 
   /* The focus ring's timing, --o-dur-auth-focus and --o-ease-auth-focus, is with
      the other durations near the top of this file, AHEAD of the reduced-motion
@@ -4543,12 +4549,15 @@
   --fg-primary: var(--o-auth-ink);
   --fg-secondary: var(--o-auth-ink-2);
 
-  /* The primary control: a flat ink slab, both stops bound to one ink. 19.12:1. */
-  --control-solid-top: var(--o-auth-ink);
-  --control-solid-bottom: var(--o-auth-ink);
+  /* The primary control: THE SITE'S DARK SLAB (2026-12-12, the sign-in page brought up to the marketing site, whose
+     "Start free" leads here). A faint fall from 78% to 90% ink, lit from above by the white rims in
+     --o-bevel-control-solid below; its hover settles on the lower stop, as the site's does. The label is the light
+     ink clears 7:1 on both stops (tokens.test), and the slab is the one dark thing on each screen. */
+  --control-solid-top: var(--o-auth-slab-top);
+  --control-solid-bottom: var(--o-auth-slab-bottom);
   --control-solid-ink: var(--o-ink-solid-light);
   /* Derived from the inputs above, so restated where they move (token-scopes.test). */
-  --control-solid-hover: color-mix(in oklab, var(--control-solid-top) 88%, var(--bg-subtle));
+  --control-solid-hover: var(--control-solid-bottom);
   --control-solid-press-top: color-mix(in oklab, var(--control-solid-top) 78%, var(--bg-subtle));
   --control-solid-press-bottom: color-mix(in oklab, var(--control-solid-bottom) 78%, var(--bg-subtle));
   --control-off-press: color-mix(in oklab, var(--bg-subtle) 78%, var(--control-solid-top));
@@ -4571,12 +4580,66 @@
   --control-radius: var(--o-radius-md);
   --o-weight-medium: 500;
   --o-weight-strong: 500;
-  --app-auth-measure: 26rem;
-  --app-auth-panel-radius: 20px;
+  /* The form's column: 420px, Lovable's measure and a little more, so the small print sets in two lines, not three. */
+  --app-auth-measure: 26.25rem;
+  /* Every field and pill on these pages: 40px, so a sign-in with its bot check fits a 1280 by 720 laptop without
+     scrolling (the operator, 2026-12-12). Above the 32px floor (§7a rule 4); signing in is not a costly action. */
+  --app-auth-control-height: 2.5rem;
+  /* The panel beside the form: Lovable's 24px corners. */
+  --app-auth-panel-radius: 24px;
 
-  /* Depth: a hairline at rest, nothing lifted, the slab flat. */
-  --o-bevel-control-solid: none;
-  --o-bevel-control: inset 0 0 0 var(--o-hairline) var(--line-border);
+  /* THE SITE'S PILL LANGUAGE (2026-12-12). Every control on these pages is fully round: the slabs, the fields (the
+     site check's field is the model) and the quiet language trigger. A field's text starts 20px in, so the first
+     letter clears the curve. Read by auth.css and, for the field, by field.css through --o-input-radius. */
+  --app-auth-control-radius: var(--o-radius-pill);
+  --o-input-radius: var(--app-auth-control-radius);
+  --app-auth-field-pad: var(--o-space-5);
+  /* The title: 32px at the medium weight, as Lovable's "Log in" stands under its mark. */
+  --app-auth-title-size: 2rem;
+  --app-auth-title-leading: 2.375rem;
+  --app-auth-title-tracking: -0.035em;
+  /* The white slab's hairline and hover, the site's: 13% and 7% of the ink over the sheet. */
+  --app-auth-slab-light-line: color-mix(in oklch, var(--o-auth-ink) 13%, var(--o-auth-sheet));
+  --app-auth-slab-light-hover: color-mix(in oklch, var(--o-auth-ink) 4%, var(--o-auth-sheet));
+
+  /* LOVABLE'S SIGN-IN IN ORVAY'S LANGUAGE (2026-12-12, the operator's final direction after several layouts): a white
+     page, the form in a column on the left under the mark, and on the right a rounded panel, a soft light ground with
+     the site's ribbon loops drawing themselves in and out behind a composer typing one of the product's requests.
+     Every ink a reader needs is in the column on the white; the composer's request is the sheet's ink on an opaque
+     box of the sheet, measured on the real pixels. The ribbons are blue, rose and orange and the blends between, never
+     gold.
+
+     ALWAYS LIGHT, WHATEVER THE READER'S SYSTEM SAYS (the operator, 2026-12-12: "make the background white mode and
+     not so dark", on seeing a dark ground under a dark system theme). The rest of the app follows the reader; these
+     pages do not, as the marketing site does not (§9e). `color-scheme: light` above and `ThemeLock` hold it, and no
+     `prefers-color-scheme` arm may be added here. Recorded in docs/rules/design.md. */
+  --app-auth-ground: var(--o-auth-sheet);
+  --app-auth-panel-ground: linear-gradient(160deg, var(--o-auth-sheet) 0%, var(--o-auth-cool) 55%, color-mix(in oklch, var(--brand-light-sky) 14%, var(--o-auth-cool)) 100%);
+  --app-auth-composer-bg: color-mix(in oklch, var(--o-auth-sheet) 94%, var(--o-auth-cool));
+  --app-auth-composer-radius: 20px;
+  --app-auth-composer-shadow:
+    0 0 0 var(--o-hairline) color-mix(in oklch, var(--o-auth-ink) 8%, transparent),
+    0 2px 6px -2px color-mix(in oklch, var(--o-auth-ink) 8%, transparent),
+    0 24px 48px -20px color-mix(in oklch, var(--o-auth-ink) 24%, transparent);
+  --app-auth-ribbon-1: var(--brand-light-blue);
+  --app-auth-ribbon-2: var(--brand-light-rose);
+  --app-auth-ribbon-3: var(--brand-light-orange);
+  /* The silk in a ribbon: fine strands of the sheet over the colour, as Stripe's painted ribbon carries. */
+  --app-auth-ribbon-strand: color-mix(in oklch, var(--o-auth-sheet) 22%, transparent);
+
+  /* Depth: the site's slabs. The dark one carries a white rim along its top and bottom edges and a soft drop; the
+     white one a hairline ring, a white top rim and the same drop, lighter. Fields keep the control edge below
+     (--o-bevel-resting), because a field's boundary is the one edge WCAG 1.4.11 holds to 3:1. */
+  --o-bevel-control-solid:
+    0 1px 8px -3px color-mix(in oklch, var(--o-auth-ink) 20%, transparent),
+    inset 0.5px 0 0 0 color-mix(in oklch, var(--o-auth-ink) 10%, transparent),
+    inset -0.5px 0 0 0 color-mix(in oklch, var(--o-auth-ink) 10%, transparent),
+    inset 0 1.25px 0 -0.5px color-mix(in oklch, var(--o-auth-sheet) 30%, transparent),
+    inset 0 -1.25px 0 -0.5px color-mix(in oklch, var(--o-auth-sheet) 30%, transparent);
+  --o-bevel-control:
+    inset 0 0 0 var(--o-hairline) var(--app-auth-slab-light-line),
+    inset 0 1.25px 0 -0.5px var(--o-auth-sheet),
+    0 1px 8px -3px color-mix(in oklch, var(--o-auth-ink) 18%, transparent);
   --o-bevel-resting: inset 0 0 0 var(--o-hairline) var(--line-control);
   --o-bevel-raised:
     inset 0 0 0 var(--o-hairline) var(--line-control),
@@ -4767,6 +4830,50 @@
 :where([data-storage-kind='pictures']) { --storage-kind: var(--o-amber-9); }
 :where([data-storage-kind='media']) { --storage-kind: color-mix(in oklab, var(--o-steel-9) 50%, var(--o-signal-9)); }
 :where([data-storage-kind='other']) { --storage-kind: var(--o-neutral-9); }
+
+/* =============================================================================
+   OTHER COMPANIES' MARK COLOURS (2026-12-12, the operator: "the real logo with
+   the real colour of it"). Not our palette: the official colour of each
+   connector's own mark, so a mark drawn on our pages looks like itself. Read
+   from simple-icons' published brand data (`si*.hex`), except Slack, whose
+   four colours are from Slack's own brand guidelines (simple-icons withdrew the
+   mark). Used only to colour that company's mark, never as a colour of ours.
+   ========================================================================== */
+:root {
+  --mark-github: #181717;
+  --mark-stripe: #635bff;
+  --mark-hubspot: #ff7a59;
+  --mark-linear: #5e6ad2;
+  --mark-bluesky: #1185fe;
+  --mark-slack-blue: #36c5f0;
+  --mark-slack-green: #2eb67d;
+  --mark-slack-yellow: #ecb22e;
+  --mark-slack-red: #e01e5a;
+  /* The rest of the register (2026-12-12), for the lockup above each connector
+     page's title; each simple-icons' `si*.hex`. Notion, PostHog and X publish
+     black there and are drawn in our ink, so they take no token. */
+  --mark-airtable: #18bfff;
+  --mark-asana: #f06a6a;
+  --mark-atlassian: #0052cc;
+  --mark-calendly: #006bff;
+  --mark-clickup: #7b68ee;
+  --mark-cloudflare: #f38020;
+  --mark-gmail: #ea4335;
+  --mark-google-ads: #4285f4;
+  --mark-intercom: #6afdef;
+  --mark-mastodon: #6364ff;
+  --mark-miro: #050038;
+  --mark-neon: #34d59a;
+  --mark-netlify: #00c7b7;
+  --mark-paypal: #002991;
+  --mark-search-console: #458cf5;
+  --mark-sentry: #362d59;
+  --mark-supabase: #3fcf8e;
+  --mark-webflow: #146ef5;
+  --mark-wix: #0c6efc;
+  --mark-youtube: #ff0000;
+  --mark-zapier: #ff4f00;
+}
 
 /*
  * The status pages' own styles. Every colour is a token from tokens.css, which
