@@ -5453,7 +5453,7 @@ var PRODUCT_SOURCE_BASE = {
       consent: one nobody was asked for. Stating it writes a row; drafts and
       publishing are separate acts with their own approvals.
     */
-  "settings.brand": "Brand brief",
+  "settings.brand": "Brand and voice",
   "settings.brand.standing": "Post without asking each time",
   "settings.productFixes.title": "Product fixes",
   "brand.intro": "Your voice, audience and channels. Drafts and posts are approved separately.",
@@ -6258,7 +6258,7 @@ var PRODUCT_SOURCE_BASE = {
   "dataUse.usage.body": "Which model ran, what it cost, which screens you opened. Never names, never content.",
   "dataUse.prompt.title": "Improve the product with this company\u2019s work",
   "dataUse.prompt.body": "Prompts and answers, to improve the product. The company decides. Not collected yet.",
-  "dataUse.prompt.refused": "Your role cannot change this. The policies page shows who can.",
+  "dataUse.prompt.refused": "Your role cannot change this. What Orvay may do alone, under Settings, shows who can.",
   "dataUse.gpc": "Off: your browser asks sites not to share your activity.",
   "dataUse.unavailable": "Couldn't load your settings, so this may not match what is stored. Nothing changed.",
   "dataUse.collected.heading": "What has been collected",
@@ -6903,8 +6903,8 @@ var PRODUCT_SOURCE_BASE = {
   "integrations.detail.not-connected": "Not connected",
   "integrations.detail.overview": "Overview",
   "integrations.detail.permissions": "Manage the agents' permissions",
-  "integrations.detail.permissions.lead": "Each permission follows its rule on Policies.",
-  "integrations.detail.permissions.link": "Open Policies",
+  "integrations.detail.permissions.lead": "Each permission follows its rule on What Orvay may do alone.",
+  "integrations.detail.permissions.link": "Open What Orvay may do alone",
   "integrations.moment": "{name} is connected",
   "integrations.moment.toast": "Connection created successfully",
   "integrations.connections.heading": "Connections",
@@ -7016,7 +7016,7 @@ var PRODUCT_SOURCE_BASE = {
   "integrations.policy.sharing.who.member": "In this workspace, everyone may connect and disconnect tools.",
   "integrations.policy.sharing.who.admin": "In this workspace, owners and admins may connect and disconnect tools.",
   "integrations.policy.sharing.who.owner": "In this workspace, only owners may connect and disconnect tools.",
-  "settings.lead.connectors": "What may be connected in this workspace, and by whom.",
+  "settings.lead.connectors": "What may be connected in this workspace and by whom, and where its events are sent.",
   "settings.lead.orgConnectors": "What may be connected in every workspace of the organization, and by whom.",
   "settings.find.connectors": "connectors, integrations, block, allow, connect, tool servers, mcp, who may connect",
   "integrations.policy.saved": "Saved",
@@ -7300,7 +7300,7 @@ var PRODUCT_SOURCE_BASE = {
   "team.row.role": "Change role",
   "company.agents.none": "No agents yet",
   "company.agents.none.because": "Add one below.",
-  "nav.policies": "Policies",
+  "nav.policies": "What Orvay may do alone",
   "nav.integrations": "Integrations",
   "nav.studio": "Site builder",
   "teach.form.about.heading": "About",
@@ -8838,7 +8838,7 @@ var PRODUCT_SOURCE_BASE = {
   "rooms.report.state.done": "Done",
   "rooms.report.receipt": "Open the receipt",
   "rooms.report.decideThere": "This room shows the decision for its five newest waiting reports. Decide this one on its own page.",
-  "rooms.reply.notAsked": "Named {agents}, who were not asked. An agent asks another agent only where Policies allow \u201CLet an agent pass work from a room to another agent\u201D without a person and the naming agent holds it too, at most two answers deep in a conversation, three from one answer, and ten a day in a room.",
+  "rooms.reply.notAsked": "Named {agents}, who were not asked. An agent asks another agent only where What Orvay may do alone allows \u201CLet an agent pass work from a room to another agent\u201D without a person and the naming agent holds it too, at most two answers deep in a conversation, three from one answer, and ten a day in a room.",
   "nav.search": "Search",
   "nav.search.placeholder": "Search or open a section",
   "cmd.search.scope": "{record}: latest {events} entries. {memory}: latest {facts} entries.",
@@ -8847,6 +8847,27 @@ var PRODUCT_SOURCE_BASE = {
   // The settings merge, 2026-10-21: the merged pages' titles and section headings, translated (not deferred).
   "nav.settings.configure": "Configuration",
   "nav.settings.connections": "Connections",
+  // Workspace settings structure (2026-12-12): the new group, the Email page, What Orvay may do alone's first card and
+  // its row to Autonomy. English first; listed in TRANSLATION_DEFERRED.
+  "nav.settings.areas": "Work areas",
+  "settings.email.title": "Email",
+  "settings.lead.email": "How people join your newsletter, the address it is sent from, and the mailbox first emails to leads leave from.",
+  "settings.find.email": "email, mail, newsletter, sign-up, subscribe, sender, orvay.app, reply-to, leads, first emails, outreach, mailbox, daily limit",
+  "settings.find.policies.alone": "without asking, automatic, auto send, send on its own, replies, mailbox, first emails, leads, social posts, standing approval, fixes, approve",
+  "policies.alone.title": "Runs without asking",
+  "policies.alone.lead": "Work Orvay does without waiting for your OK. Everything else follows the rules below.",
+  "policies.alone.leads.label": "First emails to new leads",
+  "policies.alone.social.label": "Social posts",
+  "policies.alone.social.on": "{channel}: posts without asking, {used} of {max} used.",
+  "policies.alone.social.off": "{channel}: every post waits for your OK.",
+  "policies.alone.social.none": "No brand brief yet, so there are no social posts to send.",
+  "policies.alone.fixes.label": "Product fixes",
+  "policies.alone.fixes.on": "Fixes start on their own in {repositories}.",
+  "policies.alone.fixes.off": "No fix starts on its own. Each one waits for your OK.",
+  "policies.alone.change": "Change",
+  "policies.autonomy.row": "Track record and suggestions",
+  "policies.autonomy.row.body": "How past work went, and the advance approvals Orvay suggests from what you keep approving.",
+  "policies.autonomy.row.open": "Open",
   "settings.copy": "Copy",
   "settings.copied": "Copied",
   "settings.copyFailed": "Couldn't copy. Select it and copy it yourself.",
@@ -9097,13 +9118,13 @@ var PRODUCT_SOURCE_BASE = {
   "postSchedule.add.open": "Add a schedule",
   "guides.tab.guide": "Guide",
   "settings.general.title": "General",
-  "settings.presence.title": "Public presence",
+  "settings.presence.title": "Website",
   "settings.instructionsGuides.title": "Instructions and guides",
-  "settings.data.title": "Data",
+  "settings.data.title": "Data and export",
   "settings.access.title": "Sign-in and directory",
   "settings.access.done": "Done",
   "settings.access.edit": "Edit",
-  "settings.mailBrowser.title": "Mail and browser",
+  "settings.mailBrowser.title": "Browser and sites",
   "settings.section.establishment": "Country of establishment",
   "settings.section.announcement": "Announcement",
   "settings.section.structure": "Company structure",
@@ -9388,6 +9409,7 @@ var PRODUCT_SOURCE_BASE = {
   // which is a claim that section already makes. Translated in all five: it is the first sentence a visitor reads.
   "site.v7.hero.lead": "AI made building the easy part. {brand} runs what comes after: marketing, leads, support and finance. Every outcome is verified, and you stay in control.",
   "site.v7.reach.note": "{live} of {total} connect today. The rest are simulated or planned, and say so in the product.",
+  "site.v7.reach.note.all": "All {total} connect today.",
   // THE LANDING FOR A READER WHO IS NOT AN ENGINEER (2026-12-11). Plain words, the reader's own requests, and no term
   // of the machine: the mechanism lives on /gates, /verification and /trust. The globe's events and the night's
   // figures are an EXAMPLE and the page says so (site.v8.example); nothing here stands in for a customer.
@@ -10376,7 +10398,7 @@ var PRODUCT_SOURCE_BASE = {
   // translated link label would send a reader looking for a word that is not on
   // their screen. Treat it as a proper noun until the rail is translated too.
   "studio.refused.approval": "A person must approve this first, and nobody was asked. Nothing published or spent.",
-  "studio.refused.approval.link": "Open Policies to see what runs without asking",
+  "studio.refused.approval.link": "Open What Orvay may do alone to see what runs without asking",
   // ---------------------------------------------------------------------------
   // THE ADDRESS LOCKS THE MOMENT THE COMPANY HOLDS IT.
   //
@@ -11451,10 +11473,10 @@ var PRODUCT_SOURCE_BASE = {
   "settings.lead.plan": "Your organization's plan, its workspaces and the people in it.",
   "settings.lead.usage": "The credits this organization has used, and on what.",
   "settings.lead.billing": "Your plan, credit packs, automatic top up and invoices.",
-  "settings.lead.general": "The basics your agents work from: time zone, country, runway, competitors.",
+  "settings.lead.general": "The basics your agents work from: name, time zone, country and runway.",
   "settings.lead.presence": "Your website, its domain, and what the public sees of this company.",
   // What was made from the brief moved to Growth (W8, 2026-11-18); this page keeps the brief.
-  "settings.lead.brand": "How this company sounds, who it talks to and where its drafts may go.",
+  "settings.lead.brand": "What this company says about itself, how it sounds, who it talks to and where its posts may go.",
   "settings.lead.newsletterSetup": "Your sign-up page, the form for your website, and the address your newsletter is sent from.",
   "settings.lead.leadsSetup": "The mailbox first emails to leads leave from, how many a day, and whether they wait for a person.",
   "settings.lead.productFixes": "Which repositories Orvay may fix, how far a fix may change the code, and who merges it.",
@@ -11482,7 +11504,7 @@ var PRODUCT_SOURCE_BASE = {
   "settings.sso.scim.workspace": "Adds people to",
   "settings.models.organization": "Every workspace of this organization runs on these keys. A workspace cannot choose its own yet.",
   "settings.models.metered.workspace": "In this workspace, about {amount} at list price this period. Your provider's invoice counts.",
-  "settings.lead.browser": "The mailbox replies and browsers your agents use, and the sites they may open.",
+  "settings.lead.browser": "The browsers your agents use, and the sites they may open.",
   "settings.find.account": "my account, profile, personal, me",
   "settings.find.security": "passkey, devices, sessions, sign in, login, security",
   "settings.find.notifications": "alerts, email, push, quiet hours, digest, notify, priority inbox",
@@ -11725,7 +11747,7 @@ var PRODUCT_SOURCE_BASE = {
   "decision.denied.consent": "Nobody this would reach has agreed to be contacted this way, so the consent gate refuses it, and no approval can change that: contacting people who never agreed is against the law. It can run once they have agreed. Record or import their agreement under Settings, Contacts.",
   // 2026-10-04: a broadcast that names nobody is refused at the consent gate for a reason more consent cannot fix. English only, in TRANSLATION_DEFERRED.
   "decision.denied.consent.unaddressed": "This reaches people without naming any of them, so the consent gate refuses it: agreement is checked person by person, and a message to nobody in particular cannot be checked. No approval and no recorded agreement can release it. Propose it again, addressed to the people it is for.",
-  "decision.denied.authorization": "Nobody here holds the permission this needs, so there is nothing an approval could release. Give the permission under Policies first, then approve it.",
+  "decision.denied.authorization": "Nobody here holds the permission this needs, so there is nothing an approval could release. Give the permission on What Orvay may do alone first, then approve it.",
   "decision.denied.halt": "This company is halted, so nothing runs and nothing can be approved to run. Resume the company first.",
   "decision.denied.expired": "This proposal expired before anybody decided it, so it can no longer be approved. Ask for a revision or propose it again, and the new proposal can be approved.",
   // ADR-0204 review N3: the two figures, and an action true for the plan (`canBuyPacks`). Translated, not deferred.
@@ -12698,12 +12720,12 @@ var PRODUCT_SOURCE_BASE = {
   "goals.cadence.planPaused": "Schedule paused on this plan",
   "goals.cadence.error.plan": "On this plan, goals run only when you ask, so this one cannot be put on a schedule.",
   "goals.cadence.error.role": "Your role cannot put a goal on a schedule. The team page shows who can.",
-  "goals.cadence.error.rules": "Your company\u2019s rule \u201C{rule}\u201D waits for approval or runs within limits, so a goal cannot be put on a schedule from here. Change the rule on the Policies page.",
+  "goals.cadence.error.rules": "Your company\u2019s rule \u201C{rule}\u201D waits for approval or runs within limits, so a goal cannot be put on a schedule from here. Change the rule on What Orvay may do alone.",
   "goals.plan.adminSchedules": "Goals you set run when you ask. Putting a goal on a schedule needs the right to set its credit ceiling, and the team page shows who has it.",
   "goals.plan.rulesHoldSchedules": "Goals you set run when you ask, because your company\u2019s rule \u201C{rule}\u201D waits for approval or runs within limits.",
   "goals.plan.haltedSchedules": "The company is halted, so no goal runs on a schedule until the halt is released.",
   "goals.saved.adminSchedules": "It runs when you ask until someone who may set its credit ceiling puts it on a schedule.",
-  "goals.saved.rulesHoldSchedule": "It runs when you ask, because your company\u2019s rule \u201C{rule}\u201D waits for approval or runs within limits. The rule is on the Policies page.",
+  "goals.saved.rulesHoldSchedule": "It runs when you ask, because your company\u2019s rule \u201C{rule}\u201D waits for approval or runs within limits. The rule is on What Orvay may do alone.",
   "goals.saved.haltedSchedule": "It runs when you ask: the company is halted, and no goal is put on a schedule until the halt is released.",
   // WHAT ORVAY DID, NOT WHAT THE GOAL IS. "Paused" would read as somebody's
   // choice and "failed" as the goal's own verdict; this one was a decision the
@@ -14385,7 +14407,7 @@ var PRODUCT_SOURCE_BASE = {
   // or a department's own name. The integration title asks what Orvay can do with the tool and promises no answer,
   // because some entries are simulated and some are not built.
   "seo.brandLine": "{brand} \xB7 Autonomous Company Operating System",
-  "seo.title.integration": "{name} integration: what {brand} can do with it",
+  "seo.title.integration": "{name} integration with {brand}",
   "seo.title.department": "{name} run by AI agents, with your approval",
   "seo.title.comparison": "{brand} vs {name}: a comparison with sources",
   // QUESTIONS AND FOUR MORE ALTERNATIVES PAGES (2026-12-05, ADR-0245). The alternatives pages for Cofounder, NanoCorp,
@@ -14395,7 +14417,7 @@ var PRODUCT_SOURCE_BASE = {
   // The year is the year the newest source on these pages was read (`newestSourceYear()` in the sources file), never
   // typed here: an assistant's first search for a comparison adds the current year, and a title that carries a year
   // nobody maintains is the stale claim this site keeps refusing.
-  "alternatives.head": "{name} alternatives in {year}: eight products compared, with sources",
+  "alternatives.head": "{name} alternatives in {year}: eight products compared",
   // What Orvay costs, on the pages where a reader compares it. The price comes from the plan table.
   "alternatives.orvay.price": "There is a free plan, and paid plans start at {standard} a month for the whole organization.",
   "alternatives.meta.description": "Eight alternatives to {name}, compared on what each does, how each handles approval and who it suits. What each product does well comes first, and every claim links to its sources.",
@@ -14405,7 +14427,7 @@ var PRODUCT_SOURCE_BASE = {
   "alternatives.subject.lead": "Three of the five questions our comparison page puts to it. The rest, and the sources, are on that page.",
   "alternatives.polsia.choose.polsia": "Polsia, if you want one hosted place that reaches into domains, payments and deploys, bounded by time and budget.",
   "questions.eyebrow": "Questions",
-  "questions.title": "Questions people ask about AI that runs a company",
+  "questions.title": "Questions about AI that runs a company",
   "questions.meta.description": "Short answers to what people ask about AI that runs a company: whether it can, what an AI cofounder is, which tools exist, how to keep a person in charge and how to know the work was done.",
   "questions.lead": "Short answers first. Each one names the page that goes further.",
   "questions.1.q": "Can AI run a company?",
@@ -14508,7 +14530,7 @@ var PRODUCT_SOURCE_BASE = {
   "guides.trail.mistakes.2": "Letting the agent write the summary of what it did, and keeping only the summary.",
   "guides.trail.mistakes.3": "Keeping a record that the people or the software it describes can edit.",
   "guides.trail.orvay.lead": "In {brand} every action starts as a proposal that is never edited, each attempt is its own run, and every decision is appended to a hash-chained log. A state change cannot land without its entry, and the evidence is kept with the record and labelled as live or simulated.",
-  "guides.undo.title": "How to let AI post and reply without doing what you cannot undo",
+  "guides.undo.title": "Let AI post and reply without actions you cannot undo",
   "guides.undo.meta.description": "Let the AI write, and make sending a separate step that a person or a rule allows. Five steps to let an AI agent post to your social accounts and answer email without an action you cannot take back, and three mistakes to avoid.",
   "guides.undo.lead": "Separate writing from sending. Let the AI draft every post and every reply, and make the step that sends it wait for a person, or for a rule you wrote in advance. A draft can be thrown away. A sent message cannot.",
   "guides.undo.steps.heading": "Five steps",
@@ -14563,7 +14585,7 @@ var PRODUCT_SOURCE_BASE = {
   "definition.work.heading": "The work it runs",
   "definition.work.lead": "In {brand}, by department. Each line is that department's own.",
   "alternatives.polsia.title": "Polsia alternatives",
-  "alternatives.polsia.head": "Polsia alternatives in {year}: eight products compared, with sources",
+  "alternatives.polsia.head": "Polsia alternatives in {year}: eight products compared",
   "alternatives.polsia.meta.description": "Eight alternatives to Polsia, compared on what each does, how each handles approval and who it suits. What each product does well comes first, and every claim links to its sources.",
   "alternatives.polsia.lead": "Polsia runs a business for you and reaches further into it than most: domains, payments and deploys from one place. The eight products below differ from it on three things: whether a person approves an action or only caps a budget, who owns the code and the data, and how you pay.",
   "alternatives.polsia.products.heading": "The eight products",
@@ -14693,7 +14715,7 @@ var PRODUCT_SOURCE_BASE = {
   "agentPolicy.never.heading": "What an agent never does",
   "agentPolicy.never.lead": "Set by Orvay, the same in every company. No rule, role, approval or plan on your side changes these.",
   "agentPolicy.never.calls.term": "It never places a phone call",
-  "agentPolicy.never.calls.detail": "Placing a call is forbidden in every company. A forbidden rule outranks every other rule, a narrower one that allows included. This is Orvay's choice, and your Policies page shows it as one.",
+  "agentPolicy.never.calls.detail": "Placing a call is forbidden in every company. A forbidden rule outranks every other rule, a narrower one that allows included. This is Orvay's choice, and your page What Orvay may do alone shows it as one.",
   "agentPolicy.never.meetings.term": "It never joins a meeting uninvited",
   "agentPolicy.never.meetings.detail": "Joining a meeting nobody from your company invited the agent into is forbidden in every company, in the same way.",
   "agentPolicy.never.leads.term": "It does not research people as sales leads",
@@ -14711,7 +14733,7 @@ var PRODUCT_SOURCE_BASE = {
   "agentPolicy.wait.heading": "What waits for a person",
   "agentPolicy.wait.lead": "Some of these are your company's starting point or your company's judgement, and the rest Orvay sets for every company. Each line says which.",
   "agentPolicy.wait.outward.term": "Work that reaches outside your company, under the starter rules",
-  "agentPolicy.wait.outward.detail": "Before an agent posts in public, replies to an email, a ticket or a mention, sends mail to a list or a newsletter, publishes a page of your site, opens or merges a pull request, deploys to production, starts or changes an ad campaign, or issues a refund, it asks a person. These are starter rules, set by your company: you can change each one on your Policies page, decide some of them in advance, or trust one agent with them on the Autonomy page. The presets that set many rules at once never loosen them.",
+  "agentPolicy.wait.outward.detail": "Before an agent posts in public, replies to an email, a ticket or a mention, sends mail to a list or a newsletter, publishes a page of your site, opens or merges a pull request, deploys to production, starts or changes an ad campaign, or issues a refund, it asks a person. These are starter rules, set by your company: you can change each one on your page What Orvay may do alone, decide some of them in advance, or trust one agent with them on the Autonomy page. The presets that set many rules at once never loosen them.",
   "agentPolicy.wait.words.term": "The exact words",
   "agentPolicy.wait.words.detail": "When a person approves a mail, a reply or a post, they approve the words and the recipient shown on screen. If the work changed after the page was drawn, the approval is refused and nothing is recorded. Set by Orvay.",
   "agentPolicy.wait.outside.term": "Work prompted by text from outside",
@@ -14725,7 +14747,7 @@ var PRODUCT_SOURCE_BASE = {
   // research:read:* and draft:create:* autonomous; modes.ts; ADR-0201; askLeaves (the notice fix, 2026-11-18); the
   // delegations as operate/autonomy-and-policies.mdx publishes them (NOT workstream V's override).
   "agentPolicy.alone.heading": "What an agent may do on its own",
-  "agentPolicy.alone.lead": "Set by your company. These are the starter rules every new company begins with, and the Policies page changes each one.",
+  "agentPolicy.alone.lead": "Set by your company. These are the starter rules every new company begins with, and the page What Orvay may do alone changes each one.",
   "agentPolicy.alone.reads": "Under the starter rules, an agent reads, researches and writes drafts without asking, because none of that reaches anybody and a draft can be deleted.",
   "agentPolicy.alone.modes": "Each rule has one of four settings: Never runs, Within limits, Asks first, or Runs without asking. A rule Orvay forbids is not one of them, and stays as it is.",
   "agentPolicy.alone.presets": "Three presets set many rules at once: Within limits, Ask and Always. Ask and Always loosen only work that stays inside your company and can be undone. Anything that reaches outside it, moves money or cannot be undone is set one rule at a time.",
@@ -14747,7 +14769,7 @@ var PRODUCT_SOURCE_BASE = {
   "agentPolicy.models.heading": "Where the models run",
   "agentPolicy.models.lead": "Your company's database is in Zurich. The models that read it do not run in Switzerland. The trust centre names every store and where it is, and the sub-processors page names the providers.",
   "agentPolicy.limits.heading": "What this page does not say",
-  "agentPolicy.limits.starter": "The first line of the second part, and all of the third, describe starter rules. Your company may have changed them, and its own Policies page is the answer for it.",
+  "agentPolicy.limits.starter": "The first line of the second part, and all of the third, describe starter rules. Your company may have changed them, and its own page What Orvay may do alone is the answer for it.",
   "agentPolicy.limits.judge": "Orvay cannot judge whether an agent's work is right for your business. The record shows what happened and who allowed it.",
   "agentPolicy.limits.outside": "Nothing here is a finding by anybody outside Orvay. It describes what the software does today, and the trust centre lists what we do not hold.",
   "agentPolicy.limits.asOf": "This page describes the product as it runs on {date}.",
@@ -17612,7 +17634,7 @@ var PRODUCT_SOURCE_BASE_TWO = {
   "autonomy.ladder.lead": "Earned autonomy per proposer: bad results lower it, and only a person raises it.",
   "autonomy.ladder.label": "Positions on the ladder",
   "autonomy.ladder.empty": "No proposer has a position yet",
-  "autonomy.ladder.empty.because": "Until a proposer earns a position, the rules on Policies decide alone.",
+  "autonomy.ladder.empty.because": "Until a proposer earns a position, only the rules on What Orvay may do alone decide.",
   "autonomy.ladder.since": "since {date}",
   "autonomy.rung.shadow": "Shadow",
   "autonomy.rung.suggest": "Suggest",
@@ -17684,7 +17706,7 @@ var PRODUCT_SOURCE_BASE_TWO = {
   "autonomy.decide.sign": "Sign",
   "autonomy.decide.reject": "Reject",
   "autonomy.decide.busy": "Recording",
-  "autonomy.decide.ok.signed": "Signed. It is in force now, and it can be taken back on the Policies page.",
+  "autonomy.decide.ok.signed": "Signed. It is in force now, and it can be taken back on What Orvay may do alone.",
   "autonomy.decide.ok.promoted": "Signed. The proposer's new position is in force now.",
   "autonomy.decide.ok.rejected": "Rejected. Nothing changed.",
   "autonomy.decide.error.reason": "Say why before signing.",
@@ -20639,7 +20661,7 @@ var PRODUCT_SOURCE_BASE_TWO = {
   "home.health.loop.ciLastRead": "CI last read",
   "home.health.unauthored": "Grants with no recorded author",
   "home.health.open": "How these are measured",
-  "home.health.openPolicies": "Open policies",
+  "home.health.openPolicies": "Open What Orvay may do alone",
   "home.health.why.noActions": "Nothing ran in this period.",
   "home.health.why.noPrevious": "No earlier period to compare.",
   "home.health.why.noWait": "Nothing waited for an approval.",
@@ -22433,7 +22455,7 @@ var PRODUCT_SOURCE_BASE_TWO = {
   "integrations.x.error.allowance": "Your company has used its allowance for now, so nothing was read or proposed.",
   "integrations.x.error.seat": "Your seat does not include this, so nothing was read or proposed.",
   "integrations.x.error.halted": "Your company is halted, so nothing was read or proposed.",
-  "integrations.x.error.policy": "Your company\u2019s policy refused this, so nothing was read or proposed. The policies page says what it allows.",
+  "integrations.x.error.policy": "Your company\u2019s policy refused this, so nothing was read or proposed. What Orvay may do alone says what it allows.",
   "integrations.x.error.forbidden": "X refused this for your X developer account, so nothing was read. Your X plan may not include it.",
   "integrations.x.error.xRefused": "X refused this request, so nothing was read. If it was a search, check the words and search again.",
   "contract.xDelete.gone": "Already gone from X. Nothing to delete.",
@@ -24469,7 +24491,7 @@ var PRODUCT_SOURCE_BASE_TWO = {
   "settings.codeChanges.mappings.tracker.changed.body": "Sentry offers a different list of tools than the one that was approved, so Orvay reads nothing from it until a person reviews the change. Open the Sentry connection to review it.",
   // Wave 2 K, 2026-11-16: two more states that are not a failed read, each with its own remedy.
   "settings.codeChanges.mappings.tracker.forbidden.title": "Your company's rules forbid reading Sentry",
-  "settings.codeChanges.mappings.tracker.forbidden.body": "Sentry is connected, but a rule of your company forbids Orvay from reading its projects. The rule: {rule}. Somebody who may change the company's rules can change it on the Policies page. Then reload this page.",
+  "settings.codeChanges.mappings.tracker.forbidden.body": "Sentry is connected, but a rule of your company forbids Orvay from reading its projects. The rule: {rule}. Somebody who may change the company's rules can change it on What Orvay may do alone. Then reload this page.",
   "settings.codeChanges.mappings.tracker.forbidden.anyRule": "a rule for Sentry's tools",
   "settings.codeChanges.mappings.tracker.forbidden.action": "Open the rule",
   "settings.codeChanges.mappings.tracker.unauthorized.title": "Sign in to Sentry again",
@@ -24512,7 +24534,7 @@ var PRODUCT_SOURCE_BASE_TWO = {
   "approvals.always": "Always allow",
   "approvals.always.refused.permission": "Only somebody who may change this company\u2019s policy can choose Always allow. Approve it once instead.",
   "approvals.always.refused.irreversible": "This cannot be undone, so it is decided each time. Approve it once instead.",
-  "approvals.always.refused.locked": "The rule that asked for this cannot be changed from here. Approve it once, or change the rule under Policies.",
+  "approvals.always.refused.locked": "The rule that asked for this cannot be changed from here. Approve it once, or change the rule on What Orvay may do alone.",
   "approvals.always.refused.stillAsks": "Changing the rule would not stop the asking, because your other limits still ask for a person. Approve it once instead.",
   "approvals.group.refused": {
     one: "{count} proposal refused.",
@@ -24793,6 +24815,9 @@ var PRODUCT_SOURCE_BASE_TWO = {
   "leads.find.heading": "Find leads",
   "leads.find.lead": "Describe who you sell to. Orvay searches the web, reads each business\u2019s own site, keeps one address that site publishes and drafts a short first email.",
   "leads.find.label": "Who you sell to",
+  "leads.find.question": "Which businesses should Orvay find?",
+  "leads.find.example": "Carpentry workshops in Zurich",
+  "leads.find.help": "Name a kind of business and a place, not a job title. Orvay finds businesses through their own websites.",
   "leads.find.hint": "For example: carpentry workshops in Zurich that schedule site visits. At most {limit} characters. Empty uses your company profile.",
   "leads.find.submit": "Find leads",
   "leads.run.searching": "Searching the web",
@@ -25378,7 +25403,7 @@ var MODEL_SELECTION_SOURCE = {
   "meetings.detail.commitment.said": "What was said: {quote}",
   // Work the sweep does not do because its rule asks and nobody is there (ADR-0212), said on the screen that shows it.
   "policies.held.why": "Your company\u2019s rules ask before Orvay does this, and nobody is there to ask when it runs on its own.",
-  "policies.held.link": "See the rule on the Policies page",
+  "policies.held.link": "See the rule on What Orvay may do alone",
   "support.held.intake": "New tickets are not being pulled in from your connected inbox.",
   "support.held.labels": "New tickets are not being labelled.",
   "socialInbox.held": "Replies and mentions on your connected accounts are not being read.",
@@ -26857,7 +26882,20 @@ var minifyCss = (css) => {
 
 // src/shell.ts
 var esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+var MONTHS = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec"
+];
 var MONTHS_LONG = [
   "January",
   "February",
@@ -26895,6 +26933,10 @@ var socialTags = (input) => [
   `<meta property="og:title" content="${esc(input.title)}">`,
   `<meta property="og:description" content="${esc(input.description)}">`,
   input.canonical === void 0 ? "" : `<meta property="og:url" content="${esc(input.canonical)}">`,
+  `<meta property="og:image" content="${esc(`${HOSTS.site}/icon-512.png`)}">`,
+  `<meta property="og:image:width" content="512">`,
+  `<meta property="og:image:height" content="512">`,
+  `<meta property="og:image:alt" content="${esc(BRAND.name)}">`,
   `<meta name="twitter:card" content="summary">`
 ].filter((tag) => tag !== "").join("\n");
 var STRUCTURED_DATA = serializeJsonLd([
@@ -27979,7 +28021,7 @@ var announce = (entries, pageUrl) => {
 };
 
 // src/build.ts
-var sourceCommit = true ? "f8aa92546" : "unknown";
+var sourceCommit = true ? "411c48504" : "unknown";
 var liveJs = true ? '"use strict";(()=>{var Z=3e4,tt=2,et="/summary.json",nt="/",ot=1e4,L=async(t,n)=>{let o=new AbortController,e=window.setTimeout(()=>o.abort(),ot);try{return await fetch(t,{...n,signal:o.signal})}finally{clearTimeout(e)}},m=null,u=0,P=0,v=()=>Date.now()+P,rt=t=>{let n=t.headers.get("date");if(n===null)return;let o=Date.parse(n);Number.isFinite(o)&&(P=o-Date.now())},f,w=!1,T=()=>document.getElementById("live"),R=()=>{let t=T()?.getAttribute("data-generated-at");if(t==null)return null;let n=Number(t);return Number.isFinite(n)?n:null},C=t=>{let n=new Map;for(let o of Array.from(t.querySelectorAll("[data-component]"))){let e=o.getAttribute("data-component"),r=o.getAttribute("data-state");e===null||r===null||n.set(e,{state:r,label:o.querySelector(".row-label")?.textContent?.trim()??e,word:o.querySelector(".state .sr-only")?.textContent?.trim()??o.querySelector(".state-word")?.textContent?.trim()??r})}return n},E=new Intl.RelativeTimeFormat("en",{numeric:"always"}),q=t=>{let n=Math.round(t/1e3);if(n<60)return"just now";let o=Math.round(n/60);if(o<60)return E.format(-o,"minute");let e=Math.round(o/60);return e<24?E.format(-e,"hour"):E.format(-Math.round(e/24),"day")},st=t=>{let n=document.activeElement;if(!(n instanceof HTMLElement)||!t.contains(n))return null;let o=n.closest("[data-component]"),e=o===null?null:o.getAttribute("data-component");if(o===null||e===null)return null;let r=Array.from(o.querySelectorAll(".cell")).indexOf(n);return r<0?null:{component:e,cell:r}},it=(t,n)=>{if(n!==null)for(let o of Array.from(t.querySelectorAll("[data-component]"))){if(o.getAttribute("data-component")!==n.component)continue;let e=o.querySelectorAll(".cell")[n.cell];e instanceof HTMLElement&&e.focus();return}},at=(t,n)=>{let o=document.getElementById("live-announce");if(o===null)return;let e=[];for(let[r,s]of n){let i=t.get(r);i===void 0||i.state===s.state||e.push(`${s.label}: ${s.word}.`)}e.length!==0&&(o.textContent=e.length>3?`${e.slice(0,3).join(" ")} ${e.length-3} more changed.`:e.join(" "))},h=null,g=()=>{let t=R();for(let i of Array.from(document.querySelectorAll(".age")))i.textContent=t===null?"":`, ${q(v()-t)}`;let n=document.getElementById("live-notice"),o=document.getElementById("live-notice-text");if(n===null||o===null)return;let e=u>=tt?"unreachable":t!==null&&v()-t>36e5?"stale":null;if(e===h)return;if(h=e,e!=="unreachable"){M=!1;let i=document.getElementById("live-notice-link");i!==null&&(i.hidden=!0)}if(e===null){o.textContent="",n.hidden=!0;return}let r=n.getAttribute(e==="unreachable"?"data-unreachable":"data-stale");if(r===null||r==="")return;o.textContent=r,n.hidden=!1;let s=document.getElementById("live-announce");s!==null&&(s.textContent=r),e==="unreachable"&&lt(n,o)},M=!1,lt=async(t,n)=>{let o=t.getAttribute("data-mirror-json"),e=document.getElementById("live-notice-link");if(e!==null&&(e.hidden=!1),!(o===null||M)){M=!0;try{let r=await L(o,{cache:"no-store"});if(!r.ok)return;let s=await r.json(),i=s.status?.description,a=s.page?.updated_at===void 0?NaN:Date.parse(s.page.updated_at);if(typeof i!="string"||!Number.isFinite(a)||h!=="unreachable")return;n.textContent=`This address cannot be reached right now. GitHub\'s copy of this page, from ${q(v()-a)}, says: ${i}.`}catch{}}},ct=async()=>{let t=await L(nt,{cache:"no-store"});if(!t.ok)throw new Error(`page ${t.status}`);let o=new DOMParser().parseFromString(await t.text(),"text/html").getElementById("live"),e=T();if(o===null||e===null)throw new Error("no live region");let r=C(e),s=st(e),i=document.importNode(o,!0);e.replaceWith(i),it(i,s),at(r,C(i))},b=async()=>{if(!(w||T()===null)){w=!0;try{let t={};m!==null&&(t["If-None-Match"]=m);let n=await L(et,{cache:"no-store",headers:t});if(n.headers.get("x-status-from-cache")==="1"){u+=1;return}if(rt(n),n.status===304){u=0;return}if(!n.ok){u+=1;return}let o=n.headers.get("etag"),e=await n.json();u=0;let r=typeof e=="object"&&e!==null&&"generatedAt"in e?e.generatedAt:void 0;if(typeof r!="number"||r===R()){m=o;return}await ct(),m=o}catch{u+=1}finally{w=!1,g()}}},F=()=>{f!==void 0&&(clearInterval(f),f=void 0)},y=()=>{F(),g(),b(),f=window.setInterval(()=>{b()},Z)};"serviceWorker"in navigator&&location.protocol==="https:"&&navigator.serviceWorker.register("/sw.js").catch(()=>{});window.addEventListener("status:navigated",()=>{m=null,h=null,g(),b()});g(),document.addEventListener("visibilitychange",()=>{document.hidden?F():y()}),window.addEventListener("pageshow",t=>{t.persisted&&!document.hidden&&y()}),document.hidden||y();var S=new Map,ut=/^\\/(history\\/|about\\/|incidents\\/[^/]+\\/)?$/u,N=t=>t.origin!==location.origin||t.target!==""||t.hasAttribute("download")?null:ut.test(t.pathname)?t.pathname:null,j=t=>{let n=S.get(t);if(n!==void 0&&Date.now()-n.at<6e4)return n.page;let o=fetch(t,{credentials:"same-origin"}).then(e=>{if(!e.ok)throw new Error(`${t} answered ${e.status}`);return e.text()}).then(e=>new DOMParser().parseFromString(e,"text/html"));return S.set(t,{at:Date.now(),page:o}),o.catch(()=>S.delete(t)),o},$=t=>{j(t).catch(()=>{})},dt=t=>{let n=[[document.querySelector(".page"),t.querySelector(".page")],[document.querySelector(".topnav"),t.querySelector(".topnav")],[document.querySelector("footer"),t.querySelector("footer")]];if(n.some(([o,e])=>o===null||e===null))return!1;for(let[o,e]of n)o.replaceWith(document.importNode(e,!0));return document.title=t.title,!0},B=async(t,n)=>{let o;try{o=await j(t)}catch{location.assign(t);return}let e=document,r=window.matchMedia("(prefers-reduced-motion: reduce)").matches,s=!1,i=()=>{s=dt(o),s&&(n&&history.pushState({status:!0},"",t),window.scrollTo(0,0))};if(typeof e.startViewTransition=="function"&&!r?await e.startViewTransition(i).finished.catch(()=>{}):i(),!s){location.assign(t);return}let a=document.querySelector(".page h1");a!==null&&(a.tabIndex=-1,a.focus({preventScroll:!0})),window.dispatchEvent(new Event("status:navigated"))},O=()=>{if(!("pushState"in history)||typeof DOMParser>"u")return;history.replaceState({status:!0},"",location.pathname+location.search+location.hash),document.addEventListener("click",e=>{if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;let r=e.target instanceof Element?e.target.closest("a[href]"):null;if(r===null)return;let s=N(r);s!==null&&(s===location.pathname&&r.hash!==""||(e.preventDefault(),s!==location.pathname&&B(s,!0)))});let t=e=>{let r=e.target instanceof Element?e.target.closest("a[href]"):null,s=r===null?null:N(r);s!==null&&s!==location.pathname&&$(s)};document.addEventListener("pointerover",t),document.addEventListener("focusin",t),window.addEventListener("popstate",e=>{e.state?.status===!0&&B(location.pathname,!1)});let n=window.requestIdleCallback;(n===void 0?e=>window.setTimeout(e,1500):n)(()=>{for(let e of["/","/history/","/about/"])e!==location.pathname&&$(e)})};var A="orvay-theme",G=window.matchMedia("(prefers-color-scheme: dark)"),V=()=>{try{let t=localStorage.getItem(A);return t==="light"||t==="dark"?t:"system"}catch{return"system"}},x=t=>{let n=t==="system"?G.matches?"dark":"light":t;document.documentElement.setAttribute("data-theme",n);for(let o of Array.from(document.querySelectorAll("[data-theme-choice]")))o.setAttribute("aria-checked",String(o.dataset.themeChoice===t))},W=()=>{for(let t of Array.from(document.querySelectorAll(".theme-switch")))t.hidden=!1;x(V())},K=()=>{W(),document.addEventListener("click",t=>{let n=t.target instanceof Element?t.target.closest("[data-theme-choice]"):null;if(n===null)return;let o=n.dataset.themeChoice;try{o==="system"?localStorage.removeItem(A):localStorage.setItem(A,o)}catch{}x(o)}),window.addEventListener("status:navigated",W),G.addEventListener("change",()=>{V()==="system"&&x("system")})};var k="is-hot";var l=null,c=null,p,mt=()=>(l!==null&&l.isConnected||(l=document.createElement("div"),l.className="tip-float",l.setAttribute("aria-hidden","true"),document.body.appendChild(l)),l),d=t=>t instanceof Element?t.closest(".cell, .zone"):null,U=(t,n)=>{let o=t.closest(".bar, .timeline")??t,e=t.closest(".card, main")??o,r=t.getBoundingClientRect(),s=o.getBoundingClientRect(),i=e.getBoundingClientRect(),a=n.offsetWidth,H=r.left+r.width/2,_=Math.max(8,i.left-8),Q=Math.min(window.innerWidth-8,i.right+8)-a,D=Math.min(Math.max(H-a/2,_),Math.max(_,Q)),X=s.top-n.offsetHeight-10;n.style.setProperty("--x",`${Math.round(D+window.scrollX)}px`),n.style.setProperty("--y",`${Math.round(X+window.scrollY)}px`),n.style.setProperty("--caret",`${Math.round(Math.min(Math.max(H-D,12),a-12))}px`)},z=t=>{window.clearTimeout(p);let n=t.querySelector(".tip");if(n===null)return;let o=mt(),e=o.classList.contains("is-on");c!==t&&(c?.classList.remove(k),o.replaceChildren(...Array.from(n.childNodes,r=>r.cloneNode(!0))),o.classList.toggle("is-wide",n.querySelector(".tip-note")!==null||t.classList.contains("zone")),c=t,t.classList.add(k)),e?U(t,o):(o.classList.add("no-glide"),U(t,o),o.offsetWidth,o.classList.add("is-on"),window.requestAnimationFrame(()=>o.classList.remove("no-glide")))},I=()=>{window.clearTimeout(p),p=window.setTimeout(()=>{l?.classList.remove("is-on"),c?.classList.remove(k),c=null},90)},Y=()=>{document.documentElement.classList.add("js-tips"),document.addEventListener("pointerover",t=>{let n=d(t.target);n!==null&&z(n)}),document.addEventListener("pointerout",t=>{d(t.target)!==null&&d(t.relatedTarget)===null&&I()}),document.addEventListener("focusin",t=>{let n=d(t.target);n!==null&&z(n)}),document.addEventListener("focusout",t=>{d(t.target)!==null&&d(t.relatedTarget)===null&&I()}),window.addEventListener("status:navigated",()=>{window.clearTimeout(p),l?.classList.remove("is-on"),c=null}),window.addEventListener("resize",()=>{c!==null&&I()})};K();Y();O();})();\n' : "";
 var CERT_WARN_DAYS = 14;
 var readIfPresent = async (path) => {
