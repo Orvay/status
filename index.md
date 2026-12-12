@@ -18,6 +18,7 @@ The pages and applications you open.
 | Published websites | Operational | Websites published on orvay.app, served to your visitors. |
 | Public website | Operational | orvayos.com, including pricing and the legal pages. |
 | Waitlist | Operational | Joining the waitlist and confirming your address. |
+| Partner portal | Operational | partners.orvayos.com, where partners sign in with an emailed link and see their customers and payouts. |
 | Documentation | Operational | docs.orvayos.com, the reference for how Orvay works. |
 | Voice mode | Operational | Talking to your company in the console, and deciding by voice. |
 | Connected mailbox | Operational | Reading and answering a Microsoft or Google mailbox you connected. |
@@ -70,6 +71,7 @@ Plans, payment, and the messages we send you.
 | Component | State | What it covers |
 | --- | --- | --- |
 | Checkout and billing | Operational | Choosing and paying for a plan, and buying credit packs. |
+| Partner commissions | Operational | Recording what partners earn when their customers pay, and keeping free Pro running for partners who qualify. |
 | Email notifications | Operational | Emails we send you about your own company. |
 
 ## Open incidents
