@@ -26803,6 +26803,58 @@ var wellKnownFiles = () => {
   ]);
 };
 
+// src/css-min.ts
+var minifyCss = (css) => {
+  let out = "";
+  let i = 0;
+  const n = css.length;
+  let space = false;
+  const PUNCT = /* @__PURE__ */ new Set(["{", "}", ";"]);
+  const flushSpace = (next) => {
+    if (!space) return;
+    space = false;
+    const last = out[out.length - 1];
+    if (out.length === 0 || last === void 0) return;
+    if (PUNCT.has(last) || PUNCT.has(next)) return;
+    out += " ";
+  };
+  while (i < n) {
+    const c = css[i];
+    const d = css[i + 1];
+    if (c === "/" && d === "*") {
+      const end = css.indexOf("*/", i + 2);
+      i = end < 0 ? n : end + 2;
+      space = true;
+      continue;
+    }
+    if (c === '"' || c === "'") {
+      flushSpace(c);
+      let j = i + 1;
+      while (j < n && css[j] !== c) j += css[j] === "\\" ? 2 : 1;
+      out += css.slice(i, j + 1);
+      i = j + 1;
+      continue;
+    }
+    if (c === " " || c === "	" || c === "\n" || c === "\r" || c === "\f") {
+      space = true;
+      i += 1;
+      continue;
+    }
+    if ((c === "u" || c === "U") && css.slice(i, i + 4).toLowerCase() === "url(" && !/^\s*["']/.test(css.slice(i + 4, i + 8))) {
+      flushSpace(c);
+      const end = css.indexOf(")", i);
+      const stop = end < 0 ? n : end + 1;
+      out += css.slice(i, stop);
+      i = stop;
+      continue;
+    }
+    flushSpace(c);
+    out += c;
+    i += 1;
+  }
+  return out.trim();
+};
+
 // src/shell.ts
 var esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -26903,8 +26955,8 @@ ${input.alternates === true ? `<link rel="alternate" type="text/markdown" href="
 <link rel="apple-touch-icon" href="/icon.svg">
 <link rel="alternate" type="application/atom+xml" title="${esc(BRAND.name)} Status" href="/history.atom">
 <style>
-${input.tokensCss}
-${input.pageCss}
+${minifyCss(`${input.tokensCss}
+${input.pageCss}`)}
 </style>
 </head>
 <body>
@@ -27411,7 +27463,10 @@ var renderIncidentPage = (input) => {
     canonical: `${HOSTS.status}/incidents/${incident.id}/`,
     // The day is in both, because one component can have many incidents: seven pages once shared one title and one
     // description, which a search engine reports as duplicates and a reader cannot tell apart in a result list.
-    title: `${incident.label}, ${utcDay(start)} \xB7 ${BRAND.name} Status`,
+    // The title also carries the start TIME in UTC, because two incidents of one component can start on one day
+    // (09 Nov 2026 at 03:00 and at 08:00 did) and then the day alone is the same duplicate again. The page's H1 is
+    // not affected: it says what happened, and the two headlines already differ by tense and impact where it matters.
+    title: `${incident.label}, ${utcDay(start)}, ${utcTime(start)} UTC \xB7 ${BRAND.name} Status`,
     description: `A recorded incident affecting ${incident.label}, first seen ${utc(start)}, with each check that followed.`,
     tokensCss: input.tokensCss,
     pageCss: input.pageCss,
@@ -27642,7 +27697,7 @@ var SPOKEN = {
   "not-measured": "not measured",
   reported: "whatever the provider reports"
 };
-var entry = (e, origin) => {
+var entry = (e, origin, incidents) => {
   const title = e.correction === void 0 ? `${esc(e.label)} is now ${esc(SPOKEN[e.to])}` : `${esc(e.label)}: a fault in our own checking, not in the service`;
   const body = e.correction === void 0 ? `${esc(e.label)} changed from ${esc(SPOKEN[e.from])} to ${esc(SPOKEN[e.to])} at ${rfc3339(e.at)}.` : `${esc(e.correction)} We recorded ${esc(e.label)} changing from ${esc(SPOKEN[e.from])} to ${esc(SPOKEN[e.to])} at ${rfc3339(e.at)}, and that reading was our own, so the entry is kept and corrected rather than deleted.`;
   return `
@@ -27650,11 +27705,24 @@ var entry = (e, origin) => {
     <id>tag:status,${rfc3339(e.at).slice(0, 10)}:${esc(e.component)}:${e.at}</id>
     <title>${title}</title>
     <updated>${rfc3339(e.at)}</updated>
-    <link rel="alternate" href="${esc(origin)}/"/>
+    <link rel="alternate" href="${esc(origin)}${pageOf(e, incidents)}"/>
     <content type="text">${body}</content>
   </entry>`;
 };
-var renderFeed = (entries, generatedAt, origin) => {
+var pageOf = (e, incidents) => {
+  const id = incidents.get(`${e.component}@${e.at}`);
+  return id === void 0 ? "/history/" : `/incidents/${id}/`;
+};
+var incidentLinks = (incidents) => {
+  const map = /* @__PURE__ */ new Map();
+  for (const incident of incidents) {
+    for (const phase of incident.phases) map.set(`${incident.component}@${phase.at}`, incident.id);
+    if (incident.resolvedAt !== void 0) map.set(`${incident.component}@${incident.resolvedAt}`, incident.id);
+  }
+  return map;
+};
+var renderFeed = (entries, generatedAt, origin, incidents = []) => {
+  const links = incidentLinks(incidents);
   const newest = entries[0]?.at ?? generatedAt;
   return `<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
@@ -27663,7 +27731,7 @@ var renderFeed = (entries, generatedAt, origin) => {
   <id>${esc(origin)}/</id>
   <link rel="self" href="${esc(origin)}/history.atom"/>
   <link rel="alternate" href="${esc(origin)}/"/>
-  <updated>${rfc3339(newest)}</updated>${entries.slice(0, 200).map((e) => entry(e, origin)).join("")}
+  <updated>${rfc3339(newest)}</updated>${entries.slice(0, 200).map((e) => entry(e, origin, links)).join("")}
 </feed>
 `;
 };
@@ -27911,7 +27979,7 @@ var announce = (entries, pageUrl) => {
 };
 
 // src/build.ts
-var sourceCommit = true ? "8ec4ae340" : "unknown";
+var sourceCommit = true ? "f8aa92546" : "unknown";
 var liveJs = true ? '"use strict";(()=>{var Z=3e4,tt=2,et="/summary.json",nt="/",ot=1e4,L=async(t,n)=>{let o=new AbortController,e=window.setTimeout(()=>o.abort(),ot);try{return await fetch(t,{...n,signal:o.signal})}finally{clearTimeout(e)}},m=null,u=0,P=0,v=()=>Date.now()+P,rt=t=>{let n=t.headers.get("date");if(n===null)return;let o=Date.parse(n);Number.isFinite(o)&&(P=o-Date.now())},f,w=!1,T=()=>document.getElementById("live"),R=()=>{let t=T()?.getAttribute("data-generated-at");if(t==null)return null;let n=Number(t);return Number.isFinite(n)?n:null},C=t=>{let n=new Map;for(let o of Array.from(t.querySelectorAll("[data-component]"))){let e=o.getAttribute("data-component"),r=o.getAttribute("data-state");e===null||r===null||n.set(e,{state:r,label:o.querySelector(".row-label")?.textContent?.trim()??e,word:o.querySelector(".state .sr-only")?.textContent?.trim()??o.querySelector(".state-word")?.textContent?.trim()??r})}return n},E=new Intl.RelativeTimeFormat("en",{numeric:"always"}),q=t=>{let n=Math.round(t/1e3);if(n<60)return"just now";let o=Math.round(n/60);if(o<60)return E.format(-o,"minute");let e=Math.round(o/60);return e<24?E.format(-e,"hour"):E.format(-Math.round(e/24),"day")},st=t=>{let n=document.activeElement;if(!(n instanceof HTMLElement)||!t.contains(n))return null;let o=n.closest("[data-component]"),e=o===null?null:o.getAttribute("data-component");if(o===null||e===null)return null;let r=Array.from(o.querySelectorAll(".cell")).indexOf(n);return r<0?null:{component:e,cell:r}},it=(t,n)=>{if(n!==null)for(let o of Array.from(t.querySelectorAll("[data-component]"))){if(o.getAttribute("data-component")!==n.component)continue;let e=o.querySelectorAll(".cell")[n.cell];e instanceof HTMLElement&&e.focus();return}},at=(t,n)=>{let o=document.getElementById("live-announce");if(o===null)return;let e=[];for(let[r,s]of n){let i=t.get(r);i===void 0||i.state===s.state||e.push(`${s.label}: ${s.word}.`)}e.length!==0&&(o.textContent=e.length>3?`${e.slice(0,3).join(" ")} ${e.length-3} more changed.`:e.join(" "))},h=null,g=()=>{let t=R();for(let i of Array.from(document.querySelectorAll(".age")))i.textContent=t===null?"":`, ${q(v()-t)}`;let n=document.getElementById("live-notice"),o=document.getElementById("live-notice-text");if(n===null||o===null)return;let e=u>=tt?"unreachable":t!==null&&v()-t>36e5?"stale":null;if(e===h)return;if(h=e,e!=="unreachable"){M=!1;let i=document.getElementById("live-notice-link");i!==null&&(i.hidden=!0)}if(e===null){o.textContent="",n.hidden=!0;return}let r=n.getAttribute(e==="unreachable"?"data-unreachable":"data-stale");if(r===null||r==="")return;o.textContent=r,n.hidden=!1;let s=document.getElementById("live-announce");s!==null&&(s.textContent=r),e==="unreachable"&&lt(n,o)},M=!1,lt=async(t,n)=>{let o=t.getAttribute("data-mirror-json"),e=document.getElementById("live-notice-link");if(e!==null&&(e.hidden=!1),!(o===null||M)){M=!0;try{let r=await L(o,{cache:"no-store"});if(!r.ok)return;let s=await r.json(),i=s.status?.description,a=s.page?.updated_at===void 0?NaN:Date.parse(s.page.updated_at);if(typeof i!="string"||!Number.isFinite(a)||h!=="unreachable")return;n.textContent=`This address cannot be reached right now. GitHub\'s copy of this page, from ${q(v()-a)}, says: ${i}.`}catch{}}},ct=async()=>{let t=await L(nt,{cache:"no-store"});if(!t.ok)throw new Error(`page ${t.status}`);let o=new DOMParser().parseFromString(await t.text(),"text/html").getElementById("live"),e=T();if(o===null||e===null)throw new Error("no live region");let r=C(e),s=st(e),i=document.importNode(o,!0);e.replaceWith(i),it(i,s),at(r,C(i))},b=async()=>{if(!(w||T()===null)){w=!0;try{let t={};m!==null&&(t["If-None-Match"]=m);let n=await L(et,{cache:"no-store",headers:t});if(n.headers.get("x-status-from-cache")==="1"){u+=1;return}if(rt(n),n.status===304){u=0;return}if(!n.ok){u+=1;return}let o=n.headers.get("etag"),e=await n.json();u=0;let r=typeof e=="object"&&e!==null&&"generatedAt"in e?e.generatedAt:void 0;if(typeof r!="number"||r===R()){m=o;return}await ct(),m=o}catch{u+=1}finally{w=!1,g()}}},F=()=>{f!==void 0&&(clearInterval(f),f=void 0)},y=()=>{F(),g(),b(),f=window.setInterval(()=>{b()},Z)};"serviceWorker"in navigator&&location.protocol==="https:"&&navigator.serviceWorker.register("/sw.js").catch(()=>{});window.addEventListener("status:navigated",()=>{m=null,h=null,g(),b()});g(),document.addEventListener("visibilitychange",()=>{document.hidden?F():y()}),window.addEventListener("pageshow",t=>{t.persisted&&!document.hidden&&y()}),document.hidden||y();var S=new Map,ut=/^\\/(history\\/|about\\/|incidents\\/[^/]+\\/)?$/u,N=t=>t.origin!==location.origin||t.target!==""||t.hasAttribute("download")?null:ut.test(t.pathname)?t.pathname:null,j=t=>{let n=S.get(t);if(n!==void 0&&Date.now()-n.at<6e4)return n.page;let o=fetch(t,{credentials:"same-origin"}).then(e=>{if(!e.ok)throw new Error(`${t} answered ${e.status}`);return e.text()}).then(e=>new DOMParser().parseFromString(e,"text/html"));return S.set(t,{at:Date.now(),page:o}),o.catch(()=>S.delete(t)),o},$=t=>{j(t).catch(()=>{})},dt=t=>{let n=[[document.querySelector(".page"),t.querySelector(".page")],[document.querySelector(".topnav"),t.querySelector(".topnav")],[document.querySelector("footer"),t.querySelector("footer")]];if(n.some(([o,e])=>o===null||e===null))return!1;for(let[o,e]of n)o.replaceWith(document.importNode(e,!0));return document.title=t.title,!0},B=async(t,n)=>{let o;try{o=await j(t)}catch{location.assign(t);return}let e=document,r=window.matchMedia("(prefers-reduced-motion: reduce)").matches,s=!1,i=()=>{s=dt(o),s&&(n&&history.pushState({status:!0},"",t),window.scrollTo(0,0))};if(typeof e.startViewTransition=="function"&&!r?await e.startViewTransition(i).finished.catch(()=>{}):i(),!s){location.assign(t);return}let a=document.querySelector(".page h1");a!==null&&(a.tabIndex=-1,a.focus({preventScroll:!0})),window.dispatchEvent(new Event("status:navigated"))},O=()=>{if(!("pushState"in history)||typeof DOMParser>"u")return;history.replaceState({status:!0},"",location.pathname+location.search+location.hash),document.addEventListener("click",e=>{if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;let r=e.target instanceof Element?e.target.closest("a[href]"):null;if(r===null)return;let s=N(r);s!==null&&(s===location.pathname&&r.hash!==""||(e.preventDefault(),s!==location.pathname&&B(s,!0)))});let t=e=>{let r=e.target instanceof Element?e.target.closest("a[href]"):null,s=r===null?null:N(r);s!==null&&s!==location.pathname&&$(s)};document.addEventListener("pointerover",t),document.addEventListener("focusin",t),window.addEventListener("popstate",e=>{e.state?.status===!0&&B(location.pathname,!1)});let n=window.requestIdleCallback;(n===void 0?e=>window.setTimeout(e,1500):n)(()=>{for(let e of["/","/history/","/about/"])e!==location.pathname&&$(e)})};var A="orvay-theme",G=window.matchMedia("(prefers-color-scheme: dark)"),V=()=>{try{let t=localStorage.getItem(A);return t==="light"||t==="dark"?t:"system"}catch{return"system"}},x=t=>{let n=t==="system"?G.matches?"dark":"light":t;document.documentElement.setAttribute("data-theme",n);for(let o of Array.from(document.querySelectorAll("[data-theme-choice]")))o.setAttribute("aria-checked",String(o.dataset.themeChoice===t))},W=()=>{for(let t of Array.from(document.querySelectorAll(".theme-switch")))t.hidden=!1;x(V())},K=()=>{W(),document.addEventListener("click",t=>{let n=t.target instanceof Element?t.target.closest("[data-theme-choice]"):null;if(n===null)return;let o=n.dataset.themeChoice;try{o==="system"?localStorage.removeItem(A):localStorage.setItem(A,o)}catch{}x(o)}),window.addEventListener("status:navigated",W),G.addEventListener("change",()=>{V()==="system"&&x("system")})};var k="is-hot";var l=null,c=null,p,mt=()=>(l!==null&&l.isConnected||(l=document.createElement("div"),l.className="tip-float",l.setAttribute("aria-hidden","true"),document.body.appendChild(l)),l),d=t=>t instanceof Element?t.closest(".cell, .zone"):null,U=(t,n)=>{let o=t.closest(".bar, .timeline")??t,e=t.closest(".card, main")??o,r=t.getBoundingClientRect(),s=o.getBoundingClientRect(),i=e.getBoundingClientRect(),a=n.offsetWidth,H=r.left+r.width/2,_=Math.max(8,i.left-8),Q=Math.min(window.innerWidth-8,i.right+8)-a,D=Math.min(Math.max(H-a/2,_),Math.max(_,Q)),X=s.top-n.offsetHeight-10;n.style.setProperty("--x",`${Math.round(D+window.scrollX)}px`),n.style.setProperty("--y",`${Math.round(X+window.scrollY)}px`),n.style.setProperty("--caret",`${Math.round(Math.min(Math.max(H-D,12),a-12))}px`)},z=t=>{window.clearTimeout(p);let n=t.querySelector(".tip");if(n===null)return;let o=mt(),e=o.classList.contains("is-on");c!==t&&(c?.classList.remove(k),o.replaceChildren(...Array.from(n.childNodes,r=>r.cloneNode(!0))),o.classList.toggle("is-wide",n.querySelector(".tip-note")!==null||t.classList.contains("zone")),c=t,t.classList.add(k)),e?U(t,o):(o.classList.add("no-glide"),U(t,o),o.offsetWidth,o.classList.add("is-on"),window.requestAnimationFrame(()=>o.classList.remove("no-glide")))},I=()=>{window.clearTimeout(p),p=window.setTimeout(()=>{l?.classList.remove("is-on"),c?.classList.remove(k),c=null},90)},Y=()=>{document.documentElement.classList.add("js-tips"),document.addEventListener("pointerover",t=>{let n=d(t.target);n!==null&&z(n)}),document.addEventListener("pointerout",t=>{d(t.target)!==null&&d(t.relatedTarget)===null&&I()}),document.addEventListener("focusin",t=>{let n=d(t.target);n!==null&&z(n)}),document.addEventListener("focusout",t=>{d(t.target)!==null&&d(t.relatedTarget)===null&&I()}),window.addEventListener("status:navigated",()=>{window.clearTimeout(p),l?.classList.remove("is-on"),c=null}),window.addEventListener("resize",()=>{c!==null&&I()})};K();Y();O();})();\n' : "";
 var CERT_WARN_DAYS = 14;
 var readIfPresent = async (path) => {
@@ -28134,7 +28202,7 @@ var main = async (outDir, options = {}) => {
     // The favicon, written beside the page rather than linked from the product,
     // so the page has no cross-origin dependency at all.
     writeFile(join(outDir, "icon.svg"), orvay_favicon_default),
-    writeFile(join(outDir, "history.atom"), renderFeed(history.entries, at, HOSTS.status)),
+    writeFile(join(outDir, "history.atom"), renderFeed(history.entries, at, HOSTS.status, incidents)),
     writeFile(
       join(outDir, "history", "index.html"),
       renderHistoryPage({
@@ -28171,6 +28239,10 @@ var main = async (outDir, options = {}) => {
     // rather than a file to find in three places. `INDEXNOW_KEY_PATH` carries
     // the leading slash, so it is sliced off to make a filename.
     writeFile(join(outDir, INDEXNOW_KEY_PATH.slice(1)), INDEXNOW_KEY),
+    // The same proof at IndexNow's DEFAULT location, `/<key>.txt`. The submitter names `keyLocation` explicitly
+    // (`scripts/indexnow.mjs`), so the line above is the one that counts, but a verifier that looks where the protocol
+    // says to look by default (the 2026-12-12 audit did) found a 404 and reported the host as unverified.
+    writeFile(join(outDir, `${INDEXNOW_KEY}.txt`), INDEXNOW_KEY),
     // Served by GitHub Pages for every address it has no file for, which is why
     // it is `404.html` at the root and not a directory like the others. Without
     // it a mistyped path under our own status domain answers with GitHub's error
