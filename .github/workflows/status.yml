@@ -203,3 +203,22 @@ jobs:
           fi
           git commit -m "status: $(date -u +%Y-%m-%dT%H:%MZ)"
           git push
+
+      # THE DEAD MAN'S SWITCH. Everything above can fail loudly, but the failure
+      # this page cannot report about itself is the one where it stops running:
+      # the page then just ages, and nobody is told. Sentry Crons expects this
+      # check-in after every run and alerts when one does not arrive, or arrives
+      # as an error. Inert until the SENTRY_CRON_URL secret exists: the monitor's
+      # HTTP check-in URL from Sentry (Crons > the monitor > Setup > HTTP),
+      # without the `?status=` part. A failed check-in never fails the run; the
+      # monitor reports the miss, which is the point.
+      - name: Check in with Sentry Crons
+        if: always()
+        env:
+          SENTRY_CRON_URL: ${{ secrets.SENTRY_CRON_URL }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          if [ -z "$SENTRY_CRON_URL" ]; then echo "SENTRY_CRON_URL not set: no check-in"; exit 0; fi
+          STATUS=ok
+          [ "$JOB_STATUS" = "success" ] || STATUS=error
+          curl -fsS -m 10 -o /dev/null "${SENTRY_CRON_URL}?status=${STATUS}" || echo "check-in did not reach Sentry"
