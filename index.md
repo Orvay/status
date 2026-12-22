@@ -1,6 +1,6 @@
 # Orvay Status
 
-**Everything we measure is working.** Last checked 2026-12-22 12:50 UTC.
+**Something we measure is not working.** Last checked 2026-12-22 13:00 UTC.
 
 Live page: https://status.orvayos.com/. Every check runs from outside Orvay's own network. JSON: https://status.orvayos.com/api/v2/summary.json.
 
@@ -44,7 +44,7 @@ The machinery that proposes work, does it, and proves it was done.
 | Independent verification | Operational | Finished work checked again by a second, separate actor. |
 | Webhook delivery | Operational | Signed events sent to an address you gave us. |
 | Connected tools | Operational | Reading from the tools you connected, such as analytics or error tracking. |
-| Scheduled work | Operational | Background work that runs on a timer rather than when you ask. |
+| Scheduled work | Degraded | Background work that runs on a timer rather than when you ask. |
 | Evidence archive | Operational | The off-site, tamper-evident copy of your audit trail. |
 | Mail sent to your company | Operational | Messages people send to your company address. |
 | Replies and mentions | Operational | Replies and mentions on your Mastodon, Bluesky and X accounts. |
@@ -55,11 +55,11 @@ The machinery that proposes work, does it, and proves it was done.
 | Agent browser | Operational | The remote browser an agent or a person opens, watches and takes over. |
 | Agent routines | Operational | Tasks an agent repeats by itself after one approval. |
 | Nightly look | Operational | Reads each company’s own numbers at night and shows them in its briefing. |
-| File checks | Operational | The malware check every new file passes before anyone can open it. |
+| File checks | Degraded | The malware check every new file passes before anyone can open it. |
 | Fixes in your product | Operational | Finding failures in your errors or CI and opening a pull request with a fix. |
-| File search | Operational | Finding files by their words, and by their meaning once indexed. |
-| Bringing files from other drives | Operational | Copying chosen files from Google Drive, Dropbox and OneDrive. |
-| Keeping company drives in sync | Operational | Keeping synced Dropbox, OneDrive and Google Drive files up to date. |
+| File search | Degraded | Finding files by their words, and by their meaning once indexed. |
+| Bringing files from other drives | Degraded | Copying chosen files from Google Drive, Dropbox and OneDrive. |
+| Keeping company drives in sync | Degraded | Keeping synced Dropbox, OneDrive and Google Drive files up to date. |
 | Meeting transcripts | Operational | What is said in a meeting the agent joined, and the summary afterwards. |
 | Deals from your CRM | Operational | Reading deals from the HubSpot account you connected. |
 | Acquisition | Operational | Writing listing texts, checking listings and reading Hacker News. |
@@ -77,7 +77,10 @@ Plans, payment, and the messages we send you.
 
 ## Open incidents
 
-None.
-
+- Scheduled work, since 2026-12-22T13:00:16.560Z: https://status.orvayos.com/incidents/scheduled-work-2026-12-22-1300/
+- File checks, since 2026-12-22T13:00:16.560Z: https://status.orvayos.com/incidents/file-checks-2026-12-22-1300/
+- File search, since 2026-12-22T13:00:16.560Z: https://status.orvayos.com/incidents/file-search-2026-12-22-1300/
+- Bringing files from other drives, since 2026-12-22T13:00:16.560Z: https://status.orvayos.com/incidents/file-import-2026-12-22-1300/
+- Keeping company drives in sync, since 2026-12-22T13:00:16.560Z: https://status.orvayos.com/incidents/file-sync-2026-12-22-1300/
 
 History of every change of state: https://status.orvayos.com/history/. How this page measures: https://status.orvayos.com/about/.

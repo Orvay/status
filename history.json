@@ -2,6 +2,41 @@
   "schema": 1,
   "entries": [
     {
+      "at": 1797944416560,
+      "component": "scheduled-work",
+      "label": "Scheduled work",
+      "from": "operational",
+      "to": "degraded"
+    },
+    {
+      "at": 1797944416560,
+      "component": "file-checks",
+      "label": "File checks",
+      "from": "operational",
+      "to": "degraded"
+    },
+    {
+      "at": 1797944416560,
+      "component": "file-search",
+      "label": "File search",
+      "from": "operational",
+      "to": "degraded"
+    },
+    {
+      "at": 1797944416560,
+      "component": "file-import",
+      "label": "Bringing files from other drives",
+      "from": "operational",
+      "to": "degraded"
+    },
+    {
+      "at": 1797944416560,
+      "component": "file-sync",
+      "label": "Keeping company drives in sync",
+      "from": "operational",
+      "to": "degraded"
+    },
+    {
       "at": 1796894409587,
       "component": "checkout-and-billing",
       "label": "Checkout and billing",
