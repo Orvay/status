@@ -1,6 +1,6 @@
 # Orvay Status
 
-**Everything we measure is working.** Last checked 2026-12-26 18:50 UTC.
+**Something we measure is not working.** Last checked 2026-12-26 19:00 UTC.
 
 Live page: https://status.orvayos.com/. Every check runs from outside Orvay's own network. JSON: https://status.orvayos.com/api/v2/summary.json.
 
@@ -14,7 +14,7 @@ The pages and applications you open.
 | Single sign-on | Operational | Signing in through your company’s own identity provider, on the Max 3 plan. |
 | Directory sync | Operational | People added and removed by your identity provider over SCIM. |
 | Company control plane | Operational | The app where you review approvals, watch runs and read the audit trail. |
-| Site builder | Operational | Describing a website and watching it build, inside the app. |
+| Site builder | Partial outage | Describing a website and watching it build, inside the app. |
 | Published websites | Operational | Websites published on orvay.app, served to your visitors. |
 | Public website | Operational | orvayos.com, including pricing and the legal pages. |
 | Creating an account | Operational | Signing up and confirming your address. |
@@ -77,7 +77,6 @@ Plans, payment, and the messages we send you.
 
 ## Open incidents
 
-None.
-
+- Site builder, since 2026-12-26T19:00:13.726Z: https://status.orvayos.com/incidents/website-studio-2026-12-26-1900/
 
 History of every change of state: https://status.orvayos.com/history/. How this page measures: https://status.orvayos.com/about/.
