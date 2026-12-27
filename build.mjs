@@ -1582,6 +1582,9 @@ var DENSE = ["Han", "Hiragana", "Katakana", "Bopomofo", "Hangul", "Thai", "Lao",
 var WORD = new RegExp(`(?=[\\p{L}\\p{N}])[${DENSE}][\\p{M}\\uFF9E\\uFF9F]*|(?:(?![${DENSE}])[\\p{L}\\p{M}\\p{N}])+`, "gu");
 var IS_DENSE = new RegExp(`^[${DENSE}]`, "u");
 
+// ../../packages/domain/src/lead-field.ts
+var LINK = new RegExp("^(?:(https?):\\/\\/)?((?:[\\p{L}\\d](?:[\\p{L}\\d-]*[\\p{L}\\d])?\\.)+\\p{L}[\\p{L}\\d-]*[\\p{L}\\d])(:\\d{1,5})?([/?#][^\\s\\\\]*)?$", "iu");
+
 // ../../packages/domain/src/lead-search.ts
 var NOBODY_IN_PARTICULAR = new Set(
   `alle allen aller alles jeder jeden jede jedem jedermann jemand irgendwer irgendwen irgendjemand egal gleichzeitig zusammen gemeinsam beide beiden zugleich auf
@@ -1853,7 +1856,6 @@ var LOGIN_PATH = "/login";
 var SIGN_UP_PATH = `${LOGIN_PATH}?mode=new`;
 var COMPANY_GENERAL_SETTINGS_PATH = "/settings/company/general";
 var ACTS_AS_SETTINGS_PATH = `${COMPANY_GENERAL_SETTINGS_PATH}#acts-as`;
-var STUDIO_PATH = "/studio";
 var MEETINGS_PATH = "/meetings";
 var MEETING_NEW_PATH = `${MEETINGS_PATH}/new`;
 var MEETING_ROOM_PATH = `${MEETINGS_PATH}/room`;
@@ -2004,31 +2006,12 @@ var COMPONENTS = [
     checks: "We check that it is serving and keeps signed-out visitors out. It cannot see what you see once you are signed in.",
     budget: { staleAfterMs: 45 * MINUTE }
   },
-  {
-    /**
-     * THE ID IS HISTORY AND THE LABEL IS THE PRODUCT. They are allowed to
-     * disagree, and here they do.
-     *
-     * The builder used to be its own Worker on its own subdomain and is now a
-     * route inside the app. That is a change of address, not a change of
-     * service, so the row is repointed rather than removed: §13c says a customer
-     * surface joins this page when it ships, and deleting a row because a host
-     * moved would take ninety days of record with it and tell a reader the
-     * builder had gone away.
-     *
-     * So the id stays `website-studio`, because the daily bar and every
-     * published summary are keyed on it and a rename orphans the lot. The label
-     * follows the app instead, which calls this screen "Site builder" in six
-     * languages. A customer should not have to work out that two names are one
-     * thing.
-     */
-    id: "website-studio",
-    group: "surfaces",
-    label: "Site builder",
-    summary: "Describing a website and watching it build, inside the app.",
-    checks: "We check that the builder is serving and keeps signed-out visitors out. It cannot see a build once you are signed in.",
-    budget: { staleAfterMs: 45 * MINUTE }
-  },
+  /*
+    NO ROW FOR THE SITE BUILDER WHILE IT IS PAUSED (2026-12-27). `ORVAY_SITE_BUILDER` takes it out of the product since
+    26 December: its address answers as one that does not exist, on purpose, and this page read that as a partial outage
+    for a day. A row here says "you can rely on this", which nobody is told about a tool they cannot open. It returns with
+    the builder, under the id it had (`RetiredComponentId`), because its past entries are kept under it.
+  */
   {
     id: "tenant-sites",
     group: "surfaces",
@@ -3389,7 +3372,13 @@ var X_API_FEES = {
     balance at X's rate with no markup: "DM send $0.015" (the operator, from Zernio's X API usage page). Taken from the
     company's credits like a post, committed in the reply's terms.
   */
-  "dm.send": { micro: 1500000n, per: "request" }
+  "dm.send": { micro: 1500000n, per: "request" },
+  /*
+    READ 2026-12-27, for Orvay's own X app: "DM Event: Read $0.010 per resource" (every message a read returns) and
+    "Media Metadata $0.005 per request" (the description of a picture; the upload itself is not on the list).
+  */
+  "dm.read": { micro: 1000000n, per: "resource" },
+  "media.metadata": { micro: 500000n, per: "request" }
 };
 var X_DM_CHECK_FEE_MICRO = 3000000n;
 var X_DM_ANSWER_FEE_MICRO = X_API_FEES["dm.send"].micro + X_DM_CHECK_FEE_MICRO;
@@ -3576,47 +3565,6 @@ var TARGETS = [
     bodyMarker: "urn:ietf:params:scim:schemas:core:2.0:ServiceProviderConfig",
     expectStatus: 200,
     thresholds: APP
-  },
-  {
-    component: "website-studio",
-    url: `${HOSTS.app}${STUDIO_PATH}`,
-    /*
-     * The builder moved into the app, so this row moved with it, and the shape
-     * of the evidence inverted on the way.
-     *
-     * It used to read a 200 and a structural class name off a standalone Worker
-     * that served its landing page to anybody. That Worker is deleted. The
-     * builder is now a guarded route, so the correct answer to an
-     * unauthenticated request is a refusal, and the refusal is the measurement:
-     * `/studio` exists, the app is routing to it, and the gate in front of it is
-     * closed.
-     *
-     * NOTE THE APPARENT CONTRADICTION WITH THE CORRECTION ON THIS ROW.
-     * `corrections.ts` records this row publishing a false partial outage
-     * because the probe expected a refusal and the page correctly served one.
-     * That entry is about the old Worker, whose access key gated the actions and
-     * not the landing page. The surface changed; the correction stands and is
-     * not being quietly re-made.
-     *
-     * Verified against the deployed app rather than assumed, which is the same
-     * discipline the header of this file describes learning the hard way:
-     *
-     *   $ curl -sI https://app.orvayos.com/studio
-     *   HTTP/2 307
-     *   location: /login?next=%2Fstudio
-     *
-     * A separate row from the control plane even though both end at the same
-     * redirect, because they fail separately: `/studio` could 404 or 500 on its
-     * own and `/` would stay perfectly green.
-     */
-    redirect: "manual",
-    location: LOGIN_PATH,
-    expectStatus: 307,
-    thresholds: APP
-    // No certificate check, following the sign-in row rather than the row above.
-    // One host, one certificate: the control plane already reads it, and a
-    // second handshake against the same name would only report the same expiry
-    // twice under a different heading.
   },
   /*
       VOICE MODE, MEASURED BY THE TWO HEADERS THAT DECIDE WHETHER IT CAN WORK AT
@@ -5110,6 +5058,8 @@ var PRODUCT_SOURCE_BASE = {
   "docs.nav.integrations.webhooks-and-slack.summary": "Send events to your server, work from a Slack channel, and connect GitHub.",
   "docs.nav.integrations.whatsapp-and-telegram.title": "WhatsApp and Telegram",
   "docs.nav.integrations.whatsapp-and-telegram.summary": "Ask Orvay, approve work and set up automations from your phone or a group.",
+  "docs.nav.integrations.group-chat.title": "Orvay in a group chat",
+  "docs.nav.integrations.group-chat.summary": "Add Orvay to a Telegram group and connect everybody who wants to ask.",
   "docs.nav.people.title": "People and billing",
   "docs.nav.people.summary": "Who is in your company, what they may spend, and how the organization pays.",
   "docs.nav.people.members-and-invitations.title": "Members and invitations",
@@ -9921,7 +9871,7 @@ var PRODUCT_SOURCE_BASE = {
   "site.v8.day.h": "While you were away",
   "site.v8.day.lead": "One night of work for a small online shop, from six in the evening to eight in the morning. An example, not a customer.",
   "site.v8.day.stat.support": "customer emails answered",
-  "site.v8.day.stat.leads": "new leads added to the CRM",
+  "site.v8.day.stat.sorted": "emails sorted that need no answer",
   "site.v8.day.stat.posts": "posts published",
   "site.v8.cta.h": "Ready to let your company run itself?",
   "site.v8.cta.pricing": "See pricing",
@@ -9943,7 +9893,7 @@ var PRODUCT_SOURCE_BASE = {
   "site.v8.demo.social.body": "It's here. Our spring menu starts today, with three new dishes and the oat flat white you kept asking for. Come by this week.",
   "site.v8.demo.social.check": "Checked: the post is live on all three networks.",
   "site.v8.demo.leads.s1": "Read the replies to your offers",
-  "site.v8.demo.leads.s2": "Two businesses wrote back",
+  "site.v8.demo.leads.s2": "Two need your answer",
   "site.v8.demo.leads.s3": "Added a reminder where an answer is due",
   "site.v8.demo.leads.d1": "Wedding catering",
   "site.v8.demo.leads.d1from": "First answer",
@@ -9977,8 +9927,8 @@ var PRODUCT_SOURCE_BASE = {
   "site.v8.scene.marketing.b": "Tell it what is new. It writes a post for each network and publishes once you approve it.",
   "site.v8.scene.sales.title": "This week's deals",
   "site.v8.scene.sales.nav": "Your sales",
-  "site.v8.scene.sales.h": "A pipeline that follows the answers",
-  "site.v8.scene.sales.b": "A business that answers your offer lands on your pipeline, and a reminder stands wherever your answer is due.",
+  "site.v8.scene.sales.h": "A pipeline that keeps itself up to date",
+  "site.v8.scene.sales.b": "When a business answers, it is entered in your pipeline for you, with a reminder where your answer is due.",
   "site.v8.scene.week.nav": "Your week",
   "site.v8.scene.week.h": "Monday starts with a summary",
   "site.v8.scene.week.b": "Every Monday a short summary of your payments and your customers' questions is waiting in your inbox.",
@@ -10018,7 +9968,7 @@ var PRODUCT_SOURCE_BASE = {
   "site.v8.for.agency.title": "An agency that keeps posting while the team does client work",
   "site.v8.for.agency.task1": "client emails answered",
   "site.v8.for.agency.task2": "social posts published",
-  "site.v8.for.agency.task3": "enquiries kept in the pipeline",
+  "site.v8.for.agency.task3": "deals kept up to date in the pipeline",
   "site.limits.heading": "What this is not, and what is not built yet",
   "site.limits.lead": "{brand} is not a chatbot, not a coding agent, not an analytics tool, not a startup generator, and not a collection of AI personas. It is the control plane those things would have to ask.",
   "site.limits.card.proof-of-concept.title": "A working proof of concept",
@@ -13329,7 +13279,7 @@ var PRODUCT_SOURCE_BASE = {
      this product, kept deliberately at `verification.evidence.objective`:
      the output of a CI run, cited there as a kind of evidence. */
   "log.title": "Changelog",
-  "log.lead": "What changed, when, and which half was true. Appended to, never rewritten.",
+  "log.lead": "What changed, and when. At most one entry a day, with a picture where there is one to show.",
   "log.feed": "Subscribe by feed",
   "log.kind.shipped": "Shipped",
   "log.kind.fixed": "Fixed",
@@ -15741,7 +15691,7 @@ var PRODUCT_SOURCE_BASE = {
   "alternatives.polsia.more.lead": "Each product has its own page: what it does well, five questions put to both, and the pages every claim was read from, with the date each was read.",
   "for.builder.title": "For builders",
   "for.builder.nav.blurb": "You built the product. Orvay writes and publishes the marketing.",
-  "for.builder.lead": "You built the product. Orvay writes and publishes the marketing, and answers the people who write back.",
+  "for.builder.lead": "You built the product. Orvay writes and publishes your posts and answers the people who write to you.",
   "for.builder.meta.description": "For developers who would rather build than market: Orvay writes and publishes your marketing, answers the email that arrives and keeps your pipeline, and you decide what may go out without asking.",
   "for.builder.p1.title": "It writes and publishes",
   "for.builder.p1.body": "The marketing department drafts posts and pages from what your product does and publishes them where you connected. You decide what may go out without asking. Publishing is where it stops.",
@@ -16137,8 +16087,8 @@ var PRODUCT_SOURCE_BASE = {
   // runs past the 65-character head-title ceiling with it (`head-titles.test.ts`).
   "integrations.head": "AI agent integrations: Gmail, Slack, Stripe and more",
   "integrations.count": {
-    one: "{live} of {total} connects today.",
-    other: "{live} of {total} connect today."
+    one: "# connector today.",
+    other: "# connectors today."
   },
   "integrations.roll.heading": "The register",
   "integrations.roll.lead": "A connector that does not work yet says so on its row, or is not listed at all. A page of logos that let you assume they all work would be the unearned claim this product argues against.",
@@ -19940,6 +19890,7 @@ var PRODUCT_SOURCE_BASE_TWO = {
   "ui.question.atLast": "This is the last question.",
   // Beside a confirm-first button until its question can be asked: before hydration, or after a client bundle failed.
   "ui.button.page-loading": "Available once the page has finished loading",
+  "ui.file.open": "Open {name}",
   "ui.menu.current": "Current",
   "ui.menu.in-group": "In",
   "ui.stale.since": "no heartbeat for {since}",
@@ -21639,9 +21590,9 @@ var PRODUCT_SOURCE_BASE_TWO = {
       reach is a placeholder wearing prose, and the inverse is an overclaim.
     */
   "integrations.catalogue.x.summary": "Posting, and answering direct messages",
-  "integrations.catalogue.x.because": "Orvay publishes a post a person approved to the X account you connected: through Zernio, a posting service, on a paid plan, and directly on the Free plan. On a paid plan, direct messages people send the account arrive in Orvay while a member reads it; Orvay may draft an answer, and each answer goes out only after a person approves it. After posting, Orvay asks X\u2019s public embedding service for the post to check it is there.",
+  "integrations.catalogue.x.because": "Orvay publishes a post a person approved, with its picture, to the X account you connected, directly at X. On a paid plan, direct messages people send the account arrive in Orvay while a member reads it; Orvay may draft an answer, and an answer goes out only after a person approves it, unless an owner chose that Orvay runs on its own. After posting, Orvay asks X\u2019s public embedding service for the post to check it is there.",
   "integrations.catalogue.x.label": "API key, API secret, access token, access token secret",
-  "integrations.catalogue.x.help": "You sign in at X and grant permission there. On a paid plan you do so on a page Zernio shows, for posting and for sending and receiving direct messages; X\u2019s permission goes to Zernio, which keeps it, and Orvay keeps only Zernio\u2019s reference to the account. On the Free plan you sign in at X directly, or paste the keys of your own X developer app, for reading and posting; Orvay keeps that permission encrypted, and no direct messages arrive. Orvay never sees your password. Each post is charged to your credits at X\u2019s own price, except with your own keys, where X bills you; checking for direct messages and answering them is charged to your credits too. The X row shows each price in credits before you connect. Disconnecting an account connected through Zernio also asks Zernio to remove the account and its data. An X account keeps the way it was connected when your plan changes.",
+  "integrations.catalogue.x.help": "You sign in at X and grant permission there, for posting, pictures, reading, and sending and receiving direct messages. Or paste the keys of your own X developer app, which post words and read; no direct messages arrive that way. Orvay keeps the permission encrypted and never sees your password. Everything Orvay does at X is charged to your credits at X\u2019s own price, except with your own keys, where X bills you. The X row shows each price in credits before you connect. Orvay cannot read or answer encrypted chats on X. An X account connected through Zernio before stays connected that way, posts words only, and disconnecting it also asks Zernio to remove the account and its data.",
   "integrations.catalogue.mastodon.summary": "Posting to your own instance",
   "integrations.catalogue.mastodon.because": "Works with the instance your token belongs to.",
   "integrations.catalogue.mastodon.label": "Access token",
@@ -21869,7 +21820,7 @@ var PRODUCT_SOURCE_BASE_TWO = {
   "integrations.catalogue.notion.summary": "Pages and databases",
   "integrations.catalogue.notion.because": "A tool runs on its own only if the server says it only reads and Orvay agrees; others wait for approval.",
   "integrations.catalogue.whatsapp.summary": "Ask Orvay and approve work from your phone",
-  "integrations.catalogue.whatsapp.because": "Each person connects their own phone by scanning a code. You ask and decide with your own role, and Orvay writes first when something needs you. WhatsApp allows that within 24 hours of your last message. Orvay cannot join a WhatsApp group.",
+  "integrations.catalogue.whatsapp.because": "Each person connects their own phone by scanning a code. You ask and decide with your own role, and Orvay writes first when something needs you. WhatsApp allows that within 24 hours of your last message. WhatsApp is for your own chat only. For a group with your team, connect Telegram.",
   "integrations.catalogue.telegram.summary": "Ask Orvay and approve work, also in groups",
   "integrations.catalogue.telegram.because": "Each person connects their own phone by scanning a code. You ask and decide with your own role, and Orvay writes first when something needs you. In a group with your team, write /ask or reply to Orvay.",
   "integrations.catalogue.slack.summary": "An escalated approval, posted to one channel",
@@ -22100,6 +22051,13 @@ var PRODUCT_SOURCE_BASE_TWO = {
   "goals.rounds.reached.body": "{brand} suggests nothing more for it. Close it, or set a new number and {brand} goes on.",
   "goals.rounds.reached.newNumber": "Set a new number",
   "goals.rounds.reached.schedule": "Number reached. Nothing more is planned.",
+  "goals.looksDone.word": "Looks done",
+  "goals.looksDone.title": "This goal looks done",
+  "goals.looksDone.body": "A second check found that the work answers it. Close it, or press Go on. Until then {brand} suggests nothing more for it.",
+  "goals.looksDone.goOn": "Go on",
+  "goals.looksDone.schedule": "Looks done. Nothing more is planned until you answer.",
+  "goals.looksDone.goesOn": "{brand} goes on with this goal.",
+  "goals.looksDone.gone": "This goal is not waiting for that answer any more.",
   "goals.rounds.stuck.word": "Question",
   "goals.rounds.stuck.title": "{brand} has a question about this goal",
   "goals.rounds.stuck.waitingTitle": "Suggestions for this goal wait for your answer",
@@ -22131,9 +22089,11 @@ var PRODUCT_SOURCE_BASE_TWO = {
   "goals.rounds.look.nothing": "{brand} found nothing new to suggest.",
   "goals.rounds.look.plan": "Your plan does not let goals run by themselves.",
   "goals.rounds.look.routine": "One of its routines already does this work.",
-  "goals.rounds.briefing.heading": "Goals at their number",
+  "goals.rounds.briefing.heading": "Goals reached",
   "goals.rounds.briefing.line": "This goal reached its number. Close it, or set a new one.",
+  "goals.answered.briefing.line": "A second check found that the work answers this goal, so {brand} closed it. Reopen it if something is missing.",
   "goals.history.reached": "It reached its number, {when}",
+  "goals.history.looksDone": "A second check found it answered, {when}",
   "goals.history.stuck": "{brand} asked how to go on after two rounds without a useful result, {when}",
   "goals.history.asked": "{brand} asked a question about this goal, {when}",
   "goals.history.triedAgain": "{who} let it start again, {when}",
@@ -22159,6 +22119,7 @@ var PRODUCT_SOURCE_BASE_TWO = {
   "goals.history.department.company": "{who} made it a goal for the whole company, {when}",
   "goals.history.department.gone": "{who} moved it to a department that no longer exists, {when}",
   "goals.history.closed.met": "{who} marked it as met, {when}",
+  "goals.history.closed.answered": "{brand} closed it as met after a second check found it answered, {when}",
   "goals.history.closed.abandoned": "{who} stopped pursuing it, {when}",
   "goals.history.reopened": "{who} reopened it, {when}",
   "goals.history.thrashing": "{brand} stopped working on it after its runs kept failing, {when}",
@@ -23691,7 +23652,7 @@ var PRODUCT_SOURCE_BASE_TWO = {
   // person may write. English only, every key listed in TRANSLATION_DEFERRED under
   // the same date.
   "notification.headline.inbox.overdue": "Somebody who wrote to your company in public has not been answered in time",
-  "socialInbox.lead": "Replies and mentions from Mastodon, Bluesky and X, and direct messages to your Mastodon account and to an X account connected through Zernio. Nothing else is read.",
+  "socialInbox.lead": "Replies and mentions from Mastodon, Bluesky and X, and direct messages to your Mastodon and X accounts. Nothing else is read.",
   "socialInbox.limits": "Each message gets at most one reply. Messages are deleted {days} days after they are read.",
   "socialInbox.accounts.heading": "Accounts",
   "socialInbox.account.notConnected": "{vendor} is not connected.",
@@ -23820,6 +23781,7 @@ var PRODUCT_SOURCE_BASE_TWO = {
   "brand.inbox.unavailable": "The answered counts could not be read just now.",
   // X: the company’s own posts, a search, and deleting one post, 2026-09-26 (ADR-0097). English only,
   // listed in TRANSLATION_DEFERRED under the same date.
+  "integrations.x.zernioBecause": "This account is still connected through Zernio, so Orvay publishes the text of a post a person approved, without its picture. Direct messages people send the account arrive in Orvay while a member reads it. To send pictures as well, disconnect X here and sign in with X again.",
   "integrations.x.posts.title": "Your posts on X",
   "integrations.x.posts.show": "Show your recent posts",
   "integrations.x.posts.showWhy": "X charges per post, from your credits or your own X account, so reads wait for you.",
@@ -23856,8 +23818,8 @@ var PRODUCT_SOURCE_BASE_TWO = {
   // Sign in with X, 2026-10-03: Orvay's own X app, whose charges are taken from the company's credits.
   // English only, listed in TRANSLATION_DEFERRED under the same date.
   "integrations.x.error.orvayPayment": "X refused to serve Orvay just now, so nothing was read and no credits were used. Try again later.",
-  "integrations.x.signIn.lead": "Sign in with X and {brand} posts through its own X app, no developer account needed.",
-  "integrations.x.signIn.price": "Charged to your credits. Credits per post: {post}. Per post with a link: {link}. Per post read back: {read}.",
+  "integrations.x.signIn.lead": "Sign in with X, and {brand} posts for you with pictures, brings in the direct messages people send you and sends your answers. It uses its own X app, so you need no developer account.",
+  "integrations.x.signIn.price": "Charged to your credits, at X's own price. Credits per post: {post}. Per post with a link: {link}. For a picture, on top: {picture}. Per answer to a direct message: {dm}. Per check that finds no new message, {count} times a day on your plan: {check}. Per message found: {message}.",
   "integrations.x.signIn.submit": "Sign in with X",
   "integrations.x.signIn.busy": "Opening X",
   "integrations.x.signIn.busyReason": "Orvay is sending you to X to sign in",
@@ -23875,6 +23837,7 @@ var PRODUCT_SOURCE_BASE_TWO = {
   "integrations.x.status.orvayAccount": "That X account is {brand}\u2019s own, so it connects only in {brand}\u2019s workspace.",
   "integrations.x.status.otherAccount": "X signed in a different account than you entered; sign out of it on X.",
   "integrations.x.status.credits": "Your credits do not cover X\u2019s charge for checking the account.",
+  "social.post.x.pictureRight": "This post was approved with its picture, and the X connection you have now cannot send one, so nothing was sent. Disconnect X in Integrations and sign in again, then approve the post again.",
   "social.post.x.feeNotApproved": "This post was approved while X billed your own developer account. X now bills Orvay and takes the charge from your credits, so the post needs approving again.",
   "social.post.x.credits": "Your credits left do not cover X\u2019s charge for this post, so nothing was sent to X.",
   "xDelete.run.feeNotApproved": "This deletion was approved while X billed your own developer account. X now bills Orvay and takes the charge from your credits, so the deletion needs approving again.",
@@ -23883,13 +23846,11 @@ var PRODUCT_SOURCE_BASE_TWO = {
   "socialReply.run.x.credits": "Your credits left do not cover X\u2019s charge for this reply, so nothing was sent to X.",
   "socialInbox.account.xCostCredits": "With Sign in with X, reads are paid from your credits. Credits per post: {read}. Credits per author named: {user}. Up to 200 posts every 15 minutes, mentions only.",
   "socialInbox.account.refused.paymentCredits": "Paused: not enough credits for {vendor} reads, or X refused payment.",
-  "integrations.x.mentions.title": "Reading mentions through Sign in with X",
-  "integrations.x.mentions.isOff": "Off: X charges credits per mention, so an admin turns it on with a daily limit.",
-  "integrations.x.mentions.isOn": "On. Credits a day, at most: {credits}. That reads about {mentions} mentions. Resets at company midnight.",
+  "integrations.x.mentions.title": "Read mentions",
   "integrations.x.mentions.label": "Credits a day for reading mentions",
-  "integrations.x.mentions.hint": "A mention costs about a quarter of a credit. Credits a day offered first: {credits}.",
+  "integrations.x.mentions.cost": "X charges about a quarter of a credit per mention. The limit starts again at midnight.",
   "integrations.x.mentions.off": "Off",
-  "integrations.x.mentions.choice": "{credits} a day, about {mentions} mentions",
+  "integrations.x.mentions.choice": "{credits} credits a day, about {mentions} mentions",
   "integrations.x.mentions.submit": "Save",
   /*
     WHO MAY HAVE A CONNECTED MAILBOX READ (`mailbox-access.ts`, the operator, 2026-11-24): chosen on the Gmail or Outlook
@@ -23920,6 +23881,7 @@ var PRODUCT_SOURCE_BASE_TWO = {
   "integrations.x.mentions.invalid": "Choose one of the offered limits.",
   "integrations.x.mentions.notSignedIn": "X is not connected by signing in with X, so there is nothing to set here.",
   "socialInbox.account.xCeiling": "Daily limit an admin set, in credits: {credits}.",
+  "socialInbox.account.xMessagesOnly": "Direct messages are read. Reading public mentions is off.",
   "socialInbox.account.refused.paidReadingOff": "Paid X reading is off. An admin can turn it on in Integrations.",
   "socialInbox.account.refused.dailyCeiling": "Today\u2019s limit is used up. Credits a day: {credits}. Reading resumes at midnight, company time.",
   "contract.xDelete.embedOnly": "Read from X\u2019s public embed. If it shows nothing, open the post.",
@@ -27116,6 +27078,8 @@ var PRODUCT_SOURCE_BASE_TWO = {
   "export.dataset.lead-activity": "What people logged on each lead: notes, calls and emails, with who wrote each entry and when.",
   "export.dataset.lead-people": "The people your company knows at its leads: name, role, phone, email address and LinkedIn page, the lead they belong to, who added them and how, and when they last answered. An address that is already in the consent records is named by its record there.",
   "export.dataset.lead-person-activity": "What happened with each person your company knows at a lead: the notes people wrote, and which lead the person was put at or taken off, with who did it and when.",
+  "export.dataset.lead-columns": "The columns of your company\u2019s leads that it called something else, and the fields it added to them, with their kind, who added each and when.",
+  "export.dataset.lead-values": "What stands in the fields your company added to its leads: the value, whose it is, who wrote it and when.",
   "capability.name.lead.list.find": "Search the web for business leads and keep what is found",
   "capability.name.lead.list.read": "Read the company\u2019s leads and the people at them",
   "capability.name.lead.list.manage": "Change or remove leads and the people at them, or mark a lead do not contact",
@@ -27212,12 +27176,20 @@ var PRODUCT_SOURCE_BASE_TWO = {
   "social.post.cannotGo": "Nothing was posted. {account} cannot take this post as it was approved, or this deployment cannot reach {account}; the brand page says which.",
   "postSchedule.error.needsPicture": "{channel} takes no post without a picture, and a weekly draft is words alone, so {channel} cannot have a schedule.",
   // X through Zernio, posts and direct messages (2026-12-14), on the develop build until it is promoted.
-  "integrations.x.zernio.lead": "Connect your X account through Zernio, which {brand} uses to post your approved drafts and to answer the direct messages people send you.",
-  "integrations.x.zernio.price": "Charged to your credits. Credits per post, at X's own price: {post}. Per post with a link: {link}. Per answer to a direct message: {dm}. Per check for direct messages, {count} times a day on your plan: {check}.",
-  "integrations.x.zernio.submit": "Connect X",
-  "integrations.x.zernio.notConfigured": "This deployment has no Zernio key, so X cannot be connected through Zernio.",
   "socialReply.contract.verificationDirect": "The answer to the send names the message that went into the conversation. A direct message has no public address, so nothing else can confirm it.",
-  "socialReply.run.dmNeedsZernio": "This direct message arrived through Zernio, and X is no longer connected through Zernio, so nothing was sent. Connect X through Zernio again to answer it.",
+  "socialReply.run.dmNeedsZernio": "This direct message arrived through another connection to X than the one you have now, so nothing was sent. Answer it on X.",
+  "integrations.x.signIn.consent": "X calls pictures and direct messages sensitive permissions. On its page, tick that you trust the address on {host}, then press Authorize app. {brand} cannot read or answer encrypted chats on X.",
+  "integrations.x.signIn.again": "This sign in is from before pictures and direct messages. Disconnect X and sign in again to use both.",
+  "integrations.scope.x-read": "See the posts you can see on X",
+  "integrations.scope.x-post": "Post on X for you, and delete posts",
+  "integrations.scope.x-accounts": "See your X profile and other accounts\u2019 profiles",
+  "integrations.scope.x-pictures": "Upload pictures for your posts",
+  "integrations.scope.x-messages-read": "Read your direct messages on X",
+  "integrations.scope.x-messages-send": "Send direct messages on X for you",
+  "socialInbox.account.xDirect": "Orvay checks your X account for direct messages {count} times a day on your plan, between 7:00 and 21:00 your company\u2019s time, and once more when it is connected or you start reading again. Credits per check that finds nothing new: {check}. Per message found: {message}. Per answer you send: {answer}. Encrypted chats on X cannot be read.",
+  "socialInbox.account.xMentions": "Replies and mentions are read too, once an admin sets a daily limit for them.",
+  "socialReply.run.x.encrypted": "This chat is encrypted on X, and only X\u2019s own apps can write in it, so nothing was sent. Answer it on X.",
+  "socialReply.run.x.messagesRight": "The sign in with X does not allow direct messages, so nothing was sent. Disconnect X in Integrations and sign in again.",
   "socialReply.run.publicNotThroughZernio": "X is connected through Zernio now, which answers direct messages only, so this public reply was not sent.",
   "socialReply.run.dmNotVerifiable": "It was sent as a direct message. A direct message has no public address, so only the answer to the send says it went.",
   "ownPostDelete.run.zernioNotBuilt": "Deleting a post on X through Zernio is not built, so nothing was deleted. Delete it on X itself.",
@@ -27227,7 +27199,7 @@ var PRODUCT_SOURCE_BASE_TWO = {
   "socialInbox.account.xZernio": "Through Zernio, Orvay checks your X account for direct messages {count} times a day on your plan, between 7:00 and 21:00 your company\u2019s time, and once more when you start reading; a message that arrives in between appears at the next check. Credits per check: {check}. Per answer you send: {answer}. Replies and mentions on X are not read.",
   // Orvay's questions in the Work review, and the message a reply answers above its draft (2026-12-15).
   "approvals.review.channel.questions": "Questions",
-  "approvals.review.lost.title": "Not recorded: you left before it was sent",
+  "approvals.review.lost.title": "This was not recorded",
   "approvals.review.lost.approve": "You had chosen to approve it. Decide again, or discard the choice.",
   "approvals.review.lost.refuse": "You had chosen to refuse it. Decide again, or discard the choice.",
   "approvals.review.lost.approveAgain": "Approve again",
@@ -30572,6 +30544,16 @@ var CORRECTIONS = [
     component: "agent-routines",
     note: "This row started being checked on 28 November. Its first check ran a few minutes before the background job it reads had run once since the update, so it read as degraded until the next run of that job. Nothing had stopped.",
     day: { recorded: "degraded", actual: "operational" }
+  },
+  /*
+    2026-12-26, THE SITE BUILDER WAS PAUSED ON PURPOSE and its address began to answer as one that does not exist. The probe
+    went on expecting the redirect to sign-in and published a partial outage until the row was taken off the page.
+  */
+  {
+    at: 1798311613726,
+    component: "website-studio",
+    note: "Nothing broke. We paused the site builder on purpose on 26 December, and our check went on looking for it. It is no longer listed here while it is paused. Published websites were not affected.",
+    day: { recorded: "partial-outage", actual: "operational" }
   }
 ];
 var key = (component, at) => `${component}@${at}`;
@@ -30643,7 +30625,7 @@ var announce = (entries, pageUrl) => {
 };
 
 // src/build.ts
-var sourceCommit = true ? "d8b56fe793" : "unknown";
+var sourceCommit = true ? "4c1be0d951" : "unknown";
 var liveJs = true ? '"use strict";(()=>{var Z=3e4,tt=2,et="/summary.json",nt="/",ot=1e4,L=async(t,n)=>{let o=new AbortController,e=window.setTimeout(()=>o.abort(),ot);try{return await fetch(t,{...n,signal:o.signal})}finally{clearTimeout(e)}},m=null,u=0,P=0,v=()=>Date.now()+P,rt=t=>{let n=t.headers.get("date");if(n===null)return;let o=Date.parse(n);Number.isFinite(o)&&(P=o-Date.now())},f,w=!1,T=()=>document.getElementById("live"),R=()=>{let t=T()?.getAttribute("data-generated-at");if(t==null)return null;let n=Number(t);return Number.isFinite(n)?n:null},C=t=>{let n=new Map;for(let o of Array.from(t.querySelectorAll("[data-component]"))){let e=o.getAttribute("data-component"),r=o.getAttribute("data-state");e===null||r===null||n.set(e,{state:r,label:o.querySelector(".row-label")?.textContent?.trim()??e,word:o.querySelector(".state .sr-only")?.textContent?.trim()??o.querySelector(".state-word")?.textContent?.trim()??r})}return n},E=new Intl.RelativeTimeFormat("en",{numeric:"always"}),q=t=>{let n=Math.round(t/1e3);if(n<60)return"just now";let o=Math.round(n/60);if(o<60)return E.format(-o,"minute");let e=Math.round(o/60);return e<24?E.format(-e,"hour"):E.format(-Math.round(e/24),"day")},st=t=>{let n=document.activeElement;if(!(n instanceof HTMLElement)||!t.contains(n))return null;let o=n.closest("[data-component]"),e=o===null?null:o.getAttribute("data-component");if(o===null||e===null)return null;let r=Array.from(o.querySelectorAll(".cell")).indexOf(n);return r<0?null:{component:e,cell:r}},it=(t,n)=>{if(n!==null)for(let o of Array.from(t.querySelectorAll("[data-component]"))){if(o.getAttribute("data-component")!==n.component)continue;let e=o.querySelectorAll(".cell")[n.cell];e instanceof HTMLElement&&e.focus();return}},at=(t,n)=>{let o=document.getElementById("live-announce");if(o===null)return;let e=[];for(let[r,s]of n){let i=t.get(r);i===void 0||i.state===s.state||e.push(`${s.label}: ${s.word}.`)}e.length!==0&&(o.textContent=e.length>3?`${e.slice(0,3).join(" ")} ${e.length-3} more changed.`:e.join(" "))},h=null,g=()=>{let t=R();for(let i of Array.from(document.querySelectorAll(".age")))i.textContent=t===null?"":`, ${q(v()-t)}`;let n=document.getElementById("live-notice"),o=document.getElementById("live-notice-text");if(n===null||o===null)return;let e=u>=tt?"unreachable":t!==null&&v()-t>36e5?"stale":null;if(e===h)return;if(h=e,e!=="unreachable"){M=!1;let i=document.getElementById("live-notice-link");i!==null&&(i.hidden=!0)}if(e===null){o.textContent="",n.hidden=!0;return}let r=n.getAttribute(e==="unreachable"?"data-unreachable":"data-stale");if(r===null||r==="")return;o.textContent=r,n.hidden=!1;let s=document.getElementById("live-announce");s!==null&&(s.textContent=r),e==="unreachable"&&lt(n,o)},M=!1,lt=async(t,n)=>{let o=t.getAttribute("data-mirror-json"),e=document.getElementById("live-notice-link");if(e!==null&&(e.hidden=!1),!(o===null||M)){M=!0;try{let r=await L(o,{cache:"no-store"});if(!r.ok)return;let s=await r.json(),i=s.status?.description,a=s.page?.updated_at===void 0?NaN:Date.parse(s.page.updated_at);if(typeof i!="string"||!Number.isFinite(a)||h!=="unreachable")return;n.textContent=`This address cannot be reached right now. GitHub\'s copy of this page, from ${q(v()-a)}, says: ${i}.`}catch{}}},ct=async()=>{let t=await L(nt,{cache:"no-store"});if(!t.ok)throw new Error(`page ${t.status}`);let o=new DOMParser().parseFromString(await t.text(),"text/html").getElementById("live"),e=T();if(o===null||e===null)throw new Error("no live region");let r=C(e),s=st(e),i=document.importNode(o,!0);e.replaceWith(i),it(i,s),at(r,C(i))},b=async()=>{if(!(w||T()===null)){w=!0;try{let t={};m!==null&&(t["If-None-Match"]=m);let n=await L(et,{cache:"no-store",headers:t});if(n.headers.get("x-status-from-cache")==="1"){u+=1;return}if(rt(n),n.status===304){u=0;return}if(!n.ok){u+=1;return}let o=n.headers.get("etag"),e=await n.json();u=0;let r=typeof e=="object"&&e!==null&&"generatedAt"in e?e.generatedAt:void 0;if(typeof r!="number"||r===R()){m=o;return}await ct(),m=o}catch{u+=1}finally{w=!1,g()}}},F=()=>{f!==void 0&&(clearInterval(f),f=void 0)},y=()=>{F(),g(),b(),f=window.setInterval(()=>{b()},Z)};"serviceWorker"in navigator&&location.protocol==="https:"&&navigator.serviceWorker.register("/sw.js").catch(()=>{});window.addEventListener("status:navigated",()=>{m=null,h=null,g(),b()});g(),document.addEventListener("visibilitychange",()=>{document.hidden?F():y()}),window.addEventListener("pageshow",t=>{t.persisted&&!document.hidden&&y()}),document.hidden||y();var S=new Map,ut=/^\\/(history\\/|about\\/|incidents\\/[^/]+\\/)?$/u,N=t=>t.origin!==location.origin||t.target!==""||t.hasAttribute("download")?null:ut.test(t.pathname)?t.pathname:null,j=t=>{let n=S.get(t);if(n!==void 0&&Date.now()-n.at<6e4)return n.page;let o=fetch(t,{credentials:"same-origin"}).then(e=>{if(!e.ok)throw new Error(`${t} answered ${e.status}`);return e.text()}).then(e=>new DOMParser().parseFromString(e,"text/html"));return S.set(t,{at:Date.now(),page:o}),o.catch(()=>S.delete(t)),o},$=t=>{j(t).catch(()=>{})},dt=t=>{let n=[[document.querySelector(".page"),t.querySelector(".page")],[document.querySelector(".topnav"),t.querySelector(".topnav")],[document.querySelector("footer"),t.querySelector("footer")]];if(n.some(([o,e])=>o===null||e===null))return!1;for(let[o,e]of n)o.replaceWith(document.importNode(e,!0));return document.title=t.title,!0},B=async(t,n)=>{let o;try{o=await j(t)}catch{location.assign(t);return}let e=document,r=window.matchMedia("(prefers-reduced-motion: reduce)").matches,s=!1,i=()=>{s=dt(o),s&&(n&&history.pushState({status:!0},"",t),window.scrollTo(0,0))};if(typeof e.startViewTransition=="function"&&!r?await e.startViewTransition(i).finished.catch(()=>{}):i(),!s){location.assign(t);return}let a=document.querySelector(".page h1");a!==null&&(a.tabIndex=-1,a.focus({preventScroll:!0})),window.dispatchEvent(new Event("status:navigated"))},O=()=>{if(!("pushState"in history)||typeof DOMParser>"u")return;history.replaceState({status:!0},"",location.pathname+location.search+location.hash),document.addEventListener("click",e=>{if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;let r=e.target instanceof Element?e.target.closest("a[href]"):null;if(r===null)return;let s=N(r);s!==null&&(s===location.pathname&&r.hash!==""||(e.preventDefault(),s!==location.pathname&&B(s,!0)))});let t=e=>{let r=e.target instanceof Element?e.target.closest("a[href]"):null,s=r===null?null:N(r);s!==null&&s!==location.pathname&&$(s)};document.addEventListener("pointerover",t),document.addEventListener("focusin",t),window.addEventListener("popstate",e=>{e.state?.status===!0&&B(location.pathname,!1)});let n=window.requestIdleCallback;(n===void 0?e=>window.setTimeout(e,1500):n)(()=>{for(let e of["/","/history/","/about/"])e!==location.pathname&&$(e)})};var A="orvay-theme",G=window.matchMedia("(prefers-color-scheme: dark)"),V=()=>{try{let t=localStorage.getItem(A);return t==="light"||t==="dark"?t:"system"}catch{return"system"}},x=t=>{let n=t==="system"?G.matches?"dark":"light":t;document.documentElement.setAttribute("data-theme",n);for(let o of Array.from(document.querySelectorAll("[data-theme-choice]")))o.setAttribute("aria-checked",String(o.dataset.themeChoice===t))},W=()=>{for(let t of Array.from(document.querySelectorAll(".theme-switch")))t.hidden=!1;x(V())},K=()=>{W(),document.addEventListener("click",t=>{let n=t.target instanceof Element?t.target.closest("[data-theme-choice]"):null;if(n===null)return;let o=n.dataset.themeChoice;try{o==="system"?localStorage.removeItem(A):localStorage.setItem(A,o)}catch{}x(o)}),window.addEventListener("status:navigated",W),G.addEventListener("change",()=>{V()==="system"&&x("system")})};var k="is-hot";var l=null,c=null,p,mt=()=>(l!==null&&l.isConnected||(l=document.createElement("div"),l.className="tip-float",l.setAttribute("aria-hidden","true"),document.body.appendChild(l)),l),d=t=>t instanceof Element?t.closest(".cell, .zone"):null,U=(t,n)=>{let o=t.closest(".bar, .timeline")??t,e=t.closest(".card, main")??o,r=t.getBoundingClientRect(),s=o.getBoundingClientRect(),i=e.getBoundingClientRect(),a=n.offsetWidth,H=r.left+r.width/2,_=Math.max(8,i.left-8),Q=Math.min(window.innerWidth-8,i.right+8)-a,D=Math.min(Math.max(H-a/2,_),Math.max(_,Q)),X=s.top-n.offsetHeight-10;n.style.setProperty("--x",`${Math.round(D+window.scrollX)}px`),n.style.setProperty("--y",`${Math.round(X+window.scrollY)}px`),n.style.setProperty("--caret",`${Math.round(Math.min(Math.max(H-D,12),a-12))}px`)},z=t=>{window.clearTimeout(p);let n=t.querySelector(".tip");if(n===null)return;let o=mt(),e=o.classList.contains("is-on");c!==t&&(c?.classList.remove(k),o.replaceChildren(...Array.from(n.childNodes,r=>r.cloneNode(!0))),o.classList.toggle("is-wide",n.querySelector(".tip-note")!==null||t.classList.contains("zone")),c=t,t.classList.add(k)),e?U(t,o):(o.classList.add("no-glide"),U(t,o),o.offsetWidth,o.classList.add("is-on"),window.requestAnimationFrame(()=>o.classList.remove("no-glide")))},I=()=>{window.clearTimeout(p),p=window.setTimeout(()=>{l?.classList.remove("is-on"),c?.classList.remove(k),c=null},90)},Y=()=>{document.documentElement.classList.add("js-tips"),document.addEventListener("pointerover",t=>{let n=d(t.target);n!==null&&z(n)}),document.addEventListener("pointerout",t=>{d(t.target)!==null&&d(t.relatedTarget)===null&&I()}),document.addEventListener("focusin",t=>{let n=d(t.target);n!==null&&z(n)}),document.addEventListener("focusout",t=>{d(t.target)!==null&&d(t.relatedTarget)===null&&I()}),window.addEventListener("status:navigated",()=>{window.clearTimeout(p),l?.classList.remove("is-on"),c=null}),window.addEventListener("resize",()=>{c!==null&&I()})};K();Y();O();})();\n' : "";
 var CERT_WARN_DAYS = 14;
 var readIfPresent = async (path) => {
