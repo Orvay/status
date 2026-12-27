@@ -1,6 +1,6 @@
 # Orvay Status
 
-**Something we measure is not working.** Last checked 2026-12-27 12:20 UTC.
+**Something we measure is not working.** Last checked 2026-12-27 12:25 UTC.
 
 Live page: https://status.orvayos.com/. Every check runs from outside Orvay's own network. JSON: https://status.orvayos.com/api/v2/summary.json.
 
@@ -27,6 +27,7 @@ The pages and applications you open.
 | Ad accounts | Operational | Reading your Google Ads accounts, and pausing a campaign once a person approves. |
 | Public record of verified work | Operational | The page at your website address listing independently verified work. |
 | Team chat | Operational | Using Orvay from Slack: asking, being told and approving. |
+| Chat from your phone | Operational | Writing to Orvay in WhatsApp or Telegram: asking, being told and approving. |
 | Contact form | Operational | Messages sent through your contact form, arriving as Support tickets. |
 | Site check | Operational | The free check on orvayos.com that shows what anyone can see about a website. |
 | Agent in your meetings | Operational | An Orvay agent joining a Google Meet or Teams call you invited it to. |
