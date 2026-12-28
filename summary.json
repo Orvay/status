@@ -1,505 +1,505 @@
 {
   "schema": 1,
-  "generatedAt": 1798495216611,
+  "generatedAt": 1798495812969,
   "readings": {
     "marketing-site": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 788.005829
+        "latencyMs": 470.3917210000001
       }
     },
     "control-plane": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 2963.089967
+        "latencyMs": 2796.170988
       }
     },
     "sign-in": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 1359.895399
+        "latencyMs": 381.192534
       }
     },
     "directory-sync": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 917.9257299999999
+        "latencyMs": 552.869109
       }
     },
     "voice-mode": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 1359.895399
+        "latencyMs": 381.192534
       }
     },
     "tenant-sites": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 628.6927290000001
+        "latencyMs": 796.976145
       }
     },
     "documentation": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 109.88911300000018
+        "latencyMs": 1021.590348
       }
     },
     "email-notifications": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 269.420535
+        "latencyMs": 165.71455800000012
       }
     },
     "agent-runs": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 331.8071630000002
+        "latencyMs": 140.64901700000019
       }
     },
     "in-app-notifications": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 241.23931300000004
+        "latencyMs": 179.1673790000002
       }
     },
     "independent-verification": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 254.701235
+        "latencyMs": 275.85375
       }
     },
     "webhook-delivery": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 235.52549099999987
+        "latencyMs": 175.6555639999999
       }
     },
     "scheduled-work": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 274.66240400000015
+        "latencyMs": 310.939482
       }
     },
     "evidence-archive": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 399.73344
+        "latencyMs": 210.06203300000016
       }
     },
     "checkout-and-billing": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 1441.6866529999998
+        "latencyMs": 1264.4964839999998
       }
     },
     "inbound-mail": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 224.80531500000006
+        "latencyMs": 200.66644700000006
       }
     },
     "mailbox": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 220.3786610000002
+        "latencyMs": 206.33286799999996
       }
     },
     "repository-changes": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 237.89263500000015
+        "latencyMs": 202.78774699999985
       }
     },
     "team-chat": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 266.681881
+        "latencyMs": 181.7243779999999
       }
     },
     "phone-chat": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 243.66273299999966
+        "latencyMs": 182.50167600000032
       }
     },
     "contact-form": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 259.09967300000017
+        "latencyMs": 174.55969600000026
       }
     },
     "single-sign-on": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 241.0651130000001
+        "latencyMs": 203.2570350000001
       }
     },
     "connected-tools": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 295.8733070000003
+        "latencyMs": 220.11156400000027
       }
     },
     "comment-replies": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 212.79112299999997
+        "latencyMs": 202.3809510000001
       }
     },
     "ad-reporting": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 222.43759499999987
+        "latencyMs": 738.4018810000002
       }
     },
     "social-inbox": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 1802.773521
+        "latencyMs": 225.00820000000022
       }
     },
     "outside-execution": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 227.7767819999999
+        "latencyMs": 188.34315800000013
       }
     },
     "public-record": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 365.0568390000003
+        "latencyMs": 171.37621200000012
       }
     },
     "newsletter": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 1758.3121619999997
+        "latencyMs": 143.472213
       }
     },
     "taught-workflows": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 1858.8679729999994
+        "latencyMs": 721.5746330000002
       }
     },
     "routine-webhooks": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 229.2261440000002
+        "latencyMs": 149.1634009999998
       }
     },
     "browser-error-reports": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 273.0521440000002
+        "latencyMs": 188.53304100000014
       }
     },
     "partner-portal": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 215.39632600000004
+        "latencyMs": 149.00508599999966
       }
     },
     "partner-commissions": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 207.42839100000037
+        "latencyMs": 215.96588799999972
       }
     },
     "sign-up": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 201.96060000000034
+        "latencyMs": 136.74573299999975
       }
     },
     "site-check": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 261.29414499999984
+        "latencyMs": 205.67444699999987
       }
     },
     "meetings-join": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 254.8039290000006
+        "latencyMs": 252.02028900000005
       }
     },
     "meetings-transcript": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 271.3100059999997
+        "latencyMs": 170.02454799999987
       }
     },
     "verified-fixes-page": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 217.54959700000018
+        "latencyMs": 585.8420689999998
       }
     },
     "file-checks": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 227.85806300000058
+        "latencyMs": 282.65663900000027
       }
     },
     "product-fixes": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 222.1317140000001
+        "latencyMs": 233.29488300000003
       }
     },
     "file-search": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 242.1887659999993
+        "latencyMs": 256.8105660000001
       }
     },
     "file-import": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 314.7650049999993
+        "latencyMs": 161.55790499999966
       }
     },
     "file-sync": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 557.1741629999997
+        "latencyMs": 172.74337899999955
       }
     },
     "crm-deals": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 751.5230259999998
+        "latencyMs": 260.7310159999997
       }
     },
     "agent-browser": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 1668.2434009999997
+        "latencyMs": 218.54547100000036
       }
     },
     "agent-routines": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 2061.225397000001
+        "latencyMs": 172.19526200000018
       }
     },
     "night-look": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 219.32082300000002
+        "latencyMs": 213.0138109999998
       }
     },
     "acquisition": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 275.6286140000002
+        "latencyMs": 271.36450700000023
       }
     },
     "model-calls": {
       "method": "probe",
       "vantage": "github-actions",
-      "observedAt": 1798495216611,
+      "observedAt": 1798495812969,
       "observation": {
         "kind": "ok",
         "level": "operational",
-        "latencyMs": 1515.277322
+        "latencyMs": 227.85303599999952
       }
     }
   },
