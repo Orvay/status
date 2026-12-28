@@ -1,6 +1,6 @@
 # Orvay Status
 
-**Everything we measure is working.** Last checked 2026-12-28 06:50 UTC.
+**Something we measure is not working.** Last checked 2026-12-28 07:00 UTC.
 
 Live page: https://status.orvayos.com/. Every check runs from outside Orvay's own network. JSON: https://status.orvayos.com/api/v2/summary.json.
 
@@ -63,7 +63,7 @@ The machinery that proposes work, does it, and proves it was done.
 | Meeting transcripts | Operational | What is said in a meeting the agent joined, and the summary afterwards. |
 | Deals from your CRM | Operational | Reading deals from the HubSpot account you connected. |
 | Acquisition | Operational | Writing listing texts, checking listings and reading Hacker News. |
-| AI model calls | Operational | The AI model calls behind agent work and site building. |
+| AI model calls | Degraded | The AI model calls behind agent work and site building. |
 
 ## Your account
 
@@ -77,7 +77,6 @@ Plans, payment, and the messages we send you.
 
 ## Open incidents
 
-None.
-
+- AI model calls, since 2026-12-28T07:00:13.477Z: https://status.orvayos.com/incidents/model-calls-2026-12-28-0700/
 
 History of every change of state: https://status.orvayos.com/history/. How this page measures: https://status.orvayos.com/about/.

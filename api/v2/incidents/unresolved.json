@@ -4,7 +4,33 @@
     "name": "Orvay",
     "url": "https://status.orvayos.com",
     "time_zone": "Etc/UTC",
-    "updated_at": "2026-12-28T06:50:29.623Z"
+    "updated_at": "2026-12-28T07:00:13.477Z"
   },
-  "incidents": []
+  "incidents": [
+    {
+      "id": "model-calls-2026-12-28-0700",
+      "name": "AI model calls: Degraded",
+      "status": "investigating",
+      "impact": "minor",
+      "created_at": "2026-12-28T07:00:13.477Z",
+      "started_at": "2026-12-28T07:00:13.477Z",
+      "updated_at": "2026-12-28T07:00:13.477Z",
+      "resolved_at": null,
+      "shortlink": "https://status.orvayos.com/incidents/model-calls-2026-12-28-0700/",
+      "components": [
+        {
+          "id": "model-calls",
+          "name": "AI model calls"
+        }
+      ],
+      "incident_updates": [
+        {
+          "id": "model-calls-2026-12-28-0700-0",
+          "status": "investigating",
+          "body": "AI model calls measured degraded.",
+          "created_at": "2026-12-28T07:00:13.477Z"
+        }
+      ]
+    }
+  ]
 }
