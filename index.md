@@ -1,6 +1,6 @@
 # Orvay Status
 
-**Everything we measure is working.** Last checked 2027-01-02 08:00 UTC.
+**Something we measure is not working.** Last checked 2027-01-02 08:10 UTC.
 
 Live page: https://status.orvayos.com/. Every check runs from outside Orvay's own network. JSON: https://status.orvayos.com/api/v2/summary.json.
 
@@ -71,13 +71,12 @@ Plans, payment, and the messages we send you.
 
 | Component | State | What it covers |
 | --- | --- | --- |
-| Checkout and billing | Operational | Choosing and paying for a plan, and buying credit packs. |
+| Checkout and billing | Degraded | Choosing and paying for a plan, and buying credit packs. |
 | Partner commissions | Operational | Recording what partners earn when their customers pay, and keeping free Pro running for partners who qualify. |
 | Email notifications | Operational | Emails we send you about your own company. |
 
 ## Open incidents
 
-None.
-
+- Checkout and billing, since 2027-01-02T08:10:29.392Z: https://status.orvayos.com/incidents/checkout-and-billing-2027-01-02-0810/
 
 History of every change of state: https://status.orvayos.com/history/. How this page measures: https://status.orvayos.com/about/.
